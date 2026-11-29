@@ -1,3 +1,4 @@
+import RansomwareWorkedExample from './RansomwareWorkedExample.jsx';
 import { MethodologySection, RubricSection, TreatmentSection } from './RiskMethodology.jsx';
 import RiskRegisterSection from './RiskRegisterSection.jsx';
 import RiskTraceability from './RiskTraceability.jsx';
@@ -19,6 +20,7 @@ const NAV = [
   ['ra-treatment', 'Treatment'],
   ['ra-exceptions', 'Exceptions'],
   ['ra-register', 'Register'],
+  ['ra-ransomware-example', 'Ransomware example'],
   ['ra-library', 'Scenario library'],
   ['ra-scenarios', 'Practical scenarios'],
   ['ra-traceability', 'Traceability'],
@@ -57,6 +59,7 @@ export default function RiskAssessmentModule({ isDark = false }) {
       <TreatmentSection />
       <SecurityExceptions />
       <RiskRegisterSection isDark={isDark} />
+      <RansomwareWorkedExample />
       <PracticalScenarios />
       <RiskTraceability />
       <section id="ra-crosscheck" className={sectionCls}>
