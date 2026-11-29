@@ -44,6 +44,7 @@ import CryptoExchangeTab from '../components/CryptoExchangeTab.jsx';
 import CryptoAlgorithms from '../components/kb/CryptoAlgorithms.jsx';
 import NetworkFundamentals from '../components/kb/NetworkFundamentals.jsx';
 import ApiTestingTypes from '../components/kb/ApiTestingTypes.jsx';
+import GitcCaseStudy from '../components/toolkit/GitcCaseStudy.jsx';
 import ControlFunctions from '../components/kb/ControlFunctions.jsx';
 import EdrExplainer from '../components/kb/EdrExplainer.jsx';
 import FrameworkCompareCobitIsoNist from '../components/kb/FrameworkCompareCobitIsoNist.jsx';
@@ -408,7 +409,7 @@ export default function KnowledgeBase() {
     'evidence-checklist': <AuditEvidenceChecklist />,
     'auditor-requests': <AuditorRequestList />,
     tabletop: <><TabletopExercise /><CryptoTabletopScenario /></>,
-    'it-audit': <><ControlFunctions /><ItAuditToolkit /></>,
+    'it-audit': <><ControlFunctions /><ItAuditToolkit /><GitcCaseStudy /></>,
     rcsa: <RcsaTab />,
     'data-governance': <DataGovernanceTab />,
     'cloud-testing': <><CloudTestingGuide /><CloudRunGrc /></>,
