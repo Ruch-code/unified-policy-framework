@@ -7,6 +7,7 @@ import { DPDPA_RULE_CARDS, NOV2026_QUESTIONS } from './nov2026Updates.js';
 import { CHEAT_SHEETS } from './cheatSheets.js';
 import { UCF_CONTROLS } from './unifiedControls.js';
 import interviewData from './interview-roles.json';
+import { INTERVIEW_DOMAINS, domainNamesFor } from './interviewDomains.js';
 
 export const SEARCH_CATEGORIES = [
   'Rules',
@@ -1055,8 +1056,13 @@ const RULE_ENTRIES = [
 const INTERVIEW_ENTRIES = [
   ...(interviewData.roles || []).flatMap((role) => (role.questions || []).map((q, i) => ({
     id: `iq-${role.id}-${i}`, category: 'Interview Questions', label: q.q, desc: `${role.title}. ${String(q.a || '').slice(0, 160)}`,
-    keywords: [...(q.tags || []), role.title], bodyText: q.a, path: '/', mode: 'hash', anchorId: `iq--${role.id}--${i}`, tab: 'interview-prep',
+    keywords: [...(q.tags || []), role.title, ...domainNamesFor(role.id, i)], bodyText: q.a, path: '/', mode: 'hash', anchorId: `iq--${role.id}--${i}`, tab: 'interview-prep',
   }))),
+  ...INTERVIEW_DOMAINS.map((d) => ({
+    id: `iq-domain-${d.id}`, category: 'Interview Questions', label: `Interview questions by domain: ${d.name}`,
+    desc: d.test || `Interview questions grouped under ${d.name}.`, keywords: [d.name, 'interview', 'domain', d.group === 'ITGC' ? 'itgc' : 'grc'],
+    path: '/', mode: 'hash', anchorId: `iqd--${d.id}`, tab: 'interview-prep',
+  })),
   ...NOV2026_QUESTIONS.map((q, i) => ({
     id: `iq-nov-${i}`, category: 'Interview Questions', label: q.q, desc: q.a.slice(0, 160), keywords: [q.section], bodyText: q.a,
     path: '/', mode: 'hash', anchorId: `iq-nov-${i}`, tab: 'interview-prep',

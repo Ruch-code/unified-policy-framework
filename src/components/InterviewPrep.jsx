@@ -1,4 +1,6 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useMemo } from 'react';
+import { Link } from 'react-router-dom';
+import { buildDomainRoles } from '../data/interviewDomains.js';
 import interviewData from '../data/interview-roles.json';
 import MockInterview from './MockInterview.jsx';
 import Skeleton from './ui/Skeleton.jsx';
@@ -19,13 +21,24 @@ export default function InterviewPrep({ isDark = false }) {
   const [flash, setFlash] = useState(false);
   const [card, setCard] = useState(0);
   const [flipped, setFlipped] = useState(false);
+  // "By role" (default) or "By domain"; remembered for the session.
+  const [view, setViewState] = useState(() => {
+    try { return sessionStorage.getItem('interviewPrepView') === 'domain' ? 'domain' : 'role'; } catch { return 'role'; }
+  });
+  const setView = (v) => {
+    setViewState(v);
+    try { sessionStorage.setItem('interviewPrepView', v); } catch { /* storage unavailable */ }
+  };
 
   // Search results deep-link to a question: id format iq--<roleId>--<index>.
   useEffect(() => {
     const open = (e) => {
       const id = e?.detail?.id || '';
       const m = /^iq--(.+)--(\d+)$/.exec(id);
+      const dm = /^iqd--(.+)$/.exec(id);
+      if (dm) { setView('domain'); setFlash(false); setActiveRole(`domain-${dm[1]}`); setExpandedQ(null); return; }
       if (!m) return;
+      if (!m[1].startsWith('domain-')) setView('role');
       setFlash(false); setActiveRole(m[1]); setExpandedQ(Number(m[2]));
     };
     window.addEventListener('compliance:scroll-to-section', open);
@@ -41,6 +54,15 @@ export default function InterviewPrep({ isDark = false }) {
     setLoading(false);
   }, []);
 
+  const domainRoles = useMemo(() => buildDomainRoles(roles), [roles]);
+  // Keep the selection valid for the current view.
+  useEffect(() => {
+    if (!roles.length) return;
+    const isDomain = activeRole.startsWith('domain-');
+    if (view === 'domain' && !isDomain) setActiveRole(domainRoles[0]?.id || activeRole);
+    if (view === 'role' && isDomain) setActiveRole('grc-analyst');
+  }, [view, roles.length]); // eslint-disable-line react-hooks/exhaustive-deps
+
   if (loading) {
     return (
       <div className="py-16 bg-surface-50 dark:bg-dark-bg">
@@ -51,7 +73,7 @@ export default function InterviewPrep({ isDark = false }) {
     );
   }
 
-  const role = roles.find(r => r.id === activeRole);
+  const role = roles.find(r => r.id === activeRole) || domainRoles.find(r => r.id === activeRole);
 
   if (!role) {
     return (
@@ -129,10 +151,52 @@ export default function InterviewPrep({ isDark = false }) {
           </p>
         </div>
 
-        <MockInterview roles={roles.filter((r) => r.questions?.some((q) => q.q && q.a))} />
+        <MockInterview roles={[...roles, ...domainRoles.map((d) => ({ ...d, title: `Domain: ${d.title}` }))].filter((r) => r.questions?.some((q) => q.q && q.a))} />
+
+        {/* Browse by role (default) or by domain */}
+        <div className="max-w-5xl mx-auto mb-4 flex flex-wrap items-center gap-2" role="group" aria-label="Browse questions by">
+          <span className="text-sm font-semibold text-navy-900 dark:text-text-dark-primary">Browse:</span>
+          {[['role', 'By role'], ['domain', 'By domain']].map(([v, label]) => (
+            <button key={v} type="button" aria-pressed={view === v} onClick={() => { setView(v); setExpandedQ(null); setFlash(false); }}
+              className={`px-3 py-1.5 rounded border text-sm font-semibold ${view === v ? 'bg-[#344c67] text-white border-transparent' : 'border-gray-300 dark:border-slate-600 text-gray-900 dark:text-white'}`}>
+              {label}
+            </button>
+          ))}
+        </div>
+
+        {view === 'domain' && (
+          <div className="max-w-5xl mx-auto mb-10 grid gap-3 md:grid-cols-2" role="tablist" aria-label="Interview domains">
+            {[['IT general controls (ITGC)', 'ITGC'], ['Related GRC domains', 'GRC']].map(([group, g]) => (
+              <div key={g} className="rounded-xl border border-surface-300 dark:border-surface-dark-300 p-3">
+                <p className="mb-2 text-sm font-extrabold text-fuchsia-700 dark:text-fuchsia-400">{group}</p>
+                <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+                  {domainRoles.filter((d) => d.domain.group === g).map((d) => {
+                    const isActive = activeRole === d.id;
+                    return (
+                      <button key={d.id} type="button" role="tab" aria-selected={isActive} aria-controls={`panel-${d.id}`} id={`tab-${d.id}`}
+                        onClick={() => { setActiveRole(d.id); setExpandedQ(null); setExpandedTip(null); setCard(0); setFlipped(false); }}
+                        className={`text-sm rounded-lg px-2 py-0.5 transition-colors ${isActive ? 'bg-indigo-600 text-white font-semibold' : 'text-navy-700 dark:text-text-dark-secondary hover:bg-surface-200 dark:hover:bg-surface-dark-200'}`}
+                        title={`${d.questions.length} questions`}>
+                        {d.title} <span className={`text-xs ${isActive ? 'text-white/80' : 'text-gray-500 dark:text-slate-400'}`}>{d.questions.length}</span>
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+            ))}
+          </div>
+        )}
+
+        {view === 'domain' && role?.domain && (
+          <div id={`iqd--${role.domain.id}`} className="max-w-3xl mx-auto mb-4 grc-card p-4 text-sm break-words scroll-mt-24">
+            <p className="font-semibold text-navy-900 dark:text-text-dark-primary">{role.title}: {role.questions.length} questions{role.also?.length ? `, ${role.also.length} also relevant` : ''}</p>
+            {role.domain.test && <p className="mt-1 text-navy-700 dark:text-text-dark-secondary"><strong>What interviewers test:</strong> {role.domain.test}</p>}
+            {role.domain.link && <p className="mt-1 text-navy-700 dark:text-text-dark-secondary">Reference: <Link className="ui-link" to={role.domain.link}>{role.domain.linkLabel}</Link></p>}
+          </div>
+        )}
 
         {/* Role Tabs, clubbed by theme and sized by number of questions */}
-        <div className="max-w-5xl mx-auto mb-10 grid gap-3 md:grid-cols-2" role="tablist" aria-label="Interview roles">
+        {view === 'role' && <div className="max-w-5xl mx-auto mb-10 grid gap-3 md:grid-cols-2" role="tablist" aria-label="Interview roles">
           {ROLE_GROUPS.map(([group, ids]) => {
             const items = ids.map((id) => roles.find((r) => r.id === id)).filter(Boolean);
             if (!items.length) return null;
@@ -157,7 +221,7 @@ export default function InterviewPrep({ isDark = false }) {
               </div>
             );
           })}
-        </div>
+        </div>}
 
         <div className="max-w-3xl mx-auto mb-4 flex justify-end">
           <button type="button" aria-pressed={flash} onClick={() => { setFlash(!flash); setCard(0); setFlipped(false); }}
@@ -201,7 +265,10 @@ export default function InterviewPrep({ isDark = false }) {
                 <div className="flex-1">
                   <h3 className="grc-card-title font-semibold text-lg mb-1">{q.q}</h3>
                   <div className="flex flex-wrap gap-1.5 mt-2">
-                    {q.tags.map((tag, ti) => (
+                    {q.set && view === 'domain' && (
+                      <span className="px-2 py-0.5 text-xs font-medium rounded-full border border-gray-300 dark:border-slate-600 text-gray-700 dark:text-slate-300">{q.set}</span>
+                    )}
+                    {(q.tags || []).map((tag, ti) => (
                       <span
                         key={ti}
                         className="px-2 py-0.5 text-xs font-medium rounded-full
@@ -251,7 +318,7 @@ export default function InterviewPrep({ isDark = false }) {
                       <p className="mt-2 text-xs text-gray-500 dark:text-text-dark-muted">Sample story. Swap in a real example from your own experience before the interview.</p>
                     </div>
                   )}
-                  <div className="mt-4 p-4 rounded-xl
+                  {(view === 'role' || q.example || q.examples?.length > 0) && <div className="mt-4 p-4 rounded-xl
                     bg-emerald-50 dark:bg-alert-success
                     border border-emerald-200 dark:border-alert-success
                     text-emerald-800 dark:text-alert-success">
@@ -285,7 +352,7 @@ export default function InterviewPrep({ isDark = false }) {
                           </div>
                       </div>
                     </div>
-                  </div>
+                  </div>}
                   {q.pitfalls?.length > 0 && (
                     <div className="mt-4 p-4 rounded-xl bg-red-50 dark:bg-alert-danger border border-red-200 dark:border-alert-danger text-red-800 dark:text-alert-danger">
                       <div className="flex items-start gap-3">
@@ -314,6 +381,23 @@ export default function InterviewPrep({ isDark = false }) {
               )}
             </div>
           ))}
+          {view === 'domain' && role?.also?.length > 0 && (
+            <div className="grc-card p-4">
+              <h3 className="font-semibold text-navy-900 dark:text-text-dark-primary">Also relevant ({role.also.length})</h3>
+              <ul className="mt-2 space-y-2">
+                {role.also.map((q) => (
+                  <li key={q.key} className="text-sm break-words">
+                    <details>
+                      <summary className="cursor-pointer text-navy-800 dark:text-text-dark-primary">
+                        {q.q} <span className="ml-1 px-2 py-0.5 text-xs rounded-full border border-gray-300 dark:border-slate-600 text-gray-700 dark:text-slate-300">{q.set}</span>
+                      </summary>
+                      <p className="mt-2 whitespace-pre-wrap text-navy-700 dark:text-text-dark-secondary">{q.a}</p>
+                    </details>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
         </div>}
       </div>
     </div>
