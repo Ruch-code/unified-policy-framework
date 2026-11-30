@@ -1,3 +1,4 @@
+import DpdpCourse from '../../components/dpdp/DpdpCourse.jsx';
 import { DpdpaUpdates } from "../../components/updates/Nov2026Blocks.jsx";
 import EmployeeDataScoping from '../../components/EmployeeDataScoping.jsx';
 import { RiskCrossCheckBlock } from "../../components/riskAssessment/RiskCrossCheck.jsx";
@@ -267,7 +268,7 @@ const FRAMEWORK = {
   ],
   hoursByLevel: [8, 10, 10, 8],
   referenceUrl: 'https://www.meity.gov.in/data-protection-framework',
-  extraSections: [<DpdpRoles key="dpdp-roles" />, <EmployeeDataScoping key="employee-data" />, <div key="related-guidance" id="dpdp-related-guidance" className="max-w-6xl mx-auto px-4 mt-10 scroll-mt-24"><h2 className="text-2xl font-bold text-slate-900 dark:text-white">Related guidance (other laws and scenarios)</h2><p className="mt-1 text-sm text-slate-700 dark:text-slate-300">The sections below compare the DPDP Act with GDPR and walk through practical scenarios. GDPR, EU cookie rules, HIPAA, ISO and SOC 2 points here are requirements of those laws or frameworks, not of the DPDP Act.</p></div>, <GdprDpdpaComparison key="gdpr-dpdpa-comparison" />, <VibePlatformScenario key="vibe-platform" jurisdiction="dpdpa" />]
+  extraSections: [<DpdpCourse key="dpdp-course" />, <DpdpRoles key="dpdp-roles" />, <EmployeeDataScoping key="employee-data" />, <div key="related-guidance" id="dpdp-related-guidance" className="max-w-6xl mx-auto px-4 mt-10 scroll-mt-24"><h2 className="text-2xl font-bold text-slate-900 dark:text-white">Related guidance (other laws and scenarios)</h2><p className="mt-1 text-sm text-slate-700 dark:text-slate-300">The sections below compare the DPDP Act with GDPR and walk through practical scenarios. GDPR, EU cookie rules, HIPAA, ISO and SOC 2 points here are requirements of those laws or frameworks, not of the DPDP Act.</p></div>, <GdprDpdpaComparison key="gdpr-dpdpa-comparison" />, <VibePlatformScenario key="vibe-platform" jurisdiction="dpdpa" />]
 };
 
 // Additive: appended at the end of Level 3 so saved progress keys do not move.

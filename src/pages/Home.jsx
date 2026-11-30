@@ -1,3 +1,4 @@
+import DeepDiveLinks from '../components/kb/DeepDiveLinks.jsx';
 import OnThisPage from '../components/OnThisPage.jsx';
 import { revealTarget } from '../components/SiteHelpers.jsx';
 import { AiPrivacyUpdates, AiAgentPersona, VendorUpdates, CisoContinuity, Nov2026Questions } from '../components/updates/Nov2026Blocks.jsx';
@@ -537,6 +538,7 @@ function TabPanel({ isDark, activeTab }) {
             showLoginPrompt={false}
           >
             <AccessRequirements isDark={isDark} />
+            <DeepDiveLinks context="access control" />
             <div className="mt-8"><AiAgentPersona /></div>
           </LockedSection>
           <LockedSection

@@ -39,6 +39,8 @@ import InfraConsultingTopic from '../components/toolkit/InfraConsultingTopic.jsx
 import GamingTopic from '../components/kb/GamingTopic.jsx';
 import { GAMING_TOPICS } from '../data/gamingGrc.js';
 import SapGrcTopic from '../components/toolkit/SapGrcTopic.jsx';
+import DeepDiveLinks from '../components/kb/DeepDiveLinks.jsx';
+import SapGrcDeepDive from '../components/toolkit/SapGrcDeepDive.jsx';
 import { CustomerTrustTab, PolicyLifecycleTab, DueDiligenceTab, AwarenessTab, ErpReviewTab } from '../components/toolkit/Phase4Modules.jsx';
 import CryptoExchangeTab from '../components/CryptoExchangeTab.jsx';
 import CryptoAlgorithms from '../components/kb/CryptoAlgorithms.jsx';
@@ -400,7 +402,7 @@ export default function KnowledgeBase() {
     crypto: <CryptoExchangeTab />,
     'crypto-algorithms': <CryptoAlgorithms />,
     secrets: <SecretsScanningTab />,
-    change: <ChangeManagementTab onOpenTab={setTab} />,
+    change: <><ChangeManagementTab onOpenTab={setTab} /><DeepDiveLinks context="change management" /></>,
     cicd: <><CicdPipelineSecurity onOpenTab={setTab} /><ApiTestingTypes /></>,
     bom: <BomTab onOpenTab={setTab} />,
     evidence: <EvidenceAutomationKb />,
@@ -423,7 +425,7 @@ export default function KnowledgeBase() {
     'finding-classification': <FindingClassification />,
     'due-diligence': <DueDiligenceTab />,
     erp: <ErpReviewTab />,
-    'sap-grc': <SapGrcTopic />,
+    'sap-grc': <><SapGrcTopic /><SapGrcDeepDive /></>,
     ...Object.fromEntries(GAMING_TOPICS.map((g) => [g.id, <GamingTopic key={g.id} id={g.id} />])),
     'infra-consulting': <InfraConsultingTopic />,
     'customer-trust': <CustomerTrustTab />,

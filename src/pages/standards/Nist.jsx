@@ -1,3 +1,4 @@
+import NistCsfDeepDive from '../../components/nist/NistCsfDeepDive.jsx';
 import NistApplyCsf from "../../components/nist/NistApplyCsf.jsx";
 import { RiskCrossCheckBlock } from "../../components/riskAssessment/RiskCrossCheck.jsx";
 import LearningFrameworkPage from "../../components/LearningFrameworkPage.jsx";
@@ -177,6 +178,7 @@ export default function Nist() {
     <>
       <LearningFrameworkPage framework={FRAMEWORK} />
       <NistApplyCsf />
+      <NistCsfDeepDive />
       <RiskCrossCheckBlock frameworkId="nist" />
     </>
   );
