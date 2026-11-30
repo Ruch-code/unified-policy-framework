@@ -466,7 +466,7 @@ export default function SearchBar({ isDark = false }) {
     return (
       <div>
         {renderTemplateHits()}
-        {SEARCH_CATEGORIES.map(category => {
+        {[...SEARCH_CATEGORIES, ...Object.keys(grouped).filter((c) => !SEARCH_CATEGORIES.includes(c))].map(category => {
           const items = grouped[category];
           if (!items?.length) return null;
           return (
