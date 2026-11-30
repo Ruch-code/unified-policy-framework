@@ -5013,6 +5013,73 @@
           ]
         }
       ]
+    },
+    {
+      "id": "access-governance",
+      "title": "Access Governance: personas, access reviews and segregation of duties",
+      "subtitle": "Quick reference | Access governance interview questions",
+      "icon": "ShieldCheck",
+      "color": "indigo",
+      "questions": [
+        {
+          "q": "How would you set up access governance and user access reviews?",
+          "a": "I start with personas, because the rules differ for each. Every employee gets a unique identity in the identity provider, access through role-based groups with least privilege as the default, MFA on everything, and provisioning driven automatically from HR. Contractors are sponsored and their accounts expire on the contract end date, interns work in a sandbox under a mentor's sponsorship, and production access needs explicit approval and is granted just in time for a limited window.\n\nThen I scope the review to every in-scope system and every identity, human and non-human, including service accounts, CI/CD runners, API keys and personal access tokens. I set the frequency by risk tier, review privileged access separately from standard access, and review break-glass accounts every quarter and after every use. Each review ends with a sign-off and evidence that the removals were actually made.",
+          "tags": [
+            "Access Governance",
+            "Personas",
+            "User Access Review",
+            "Non-human identities"
+          ],
+          "seeAlso": {
+            "label": "Mandatory Access Requirements by Persona",
+            "tab": "access-governance",
+            "anchor": "access-personas"
+          }
+        },
+        {
+          "q": "What do auditors usually find in access reviews?",
+          "a": "The findings I see most often are about coverage rather than effort: no evidence that the periodic review happened, a review that covered the directory but not cloud and SaaS applications, privileged access that was not reviewed separately, contractors left out, no segregation of duties analysis, and dormant accounts that were never disabled.\n\nI prevent these by pulling the evidence automatically from the identity provider with a manager sign-off, using one view across all systems, running a separate track for privileged access, syncing contractors from the vendor system with sponsor attestation, running an automated segregation of duties rule check, and disabling inactive accounts automatically. How I prove removals happened and that the population was complete is covered in the related questions in the Grilling and Engineering Partnership sets.",
+          "tags": [
+            "Access Governance",
+            "Audit Findings",
+            "User Access Review"
+          ],
+          "seeAlso": {
+            "label": "User Access Review: coverage, users and frequency",
+            "tab": "access-governance",
+            "anchor": "uar-coverage"
+          }
+        },
+        {
+          "q": "How do you keep access reviews from becoming rubber-stamping?",
+          "a": "Rubber-stamping happens when reviewers face thousands of rows, so I make the review smaller and smarter. Privileged and production access is just in time and expires on its own, elevated access gets a default expiry when it is granted, and contractor accounts end on their contract date. I add event-driven reviews: when someone changes role, their access is reviewed at that moment instead of waiting for the next campaign, and a lighter periodic campaign stays as the backstop auditors expect.\n\nInside the review, the obvious cases are pre-decided, such as access that matches the role baseline and is in use, or access unused for 90 days, so reviewers confirm a short exception list. AI can flag outliers, dormant access and movers who kept old access, but a person still makes and signs every decision. Then I check quality: if almost nothing is ever removed, or a reviewer approves everything in seconds, I spot-check their decisions.",
+          "tags": [
+            "Access Governance",
+            "Rubber-stamping",
+            "Just-in-time access",
+            "Event-driven reviews"
+          ],
+          "seeAlso": {
+            "label": "Access Reviews by Design for High-Volume, Busy Teams",
+            "tab": "access-governance",
+            "anchor": "access-review-by-design"
+          }
+        },
+        {
+          "q": "How do you prevent segregation of duties conflicts?",
+          "a": "I prevent conflicts by design rather than finding them later. Roles are checked against a conflict matrix before they are approved, for example creating a vendor and approving payments to that vendor. The access request workflow blocks or escalates a request that would create a conflict, and the system enforces that the requester is never the approver. In engineering, build is separated from release, so nobody can write, merge and deploy an unreviewed change alone, and people who administer a system do not also process transactions in it. I also look across systems, because admin in the HR system plus admin in payroll is a toxic combination even when each system looks clean on its own.\n\nWhat I cannot prevent, I detect with regular reports of users holding conflicting roles. In a small team where one person must hold conflicting access, I document the risk acceptance and add an independent review of their activity, such as the CEO reviewing the monthly bank statement when the CFO both approves and releases payments.",
+          "tags": [
+            "Access Governance",
+            "Segregation of Duties",
+            "Compensating controls"
+          ],
+          "seeAlso": {
+            "label": "Least Privilege, Application Access and Segregation of Duties",
+            "tab": "access-governance",
+            "anchor": "access-sod"
+          }
+        }
+      ]
     }
   ]
 }
