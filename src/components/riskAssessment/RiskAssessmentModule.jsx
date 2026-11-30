@@ -1,3 +1,4 @@
+import DeepDiveLinks from '../kb/DeepDiveLinks.jsx';
 import RansomwareWorkedExample from './RansomwareWorkedExample.jsx';
 import { MethodologySection, RubricSection, TreatmentSection } from './RiskMethodology.jsx';
 import RiskRegisterSection from './RiskRegisterSection.jsx';
@@ -60,6 +61,7 @@ export default function RiskAssessmentModule({ isDark = false }) {
       <SecurityExceptions />
       <RiskRegisterSection isDark={isDark} />
       <RansomwareWorkedExample />
+      <DeepDiveLinks context="risk management" />
       <PracticalScenarios />
       <RiskTraceability />
       <section id="ra-crosscheck" className={sectionCls}>
