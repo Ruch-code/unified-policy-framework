@@ -537,7 +537,7 @@ function TabPanel({ isDark, activeTab }) {
             icon={ShieldCheck}
             showLoginPrompt={false}
           >
-            <AccessRequirements isDark={isDark} />
+            <div id="access-personas" className="scroll-mt-24"><AccessRequirements isDark={isDark} /></div>
             <DeepDiveLinks context="access control" />
             <div className="mt-8"><AiAgentPersona /></div>
           </LockedSection>
@@ -547,7 +547,7 @@ function TabPanel({ isDark, activeTab }) {
             icon={ClipboardCheck}
             showLoginPrompt={false}
           >
-            <UserAccessReview isDark={isDark} />
+            <div id="uar-coverage" className="scroll-mt-24"><UserAccessReview isDark={isDark} /></div>
             <ErrorBoundary>
               <AccessReviewByDesign />
             </ErrorBoundary>

@@ -4,7 +4,7 @@ import MockInterview from './MockInterview.jsx';
 import Skeleton from './ui/Skeleton.jsx';
 
 const ROLE_GROUPS = [
-  ['GRC and compliance', ['security-governance-lead', 'grc-analyst', 'compliance-manager', 'grc-program-manager', 'senior-grc-engineering', 'lead-grc-situational', 'grc-deep-dives']],
+  ['GRC and compliance', ['access-governance', 'security-governance-lead', 'grc-analyst', 'compliance-manager', 'grc-program-manager', 'senior-grc-engineering', 'lead-grc-situational', 'grc-deep-dives']],
   ['Security, AI and engineering', ['security-engineer', 'ai-appsec-soc', 'engineering-partnership', 'grilling']],
   ['Risk, vendors and resilience', ['tprm', 'tech-risk-resilience', 'bcms-bia']],
   ['Privacy, leadership and industry', ['privacy-engineer', 'ciso', 'logistics-security-head', 'regulated-gaming-grc', 'behavioral']],
@@ -224,6 +224,22 @@ export default function InterviewPrep({ isDark = false }) {
                   <div className="prose prose-gray max-w-none text-navy-700 dark:text-text-dark-secondary">
                     <p className="whitespace-pre-wrap">{q.a}</p>
                   </div>
+                  {q.seeAlso && (
+                    <p className="mt-3 text-sm text-navy-700 dark:text-text-dark-secondary break-words">
+                      See also:{' '}
+                      <a
+                        className="ui-link font-semibold"
+                        href={`/#${q.seeAlso.tab}`}
+                        onClick={(e) => {
+                          e.preventDefault();
+                          window.location.hash = q.seeAlso.tab;
+                          setTimeout(() => window.dispatchEvent(new CustomEvent('compliance:scroll-to-section', { detail: { id: q.seeAlso.anchor } })), 120);
+                        }}
+                      >
+                        {q.seeAlso.label}
+                      </a>
+                    </p>
+                  )}
                   {q.story && (
                     <div className="mt-4 rounded-xl border border-surface-300 dark:border-surface-dark-300 bg-white dark:bg-slate-900/60 p-4">
                       <h5 className="font-bold text-navy-900 dark:text-text-dark-primary mb-2">Answer as a story: challenge, action, learning</h5>
