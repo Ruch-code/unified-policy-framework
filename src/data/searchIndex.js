@@ -15,6 +15,8 @@ export const SEARCH_CATEGORIES = [
   'Policy & Control Modules',
   'Persona Requirements',
   'Control Domains & Mappings',
+  'GRC Knowledge Base',
+  'Interview Questions',
 ];
 
 export const SUGGESTIONS = [
