@@ -43,6 +43,7 @@ import DeepDiveLinks from '../components/kb/DeepDiveLinks.jsx';
 import SapGrcDeepDive from '../components/toolkit/SapGrcDeepDive.jsx';
 import { CustomerTrustTab, PolicyLifecycleTab, DueDiligenceTab, AwarenessTab, ErpReviewTab } from '../components/toolkit/Phase4Modules.jsx';
 import CryptoExchangeTab from '../components/CryptoExchangeTab.jsx';
+import ModernSecurityTopics from '../components/kb/ModernSecurityTopics.jsx';
 import CryptoAlgorithms from '../components/kb/CryptoAlgorithms.jsx';
 import NetworkFundamentals from '../components/kb/NetworkFundamentals.jsx';
 import ApiTestingTypes from '../components/kb/ApiTestingTypes.jsx';
@@ -115,6 +116,7 @@ const TABS = [
   { id: 'sap-grc', label: 'SAP GRC Access Control', icon: ShieldAlert, group: 'IT audit areas', area: 'Internal audit', desc: 'SoD rule set design, Firefighter governance, key transactions, ITGC testing and planning ahead for the next SAP Access Control release.' },
   { id: 'edp', label: 'Endpoint & Data Protection', icon: Smartphone, group: 'GRC: Security architecture', area: 'GRC', desc: 'MDM, DLP, BYOD, ecosystems, mapping, roadmap, evidence and checklists.' },
   { id: 'crypto-algorithms', label: 'Cryptographic Algorithms', icon: Key, group: 'GRC: Security architecture', area: 'GRC', desc: 'AES-128, AES-256 (GCM), ChaCha20-Poly1305, RSA, ECDHE, ECDSA and Ed25519: flow charts, pros and cons' },
+  { id: 'modern-security', label: 'Modern and Emerging Security Topics', icon: ShieldAlert, group: 'GRC: Security architecture', area: 'GRC', desc: 'Post-quantum cryptography, OT and ICS, autonomous systems, CNAPP, FIDO2 and passkeys, risk-adaptive access, SOAR, immutable backups, SSDF, shift-left and memory-safe programming' },
   { id: 'data-governance', label: 'Data Governance', icon: Shield, group: 'GRC: Security architecture', area: 'GRC', desc: 'Data discovery, classification, labelling, data flow mapping and records of processing' },
   { id: 'logistics', label: 'Logistics and Supply Chain Security', icon: Network, group: 'GRC: Industry', area: 'GRC', desc: 'Security, compliance and privacy for logistics, supply chain and transport platforms: hubs, fleets, driver apps, partners and DPDP' },
   { id: 'crypto', label: 'Crypto Exchanges (VDA)', icon: Key, group: 'GRC: Industry', area: 'GRC', desc: 'Security and compliance for crypto exchanges: CERT-In, FIU-IND, DPDP, CCSS, and two anonymised exchange incidents as worked examples' },
@@ -401,6 +403,7 @@ export default function KnowledgeBase() {
     edp: <><EdpTab /><EdrExplainer /><DlpDeepDive /></>,
     crypto: <CryptoExchangeTab />,
     'crypto-algorithms': <CryptoAlgorithms />,
+    'modern-security': <ModernSecurityTopics />,
     secrets: <SecretsScanningTab />,
     change: <><ChangeManagementTab onOpenTab={setTab} /><DeepDiveLinks context="change management" /></>,
     cicd: <><CicdPipelineSecurity onOpenTab={setTab} /><ApiTestingTypes /></>,
