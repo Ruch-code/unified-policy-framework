@@ -92,6 +92,7 @@ const MEGA_MENU_REGIONS = [
       { path: '/knowledge?topic=infra-review#irp-six-measures', label: 'Six urgent hardening measures', desc: 'Patch in 24 hours, MFA, least privilege' },
       { path: '/nist#csf-deep-dive', label: 'NIST CSF 2.0 deep dive', desc: 'Profiles, gap assessment, mapping, KPIs' },
       { path: '/knowledge?topic=sap-grc#sapgrc-deep-dive', label: 'SAP GRC deep dive', desc: 'SoD, firefighter, UAR, audit findings' },
+      { path: '/knowledge?topic=modern-security', label: 'Modern and emerging security', desc: 'PQC, OT and ICS, CNAPP, passkeys, SOAR and more' },
       { path: '/knowledge?topic=it-audit#control-functions', label: 'Control functions', desc: 'Preventive, detective, corrective and more' },
       { path: '/knowledge?topic=cicd#api-testing-types', label: 'API testing types', desc: 'Smoke to fuzz testing' },
       { path: '/iso/22301#continuity-essentials', label: 'BCP, DR and BIA', desc: 'Plan types, test types, RA vs BIA' },
