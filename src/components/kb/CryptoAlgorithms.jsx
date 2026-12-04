@@ -80,6 +80,22 @@ const ALGORITHMS = [
         use: 'TLS certificates, code and document signing, SSH keys on older systems, key wrapping in KMS and HSMs.',
       },
       {
+        id: 'rsa-2048',
+        name: 'RSA 2048-bit',
+        tag: 'The most common RSA key size today',
+        summary: '"2048-bit" is the size of the RSA modulus n (the product of the two primes), about 617 decimal digits. NIST rates RSA-2048 at about 112 bits of security strength, the minimum currently allowed for new keys. It is still the default for most public TLS certificates, SSH keys and many code signing keys.',
+        flow: [
+          ['Generate', 'Create the key pair inside an HSM, cloud KMS or a trusted tool (for example openssl genpkey -algorithm RSA -pkeyopt rsa_keygen_bits:2048), with public exponent 65537.'],
+          ['Protect', 'Keep the private key in the HSM or KMS where possible; restrict and log access; never email or commit it to code.'],
+          ['Use', 'Sign certificates, code or tokens with RSA-PSS, or wrap symmetric keys with RSA-OAEP. In TLS 1.3, RSA only signs; ECDHE agrees the session key.'],
+          ['Rotate', 'Replace keys on a schedule and on suspected compromise; certificates expire and must be renewed with fresh keys.'],
+          ['Plan to retire', 'Move long-lived keys to 3072-bit RSA or elliptic curves now, and plan the move to post-quantum algorithms.'],
+        ],
+        pros: ['Works with almost every system, browser, HSM and certificate authority', 'Allowed by NIST for current use (112-bit strength)', 'Faster than 3072 or 4096-bit RSA, so lower load on busy servers', 'Accepted by PCI DSS and common security baselines as strong cryptography today'],
+        cons: ['Only about 112-bit strength, below the 128-bit level of AES-128 or ECDSA P-256', 'NIST has proposed deprecating 112-bit keys such as RSA-2048 after 2030 and disallowing RSA after 2035', 'Broken by a large enough quantum computer, so data signed or wrapped today with long-term value is at risk', 'Keys of 1024 bits or less are insecure and must be replaced if found'],
+        use: 'Public TLS certificates, internal PKI, SSH keys, code signing, SAML and JWT signing. Audit check: list RSA keys by size, confirm none are below 2048 bits, and see a plan for 3072-bit or elliptic curve keys where data must stay protected beyond 2030.',
+      },
+      {
         id: 'ecdhe',
         name: 'ECDHE (key exchange)',
         tag: 'Elliptic Curve Diffie-Hellman Ephemeral',
