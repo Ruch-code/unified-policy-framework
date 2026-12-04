@@ -1,3 +1,4 @@
+import BehaviourPlaybook from '../components/BehaviourPlaybook.jsx';
 import DeepDiveLinks from '../components/kb/DeepDiveLinks.jsx';
 import OnThisPage from '../components/OnThisPage.jsx';
 import { revealTarget } from '../components/SiteHelpers.jsx';
@@ -512,6 +513,10 @@ function TabPanel({ isDark, activeTab }) {
           <details id="grilling-tables" className="mt-4 rounded-2xl border border-surface-200 dark:border-surface-dark-200 scroll-mt-24">
             <summary className="cursor-pointer px-4 py-3 text-lg font-bold text-navy-900 dark:text-text-dark-primary">Grilling drills: ITGC, ITAC, Agentic AI, Cloud and Infrastructure</summary>
             <div className="px-4 pb-4"><GrillingTables /></div>
+          </details>
+          <details id="behaviour-playbook" className="mt-4 rounded-2xl border border-surface-200 dark:border-surface-dark-200 scroll-mt-24">
+            <summary className="cursor-pointer px-4 py-3 text-lg font-bold text-navy-900 dark:text-text-dark-primary">Professional Behaviour Playbook</summary>
+            <div className="px-4 pb-4"><BehaviourPlaybook /></div>
           </details>
           <div className="mt-8"><Nov2026Questions /></div>
           <CcDownloads groups={['interview']} title="Contact-centre threat modelling interview Q&As" />
