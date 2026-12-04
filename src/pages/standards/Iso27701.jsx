@@ -1,3 +1,4 @@
+import PrivacyControlsMap from '../../components/privacy/PrivacyControlsMap.jsx';
 import LearningFrameworkPage from "../../components/LearningFrameworkPage.jsx";
 
 const FRAMEWORK = {
@@ -168,7 +169,7 @@ const FRAMEWORK = {
 };
 
 export default function Iso27701Page() {
-  return <LearningFrameworkPage framework={FRAMEWORK} />;
+  return <LearningFrameworkPage framework={FRAMEWORK} extraSections={[...(FRAMEWORK.extraSections || []), <PrivacyControlsMap key="privacy-controls-map" />]} />;
 }
 
 export { FRAMEWORK };
