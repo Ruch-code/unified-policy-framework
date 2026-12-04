@@ -99,6 +99,7 @@ const MEGA_MENU_REGIONS = [
       { path: '/knowledge?topic=awareness#ai-fraud-guide', label: 'AI fraud awareness', desc: 'Deepfakes, vishing, BEC playbook' },
       { path: '/ai-governance#ai-guardrails-map', label: 'AI guardrails', desc: 'Input, tool, output and policy guardrails' },
       { path: '/ai-governance#ai-governance-glossary', label: 'AI governance glossary', desc: 'AIGP key terms in four domains' },
+      { path: '/iso-27701#privacy-controls-map', label: '50 privacy controls', desc: 'Operational privacy controls in ten areas' },
       { path: '/knowledge?topic=otherfw#frameworks-by-industry', label: 'Frameworks by industry', desc: 'Which framework applies where' },
       { path: '/knowledge?topic=evidence-checklist', label: 'Audit evidence checklist', desc: 'What to collect for each control' },
       { path: '/knowledge?topic=checklist', label: 'Checklists and downloads', desc: 'Ready-to-use checklists and templates' },
