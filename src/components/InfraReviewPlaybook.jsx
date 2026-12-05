@@ -120,6 +120,44 @@ export default function InfraReviewPlaybook() {
         ]} />
       </Section>
 
+      <Section id="network-upgrade-case" title="Making the case to a system owner: upgrading outdated network device software (Cisco example)">
+        <p className={P}>System owners often resist upgrades because the device &quot;works fine&quot; and an upgrade means downtime and risk. The GRC job is to turn a technical finding into a business decision the owner can make, with the facts, the options and the cost of doing nothing.</p>
+        <h3 className={H3}>1. Gather the facts first</h3>
+        <List items={[
+          'Current software version and model for each device (for example IOS XE, ASA or Firepower Threat Defense).',
+          'Cisco security advisories that affect that version, with severity.',
+          'Whether any of those flaws are on the CISA Known Exploited Vulnerabilities catalogue, meaning attackers already use them.',
+          'End-of-support dates from Cisco\'s end-of-life announcements: after the last date of support, no more security fixes.',
+          'Cisco\'s recommended (suggested) release for the platform, the target version.',
+        ]} />
+        <h3 className={H3}>2. Explain it in the owner&apos;s terms</h3>
+        <Table head={['What the owner cares about', 'How to frame it']} rows={[
+          ['Uptime', 'Edge devices with known flaws are a common way in for attackers; an attack causes a far longer, unplanned outage than a planned upgrade window.'],
+          ['Real-world risk', 'Cisco devices are heavily targeted. In October 2023, a flaw in the IOS XE web interface (CVE-2023-20198) was used to take over tens of thousands of internet-facing devices.'],
+          ['Compliance', 'Unpatched or unsupported network devices are a standard audit finding against ISO 27001, SOC 2 and PCI DSS, and customers and insurers ask about them.'],
+          ['Cost', 'A planned upgrade costs a maintenance window; a breach costs incident response, downtime, notifications and lost trust.'],
+          ['Their own policy', 'The patch management policy already sets timelines for critical fixes; the device is outside it.'],
+        ]} min={640} />
+        <h3 className={H3}>3. Offer options, not just a demand</h3>
+        <Table head={['Option', 'What it involves']} rows={[
+          ['Upgrade (preferred)', 'Move to the recommended release through a change ticket: test in a lab or on the standby unit of a high-availability pair, back up the config, agree a maintenance window and a rollback plan.'],
+          ['Replace', 'If the hardware is end of life, budget a replacement; no upgrade path means no future fixes.'],
+          ['Compensating controls (temporary)', 'Turn off vulnerable features (for example the HTTP or HTTPS management server), allow management only from a management network or jump host with MFA, tighten access lists and increase monitoring.'],
+          ['Formal risk acceptance', 'If the owner still chooses not to upgrade, they sign a risk acceptance with a reason, compensating controls and an expiry date, approved at the right level and recorded in the risk register.'],
+        ]} min={640} />
+        <h3 className={H3}>4. What to say</h3>
+        <p className={P}>&quot;Your firewalls run a version with known, actively exploited vulnerabilities, and it reaches end of support on [date], after which Cisco stops releasing fixes. This is outside our patching policy and will be an audit finding. I am not asking you to take an outage blind: we can test on the standby unit, upgrade in a planned window with a rollback plan, and put temporary protections in place until then. If the business decides to wait, I need you to sign a time-limited risk acceptance so the decision is owned and visible.&quot;</p>
+        <h3 className={H3}>5. Evidence to keep</h3>
+        <List items={[
+          'Device inventory with version, support dates and target release',
+          'Advisory and known-exploited check for each device',
+          'Change tickets, test results and post-upgrade version output',
+          'Signed risk acceptances with expiry dates, and the compensating controls in place',
+          'Patch SLA metric for network devices in management reporting',
+        ]} />
+        <p className={P}><strong>Framework links:</strong> ISO/IEC 27001:2022 A.8.8 (management of technical vulnerabilities), A.8.9 (configuration management), A.8.20 (networks security) and A.8.32 (change management); SOC 2 CC7.1 (vulnerability detection) and CC8.1 (change management); PCI DSS requirement 6.3.3 (critical security patches within one month of release) where card data is in scope; CIS Control 7 (continuous vulnerability management).</p>
+      </Section>
+
       <Section id="firewall" title="4. Firewall rule review register">
         <Table head={FIREWALL_COLUMNS} rows={FIREWALL_EXAMPLES} min={1500} />
         <p className={`mt-2 ${P}`}>{FIREWALL_NOTE}</p>
