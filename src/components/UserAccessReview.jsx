@@ -545,6 +545,88 @@ export default function UserAccessReview({ isDark = false }) {
           </details>
         </section>
 
+        {/* Accounts not removed */}
+        <section id="uar-not-removed" className="mt-16">
+          <details className="rounded-xl border border-gray-200 dark:border-slate-700 p-5">
+            <summary className="cursor-pointer text-2xl font-bold text-navy-900 dark:text-text-dark-primary">When a few accounts were not removed: what to do and what to recommend</summary>
+            <div className="mt-4 space-y-4 text-sm text-navy-600 dark:text-text-dark-secondary">
+              <p>A common situation: the review or a leaver check finds two or three accounts that should already be gone, such as people who left months ago, or access a reviewer marked &quot;remove&quot; that was never actually removed. A small number does not mean the problem is small. What matters is what those accounts could reach, whether anyone used them, and why the control missed them.</p>
+
+              <h4 className="font-bold text-navy-900 dark:text-text-dark-primary">1. Contain it now (same day)</h4>
+              <ol className="list-decimal pl-5 space-y-1">
+                <li>Disable the accounts immediately; delete later once evidence is kept.</li>
+                <li>Revoke their sessions, tokens, API keys and personal access tokens, and rotate any shared passwords they knew.</li>
+                <li>Take screenshots or exports showing the account status before and after, with dates.</li>
+              </ol>
+
+              <h4 className="font-bold text-navy-900 dark:text-text-dark-primary">2. Check whether the access was used</h4>
+              <ol className="list-decimal pl-5 space-y-1">
+                <li>Pull login and activity logs from the leave date (or the review decision date) to today.</li>
+                <li>If there was any activity after the person left, treat it as a security incident: find out what was accessed or changed, and follow the incident process.</li>
+                <li>If there was no activity, keep the log extract as evidence; it is the main thing that limits the impact.</li>
+              </ol>
+
+              <h4 className="font-bold text-navy-900 dark:text-text-dark-primary">3. Size it</h4>
+              <div className="grid gap-2 sm:grid-cols-2">
+                {[
+                  ['What could the account reach?', 'Privileged or production access is far more serious than read-only access to a low-risk tool.'],
+                  ['Was it used after the person left?', 'Used is an incident; unused is a control failure with no known impact.'],
+                  ['How long was it active?', 'Days is a timing issue; months points to a broken process.'],
+                  ['Is it isolated or wider?', 'Re-run the leaver check for the whole period and all in-scope systems, not only the ones you found. Two or three found often means more not yet found.'],
+                  ['Was there another barrier?', 'For example SSO already disabled, so the app could not be reached without the network or identity provider.'],
+                  ['How was it found?', 'Found by your own review shows the detective control works; found by the auditor is worse.'],
+                ].map(([t, d]) => <div key={t} className="rounded-lg border border-gray-200 dark:border-slate-700 p-3"><p className="font-semibold text-navy-900 dark:text-text-dark-primary">{t}</p><p>{d}</p></div>)}
+              </div>
+
+              <h4 className="font-bold text-navy-900 dark:text-text-dark-primary">4. Find the root cause</h4>
+              <ul className="list-disc pl-5 space-y-1">
+                <li>The app is not connected to SSO or automatic deprovisioning, so removal relied on a manual ticket.</li>
+                <li>The HR leaver notice was late, or contractors are not in the HR system at all.</li>
+                <li>The review decision was recorded but no removal ticket was raised, or the ticket was closed without proof.</li>
+                <li>A local or secondary account existed outside the identity provider.</li>
+                <li>No regular check compares HR leavers with active accounts.</li>
+              </ul>
+
+              <h4 className="font-bold text-navy-900 dark:text-text-dark-primary">5. What I would recommend (GRC view)</h4>
+              <div className="overflow-x-auto rounded border border-gray-200 dark:border-slate-700" tabIndex={0} role="region" aria-label="Recommendations for accounts not removed">
+                <table className="w-full text-sm" style={{ minWidth: 640 }}>
+                  <thead className="bg-gray-50 dark:bg-slate-800"><tr>{['Recommendation', 'Why'].map((h) => <th key={h} scope="col" className="text-left p-3 font-semibold text-navy-900 dark:text-text-dark-primary">{h}</th>)}</tr></thead>
+                  <tbody>{[
+                    ['Log it as a control deviation in the issue tracker, with an owner and due date', 'It shows the issue is managed, not hidden, and feeds risk and management reporting.'],
+                    ['Connect the affected apps to SSO and automatic deprovisioning from HR', 'Removes the manual step that failed.'],
+                    ['Run a regular reconciliation of HR leavers against active accounts in every in-scope system', 'Catches the next miss quickly, including apps outside SSO.'],
+                    ['Bring contractors into the same leaver process, with an end date on the account', 'Contractors are the most common gap.'],
+                    ['Close the loop on every review: decision, removal ticket, proof of removal', 'A decision without proof of removal does not count.'],
+                    ['Track a metric: leaver accounts removed within the agreed time', 'Shows the fix works and gives early warning.'],
+                    ['Look back over the whole audit period and report the full result', 'Auditors will test it anyway; finding the rest yourself is far better.'],
+                  ].map((r) => <tr key={r[0]} className="border-t border-gray-200 dark:border-slate-700">{r.map((c, j) => <td key={j} className={j === 0 ? 'p-3 align-top font-medium text-navy-900 dark:text-text-dark-primary' : 'p-3 align-top'}>{c}</td>)}</tr>)}</tbody>
+                </table>
+              </div>
+
+              <h4 className="font-bold text-navy-900 dark:text-text-dark-primary">6. How the auditor will see it</h4>
+              <ul className="list-disc pl-5 space-y-1">
+                <li>Auditors usually test every leaver in the period for timely removal, so these accounts will appear as exceptions. Tell the auditor early and give them the facts; do not try to fix the record quietly.</li>
+                <li>They will weigh the same factors: access level, use after leaving, how long, how many out of the total leavers, and any other barrier.</li>
+                <li>Likely outcomes range from an exception noted with no wider impact, to a SOC 2 exception in the report, an ISO 27001 nonconformity, or a deficiency in a financial controls audit if the system matters for financial reporting.</li>
+                <li>What helps most: proof the accounts were not used, a complete look-back, a clear root cause, and corrective action already under way.</li>
+              </ul>
+
+              <h4 className="font-bold text-navy-900 dark:text-text-dark-primary">Evidence pack</h4>
+              <ul className="list-disc pl-5 space-y-1">
+                <li>List of affected accounts with leave date, removal date and days active</li>
+                <li>Before and after screenshots or exports of account status</li>
+                <li>Activity log extract from leave date to removal, with the conclusion</li>
+                <li>Full-period reconciliation of leavers against active accounts</li>
+                <li>Issue tracker entry with root cause, owner, corrective actions and dates</li>
+                <li>Incident record, if any activity was found after leaving</li>
+              </ul>
+
+              <p><strong>How to say it in an interview:</strong> I would disable the accounts the same day, revoke their tokens and rotate anything shared, then check the logs for any use after the person left. If there was use, it becomes an incident. Then I would look back over the whole period, find the root cause, log it as a deviation with an owner, and fix the process, for example by connecting the apps to SSO and adding a regular leaver reconciliation. I would tell the auditor early, with evidence of no use and the corrective plan.</p>
+              <p><strong>Framework links:</strong> ISO/IEC 27001:2022 A.5.18 (access rights, including removal), A.6.5 (responsibilities after termination), A.5.24 to A.5.26 (incident handling if there was use) and clause 10.2 (nonconformity and corrective action); SOC 2 CC6.2 (removing access when no longer needed) and CC4.2 (communicating and fixing deficiencies).</p>
+            </div>
+          </details>
+        </section>
+
         {/* Where AI helps */}
         <section id="uar-ai" className="mt-16">
           <h3 className="text-2xl font-bold text-navy-900 dark:text-text-dark-primary mb-3">Where AI Helps in Access Reviews</h3>
