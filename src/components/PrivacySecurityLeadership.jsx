@@ -35,6 +35,23 @@ export default function PrivacySecurityLeadership() {
         ]} />
         <p className="mt-2"><strong>Simple rule:</strong> the DPO should not report to someone whose work they are supposed to audit or challenge, and should not be the person who decides why and how personal data is processed. GDPR Art. 38(3) says the DPO reports directly to the highest management level and must not be dismissed or penalised for doing the job. Art. 38(6) allows other duties only if they do not create a conflict of interest.</p>
         <p className="mt-2">In smaller companies one person may hold the CPO and DPO titles. That can work if they do not also decide the purposes and means of processing, and the arrangement is documented.</p>
+        <h3 id="can-ciso-be-dpo" className="mt-5 mb-1 text-base font-semibold text-gray-900 dark:text-white scroll-mt-24">Can the CISO also be the DPO?</h3>
+        <p>Legally it is not ruled out, but it is rarely a good idea. India&apos;s DPDP Act (Section 10) does not expressly prohibit dual roles. GDPR Articles 37 to 39 require the DPO to have expertise, adequate resources and functional independence, and any other duties must not create a conflict of interest.</p>
+        <Table head={['', 'DPO (privacy oversight)', 'CISO (security execution)']} rows={[
+          ['Purpose', 'Protects personal data and oversees privacy compliance', 'Protects critical data and digital infrastructure'],
+          ['Core duties', 'Represents the Significant Data Fiduciary under the DPDP Act; point of contact for grievance redressal; advises and monitors compliance', 'Develops and enforces security policies; inventories assets and assesses cyber risk; investigates and responds to incidents; runs awareness and training'],
+          ['Accountable to', 'The Board of Directors or similar governing body; under DPDP, based in India', 'Executive management or the board; aligns security strategy with risk appetite'],
+          ['Needs', 'Privacy expertise, adequate resources and independent judgement', 'Security expertise, budget and authority to enforce controls'],
+        ]} />
+        <p className="mt-2"><strong>Why combining the roles creates risk:</strong></p>
+        <ul className="list-disc pl-5 space-y-1">
+          <li><strong>Self-review:</strong> the DPO would be judging their own security decisions.</li>
+          <li><strong>Underreporting:</strong> it is harder to report shortcomings in a programme you run.</li>
+          <li><strong>Conflict of interest:</strong> security budget and delivery pressures can outweigh privacy concerns.</li>
+          <li><strong>Less independent oversight:</strong> the board loses a second, separate view on personal data risk.</li>
+        </ul>
+        <p className="mt-2"><strong>Recommended model:</strong> keep the roles separate, both with a line to the board or governing body. The DPO provides privacy oversight and the CISO leads security execution. They collaborate closely: align goals, share critical information, coordinate breach response together and jointly protect personal data. If one person must hold both roles in a small organisation, document the conflict assessment, give the board direct access, and add independent review (for example internal audit) of the security decisions affecting personal data.</p>
+        <p className="mt-2 font-semibold">Separate responsibilities. Collaborate closely.</p>
         <p className="mt-2 text-xs text-gray-500 dark:text-gray-400">Under India's DPDP Act, a DPO is required only for a Significant Data Fiduciary, must be based in India and is responsible to the Board of Directors or similar governing body (Section 10(2)(a)).</p>
       </div>
     </details>
