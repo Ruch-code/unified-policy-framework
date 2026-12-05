@@ -1,3 +1,4 @@
+import UnifiedIdentityGovernance from '../components/UnifiedIdentityGovernance.jsx';
 import BehaviourPlaybook from '../components/BehaviourPlaybook.jsx';
 import DeepDiveLinks from '../components/kb/DeepDiveLinks.jsx';
 import OnThisPage from '../components/OnThisPage.jsx';
@@ -558,6 +559,9 @@ function TabPanel({ isDark, activeTab }) {
             </ErrorBoundary>
             <ErrorBoundary>
               <AccessSod />
+            </ErrorBoundary>
+            <ErrorBoundary>
+              <UnifiedIdentityGovernance />
             </ErrorBoundary>
             <CcDownloads groups={['access']} title="Contact-centre access review checklist" />
             <EngPartnershipLink className="mt-6" only={['eng-access']} />
