@@ -30,7 +30,7 @@ export default function AiGovSecCompliance() {
       <div className="grid gap-2 sm:grid-cols-2">
         {OVERLAPS.map(([t, d]) => <div key={t} className="rounded-lg border border-gray-200 dark:border-gray-700 p-3 text-sm break-words"><p className="font-semibold text-gray-900 dark:text-white">{t}</p><p className="text-gray-700 dark:text-gray-300">{d}</p></div>)}
       </div>
-      <p className="mt-3 text-sm text-gray-700 dark:text-gray-300"><strong>Typical anchors:</strong> governance in ISO/IEC 42001 and the NIST AI RMF Govern function; security in the OWASP Top 10 for LLM Applications and the guardrails above; compliance in the EU AI Act, GDPR and DPDP, with evidence kept for audits.</p>
+      <p className="mt-3 text-sm text-gray-700 dark:text-gray-300"><strong>Typical anchors:</strong> governance in ISO/IEC 42001 and the NIST AI RMF Govern function; security in the OWASP Top 10 for LLM Applications and the AI guardrails section on this page; compliance in the EU AI Act, GDPR and DPDP, with evidence kept for audits.</p>
     </details>
   );
 }
