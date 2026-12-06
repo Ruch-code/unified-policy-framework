@@ -11,6 +11,7 @@ import AgentHarnessLayers from '../components/aiAssurance/AgentHarnessLayers.jsx
 import AiFrameworksAtAGlance from '../components/aiAssurance/AiFrameworksAtAGlance.jsx';
 import AiGuardrailsMap from '../components/aiAssurance/AiGuardrailsMap.jsx';
 import AiGovSecCompliance from '../components/aiAssurance/AiGovSecCompliance.jsx';
+import AiRiskPeriodicTable from '../components/aiAssurance/AiRiskPeriodicTable.jsx';
 import AiFieldsMap from '../components/aiAssurance/AiFieldsMap.jsx';
 import AiGovernanceGlossary from '../components/aiAssurance/AiGovernanceGlossary.jsx';
 import AiGovernanceSixLayers from '../components/aiAssurance/AiGovernanceSixLayers.jsx';
@@ -207,6 +208,7 @@ export default function AIGovernance({ isDark = false }) {
         </section>
 
         <AiGovSecCompliance />
+        <AiRiskPeriodicTable />
         <AiFieldsMap />
         <AiGovernanceGlossary />
         <AiFrameworksAtAGlance />

@@ -1,0 +1,94 @@
+// 42 AI risks grouped into six domains (seven each), for banks and other regulated firms.
+import { useState } from 'react';
+
+const DOMAINS = [
+  ['Data', 'border-sky-300 dark:border-sky-800', [
+    ['DQ', 'Data quality', 'Source data is inaccurate or incomplete'],
+    ['DL', 'Data lineage', 'Where the data came from is unclear'],
+    ['DP', 'Data poisoning', 'Training or reference data is deliberately tampered with'],
+    ['PX', 'Privacy exposure', 'Personal data is revealed without authorisation'],
+    ['VE', 'Vector and embedding weaknesses', 'Retrieval stores are not secured'],
+    ['DD', 'Data drift', 'Real-world data patterns move away from training data'],
+    ['SD', 'Sensitive disclosure', 'Confidential information leaks through outputs'],
+  ]],
+  ['Model', 'border-amber-300 dark:border-amber-800', [
+    ['HL', 'Hallucination', 'Outputs are wrong but sound confident'],
+    ['BI', 'Model bias', 'Decisions treat groups unequally'],
+    ['MD', 'Model drift', 'Performance degrades over time'],
+    ['EX', 'Explainability gap', 'Decisions cannot be explained'],
+    ['RB', 'Robustness gap', 'Behaviour breaks under unusual inputs'],
+    ['EV', 'Evaluation gap', 'Testing before and after release is too thin'],
+    ['OH', 'Output handling', 'Outputs are used without validation'],
+  ]],
+  ['Agent', 'border-sky-300 dark:border-sky-800', [
+    ['PG', 'Prompt injection and goal hijack', 'An agent’s objectives are taken over'],
+    ['TM', 'Tool misuse and execution', 'Tools are run unsafely'],
+    ['EA', 'Excessive agency', 'Autonomous actions go beyond what is controlled'],
+    ['IA', 'Identity and privilege abuse', 'Agents gain access they should not have'],
+    ['MP', 'Memory poisoning', 'Agent context or memory is corrupted'],
+    ['RA', 'Rogue agents', 'Autonomous behaviour no longer matches intent'],
+    ['HT', 'Human-agent trust exploitation', 'People over-trust what agents produce'],
+  ]],
+  ['Security', 'border-amber-300 dark:border-amber-800', [
+    ['AP', 'API abuse', 'Interfaces are used without authorisation'],
+    ['TT', 'Token theft', 'Access credentials are compromised'],
+    ['SE', 'Secret exposure', 'Keys and other secrets are leaked'],
+    ['SC', 'Supply-chain risk', 'External models, libraries or data are compromised'],
+    ['ME', 'Model extraction', 'The model is copied through repeated queries'],
+    ['SL', 'System prompt leakage', 'Hidden system instructions are exposed'],
+    ['IC', 'Inter-agent insecurity', 'Messages between agents are spoofed'],
+  ]],
+  ['Operations', 'border-sky-300 dark:border-sky-800', [
+    ['LA', 'Latency risk', 'Responses are too slow for the business process'],
+    ['UC', 'Unbounded consumption', 'Inference spend is not capped'],
+    ['MG', 'Monitoring gap', 'Production failures go unnoticed'],
+    ['TG', 'Traceability gap', 'No evidence of what was executed'],
+    ['CF', 'Cascade failure', 'One agent failure spreads to others'],
+    ['RG', 'Rollback gap', 'Agent actions cannot be reversed'],
+    ['TP', 'Third-party concentration', 'Too much dependence on one vendor'],
+  ]],
+  ['Governance', 'border-amber-300 dark:border-amber-800', [
+    ['DO', 'Decision ownership', 'Accountability boundaries are unclear'],
+    ['HO', 'Human oversight', 'Human review is insufficient'],
+    ['CR', 'Compliance risk', 'Regulatory requirements are breached'],
+    ['AG', 'Audit gap', 'Evidence for decisions is missing'],
+    ['IP', 'IP and copyright', 'Ownership rights over inputs or outputs are unclear'],
+    ['PD', 'Policy drift', 'Governance controls fall out of date'],
+    ['SA', 'Shadow AI', 'AI systems are in use but not registered'],
+  ]],
+];
+
+export default function AiRiskPeriodicTable() {
+  const [domain, setDomain] = useState('All');
+  let n = 0;
+  return (
+    <details id="ai-risk-periodic-table" className="my-6 rounded-2xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 p-4 sm:p-5 scroll-mt-24">
+      <summary className="cursor-pointer text-lg font-bold text-gray-900 dark:text-white">AI risk periodic table: 42 risks in six domains</summary>
+      <p className="mt-2 text-sm text-gray-700 dark:text-gray-300">A checklist of AI risks that banks and other regulated firms should have controls for, grouped into data, model, agent, security, operations and governance. Use it to test whether an AI risk register is complete.</p>
+      <div className="mt-3 flex flex-wrap gap-2">
+        {['All', ...DOMAINS.map((d) => d[0])].map((d) => (
+          <button key={d} type="button" onClick={() => setDomain(d)} className={`rounded-full px-3 py-1 text-xs font-semibold border ${domain === d ? 'bg-gray-900 text-white dark:bg-white dark:text-gray-900' : 'border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-300'}`}>{d}</button>
+        ))}
+      </div>
+      {DOMAINS.map(([name, border, risks]) => {
+        const start = n + 1; n += risks.length;
+        if (domain !== 'All' && domain !== name) return null;
+        return (
+          <div key={name} className="mt-4">
+            <h3 className="mb-2 font-semibold text-gray-900 dark:text-white">{name} risks <span className="text-xs font-normal text-gray-500 dark:text-gray-400">({start} to {start + risks.length - 1})</span></h3>
+            <div className="grid gap-2 grid-cols-1 sm:grid-cols-2 lg:grid-cols-4">
+              {risks.map(([code, title, desc], i) => (
+                <div key={code} className={`rounded-lg border-2 ${border} p-3 break-words`}>
+                  <p className="text-xs font-mono text-gray-500 dark:text-gray-400">{start + i}. {code}</p>
+                  <p className="font-semibold text-sm text-gray-900 dark:text-white">{title}</p>
+                  <p className="text-sm text-gray-700 dark:text-gray-300">{desc}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        );
+      })}
+      <p className="mt-4 text-sm text-gray-700 dark:text-gray-300"><strong>Related:</strong> agent and security risks line up with the OWASP Top 10 for LLM Applications and the AI guardrails section on this page; shadow AI has its own section on this page.</p>
+    </details>
+  );
+}
