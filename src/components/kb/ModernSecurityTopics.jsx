@@ -74,6 +74,16 @@ export default function ModernSecurityTopics() {
           ['FIPS 205: SLH-DSA', 'Hash-based digital signatures, based on SPHINCS+.'],
           ['Published', 'NIST released these three standards in August 2024 and has proposed retiring RSA and elliptic-curve algorithms by 2035.'],
         ]} />
+        <h3 id="nist-pqc-standards" className={`${H} scroll-mt-24`}>NIST post-quantum standards at a glance</h3>
+        <Cards items={[
+          ['FIPS 203 (ML-KEM), final', 'General-purpose key establishment; the main replacement for RSA and elliptic-curve key exchange.'],
+          ['FIPS 204 (ML-DSA), final', 'Primary digital signature standard for most uses.'],
+          ['FIPS 205 (SLH-DSA), final', 'Hash-based signatures; a conservative backup that relies only on hash function security.'],
+          ['FIPS 206 (FN-DSA), in progress', 'Signatures based on FALCON, with smaller signatures; still being finalised by NIST.'],
+          ['HQC, selected', 'Chosen in March 2025 as a backup key establishment algorithm built on different maths from ML-KEM; a draft standard is to follow.'],
+          ['SP 800-208', 'Stateful hash-based signatures (LMS and XMSS), already approved for uses such as firmware and code signing where state can be managed carefully.'],
+          ['Transition guidance (NIST IR 8547)', 'Sets out the move away from RSA and elliptic-curve algorithms, with deprecation proposed after 2030 and disallowance by 2035.'],
+        ]} />
         <h3 className={H}>What to do now</h3>
         <Ul items={[
           'Build a cryptographic inventory: where RSA and elliptic-curve keys are used (TLS, VPN, code signing, certificates, HSMs, vendor products).',
