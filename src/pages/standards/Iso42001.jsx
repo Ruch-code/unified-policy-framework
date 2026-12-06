@@ -7,6 +7,7 @@ import { VibePlatformLink } from "../../components/playbook/VibePlatformScenario
 import Iso42001Library from "../../components/iso42001/Iso42001Library.jsx";
 import PolicyTemplateLibrary from "../../components/iso42001/PolicyTemplateLibrary.jsx";
 import Iso42001Levels from "../../components/iso42001/Iso42001Levels.jsx";
+import Iso42001AnnexCD from "../../components/iso42001/Iso42001AnnexCD.jsx";
 import { ITGC_MAPPING } from "../../data/iso42001.js";
 
 const FRAMEWORK = {
@@ -209,6 +210,7 @@ export default function Iso42001Page() {
       <div className="max-w-6xl mx-auto px-4">
         <Iso42001Levels />
         <Iso42001Library />
+        <Iso42001AnnexCD />
         <PolicyTemplateLibrary />
         <AimsRoadmap />
         <AiLifecycleCrosswalk />
