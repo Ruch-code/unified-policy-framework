@@ -1,3 +1,4 @@
+import PciQsaGuide from "../../components/pci/PciQsaGuide.jsx";
 import LearningFrameworkPage from "../../components/LearningFrameworkPage.jsx";
 
 const FRAMEWORK = {
@@ -831,7 +832,12 @@ const FRAMEWORK = {
 };
 
 export default function PciDss() {
-  return <LearningFrameworkPage framework={FRAMEWORK} />;
+  return (
+    <>
+      <LearningFrameworkPage framework={FRAMEWORK} />
+      <PciQsaGuide />
+    </>
+  );
 }
 
 export { FRAMEWORK };
