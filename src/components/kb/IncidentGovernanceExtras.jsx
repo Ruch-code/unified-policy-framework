@@ -82,7 +82,7 @@ export default function IncidentGovernanceExtras() {
 
         <h3 className={H}>Regulatory clocks</h3>
         {breach && <SortableGrid label="Incident regulatory clocks" headers={breach.columns} rows={breach.rows} file="incident-regulatory-clocks" min={1000} />}
-        <p className={P}>Same data as the <Link className="ui-link" to="/cheat-sheets#breach-deadlines">breach notification deadlines cheat sheet</Link>. Sector regulators such as RBI and SEBI can set their own reporting timelines; check the current circulars for your licence.</p>
+        <p className={P}>Same data as the <Link className="ui-link" to="/cheat-sheets#breach-deadlines">breach notification deadlines cheat sheet</Link>. For Indian regulators (CERT-In, RBI, NHB, SEBI, IRDAI, PFRDA and the Data Protection Board), see <Link className="ui-link" to="/cheat-sheets#india-incident-reporting">cyber incident reporting in India</Link>. Sector regulators such as RBI and SEBI can set their own reporting timelines; check the current circulars for your licence.</p>
 
         <h3 className={H}>Security incident vs ITSM major incident</h3>
         <p className={P}>An ITSM major incident is a serious service outage handled to restore service fast, usually by IT operations. A security incident is a threat to confidentiality, integrity or availability caused by an attack or misuse, handled by security with evidence preservation and possible legal notification. One event can be both: ransomware is a major outage and a security incident, so both processes run with clear handoffs and one incident commander.</p>
