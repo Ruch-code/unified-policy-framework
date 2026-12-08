@@ -1,3 +1,4 @@
+import { FrameworkControlEvidence } from '../../components/kb/ControlEvidenceCatalog.jsx';
 import { useEffect } from 'react';
 import EvidenceChecklistLink from "../../components/EvidenceChecklistLink.jsx";
 import { EngPartnershipLink } from "../../components/engineering/EngineeringPartnership.jsx";
@@ -236,6 +237,7 @@ export default function Iso27001LiPage() {
   return (
     <>
       <LearningFrameworkPage framework={FRAMEWORK_WITH_EVIDENCE} extraSections={[<SoaCloudDeptMapping key="soa-cloud" />, <Iso9001IntegratedIms key="iso9001-ims" />]} />
+      <FrameworkControlEvidence framework="ISO 27001" />
       <Iso2013vs2022 />
       <Iso27001MandatoryDocs />
       <Iso27001AuditJourney />

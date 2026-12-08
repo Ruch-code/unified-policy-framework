@@ -1,3 +1,4 @@
+import { FrameworkControlEvidence } from '../../components/kb/ControlEvidenceCatalog.jsx';
 import EvidenceChecklistLink from "../../components/EvidenceChecklistLink.jsx";
 import Soc2MandatoryPolicies from '../../components/Soc2MandatoryPolicies.jsx';
 import { SOC2_POLICY_GAPS } from "../../data/startupVariants.js";
@@ -1220,6 +1221,7 @@ export default function Soc2() {
   return (
     <>
       <LearningFrameworkPage framework={SOC2_PAGE} />
+      <FrameworkControlEvidence framework="SOC 2" />
       <EvidenceChecklistLink framework="SOC 2" />
       <div id="engineering-partnership-links" className="max-w-6xl mx-auto px-4 my-8 scroll-mt-24"><EngPartnershipLink set="soc2" /></div>
     </>
