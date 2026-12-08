@@ -55,6 +55,7 @@ import FrameworksByIndustry from '../components/kb/FrameworksByIndustry.jsx';
 import SecretsScanningTab from '../components/SecretsScanningTab.jsx';
 import AuditObservations from '../components/AuditObservations.jsx';
 import CicdPipelineSecurity from '../components/CicdPipelineSecurity.jsx';
+import DevOpsGrcCollaboration from '../components/kb/DevOpsGrcCollaboration.jsx';
 import ChangeManagementTab from '../components/ChangeManagementTab.jsx';
 import BomTab from '../components/BomTab.jsx';
 import ItgcGapsKb from '../components/ItgcGapsKb.jsx';
@@ -407,7 +408,7 @@ export default function KnowledgeBase() {
     'modern-security': <ModernSecurityTopics />,
     secrets: <SecretsScanningTab />,
     change: <><ChangeManagementTab onOpenTab={setTab} /><DeepDiveLinks context="change management" /></>,
-    cicd: <><CicdPipelineSecurity onOpenTab={setTab} /><ApiTestingTypes /></>,
+    cicd: <><CicdPipelineSecurity onOpenTab={setTab} /><DevOpsGrcCollaboration /><ApiTestingTypes /></>,
     bom: <BomTab onOpenTab={setTab} />,
     evidence: <EvidenceAutomationKb />,
     sysdesign: <SystemDesignKb />,
