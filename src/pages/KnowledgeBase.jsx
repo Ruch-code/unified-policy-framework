@@ -67,7 +67,8 @@ import AuditReadinessPlan, { ARP_PARTS } from '../components/AuditReadinessPlan.
 import ImplementationGuide, { IMPL_PARTS } from '../components/ImplementationGuide.jsx';
 import LogisticsSecurity from '../components/LogisticsSecurity.jsx';
 import KpiKriLibrary from '../components/maturity/KpiKriLibrary.jsx';
-import InfraReviewPlaybook, { IRP_PARTS } from '../components/InfraReviewPlaybook.jsx';
+import InfraReviewPlaybook, { IRP_PARTS, NET_PARTS } from '../components/InfraReviewPlaybook.jsx';
+import { NetworkSecurityIntro, VersionUpgradeChecks, NetworkInterviewQuestions } from '../components/kb/NetworkSecurityHub.jsx';
 
 const order = ['soc2', 'iso27001', 'iso42001', 'pci', 'hipaa', 'nist', 'gdpr', 'cis', 'hitrust', 'dpdpa', 'fedramp', 'cjis'];
 const EDP_TABS = [
@@ -108,8 +109,8 @@ const TABS = [
   { id: 'bom', label: 'SBOM, AIBOM & ABOM', icon: Package, group: 'GRC: Engineering and change', area: 'GRC', desc: 'Software, AI and agent bills of materials and why they matter.' },
   { id: 'sysdesign', label: 'System Design for GRC', icon: Network, group: 'GRC: Engineering and change', area: 'GRC', desc: '53 system design concepts explained for GRC work, with examples.' },
   { id: 'zerotrust', label: 'Zero Trust and Shadow IT', icon: BookOpenCheck, group: 'GRC: Security architecture', area: 'GRC', desc: 'Zero trust principles and shadow IT, with practical examples.' },
-  { id: 'infranet', label: 'Infra & Network Audit', icon: Network, group: 'IT audit areas', area: 'Internal audit', desc: 'Infrastructure and network audit areas and evidence, plus fundamentals: devices, OSI attacks, firewalls, IDS and IPS, proxies, NAT, DNS, VPN, authentication and email security.' },
-  { id: 'infra-review', label: 'Infrastructure Security Review Playbook', icon: Network, group: 'IT audit areas', area: 'Internal audit', desc: 'End-to-end review of network, BC/DR, incident response, access and firewall rules, with priority, effort, rollback and owners for each fix, plus key rotation and contractor access scenarios', parts: IRP_PARTS, partPrefix: 'irp' },
+  { id: 'infranet', label: 'Network Security', icon: Network, group: 'IT audit areas', area: 'Internal audit', also: 'GRC: Security architecture', desc: 'Firewall rule reviews and ports, VPN and segmentation, version upgrade checks, network audit checklist, networking fundamentals and interview questions.', parts: NET_PARTS, partPrefix: 'irp' },
+  { id: 'infra-review', label: 'Infrastructure Security Review Playbook', icon: Network, group: 'IT audit areas', area: 'Internal audit', desc: 'End-to-end review of BC/DR, incident response and access management (network and firewall review is in Network Security), with priority, effort, rollback and owners for each fix, plus key rotation and contractor access scenarios', parts: IRP_PARTS, partPrefix: 'irp' },
   { id: 'infra-consulting', label: 'Infrastructure Management Consulting', icon: ShieldAlert, group: 'IT audit areas', area: 'Internal audit', desc: 'Assess performance, optimise VMware and Hyper-V, plan AWS and Azure migrations, review Cisco and Fortinet network posture, and run ITIL operations in ServiceNow.' },
   { id: 'cloud-testing', label: 'Cloud Control Testing Guide', icon: ShieldAlert, group: 'IT audit areas', area: 'Internal audit', desc: 'Testing SOC 2 CC6, CC7, CC8, A1 and HIPAA 164.308 and 164.312 directly in AWS, GCP and Azure', parts: CCT_PARTS },
   { id: 'erp', label: 'ERP Security Review', icon: ShieldAlert, group: 'IT audit areas', area: 'Internal audit', desc: 'Privileged accounts, critical transactions, SoD, change transports and logging in ERP systems' },
@@ -417,7 +418,7 @@ export default function KnowledgeBase() {
     'it-audit': <><ControlFunctions /><ItAuditToolkit /><GitcCaseStudy /></>,
     rcsa: <RcsaTab />,
     'data-governance': <DataGovernanceTab />,
-    'cloud-testing': <><CloudTestingGuide /><CloudRunGrc /></>,
+    'cloud-testing': <><CloudTestingGuide /><CloudRunGrc /><CloudLegacyPrimer /></>,
     'audit-readiness': <AuditReadinessPlan />,
     'implementation': <ImplementationGuide />,
     'logistics': <LogisticsSecurity />,
@@ -434,7 +435,7 @@ export default function KnowledgeBase() {
     'customer-trust': <CustomerTrustTab />,
     awareness: <AwarenessTab />,
     zerotrust: <ZeroTrustShadowIt />,
-    infranet: <><InfraNetworkAudit /><NetworkFundamentals /><CloudLegacyPrimer /></>,
+    infranet: <><NetworkSecurityIntro /><InfraReviewPlaybook network /><VersionUpgradeChecks /><InfraNetworkAudit /><NetworkFundamentals /><NetworkInterviewQuestions /></>,
     'threat-news': <ThreatNewsNov2026 />,
     tooling: <GrcToolingKb />,
     gaps: <ItgcGapsKb initialFramework={new URLSearchParams(location.search).get('gapfw') || 'all'} />,

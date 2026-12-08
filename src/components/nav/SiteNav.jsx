@@ -19,7 +19,7 @@ export const SITE_SECTIONS = [
     ['home', 'password-policies', 'Password Policies and Auth'],
     ['kb', 'gaps', 'Common Gaps (ITGC)'],
     ['kb', 'it-audit', 'IT Audit Toolkit'],
-    ['kb', 'infranet', 'Infra and Network Audit'],
+    ['kb', 'infranet', 'Network Security'],
     ['kb', 'infra-review', 'Infrastructure Security Review Playbook'],
     ['kb', 'infra-consulting', 'Infrastructure Management Consulting'],
     ['kb', 'erp', 'ERP Security Review'],

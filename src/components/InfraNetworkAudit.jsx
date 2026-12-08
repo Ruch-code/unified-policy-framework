@@ -40,7 +40,7 @@ export default function InfraNetworkAudit() {
       <Rows label="Traffic checks" headers={['Check', 'What it confirms']} rows={D.TRAFFIC_CHECKS} />
       <Sub>Common ports</Sub>
       <Rows label="Common ports" headers={['Port', 'Service', 'Audit view']} rows={D.PORTS} min={700} />
-      <p className={`text-sm max-w-3xl ${TXT}`}>Secure, insecure, conditionally acceptable and high-risk port tables are in the <a className="ui-link" href="/knowledge?topic=infra-review">Infra Review Playbook, firewall rule review section</a>.</p>
+      <p className={`text-sm max-w-3xl ${TXT}`}>Secure, insecure, conditionally acceptable and high-risk port tables are in the <a className="ui-link" href="#irp-firewall">firewall rule review register in this topic</a>.</p>
 
       <Sub>Email security</Sub>
       <Rows label="Email security" headers={['Control', 'What it does', 'What good looks like']} rows={D.EMAIL_SECURITY} min={900} />

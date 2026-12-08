@@ -81,7 +81,7 @@ const MEGA_MENU_REGIONS = [
     frameworks: [
       { path: '/knowledge?topic=infranet#infra-network-audit', label: 'Network security audit', desc: 'Devices, OSI layers and attacks, ports, wireless' },
       { path: '/knowledge?topic=infranet#nf-firewall', label: 'Firewalls', desc: 'How a firewall decides, types, rule review' },
-      { path: '/knowledge?topic=infra-review#irp-network-basics', label: 'VPN, allow-lists and default deny', desc: 'Ingress, egress and firewall basics' },
+      { path: '/knowledge?topic=infranet#irp-network-basics', label: 'VPN, allow-lists and default deny', desc: 'Ingress, egress and firewall basics' },
       { path: '/knowledge?topic=infranet#nf-email', label: 'Email security', desc: 'SPF, DKIM, DMARC and email delivery' },
       { path: '/knowledge?topic=infranet#nf-dns', label: 'DNS record types', desc: 'A, CNAME, MX, TXT, CAA and risks' },
       { path: '/knowledge?topic=infranet#nf-ids', label: 'IDS vs IPS', desc: 'Detection, prevention and placement' },

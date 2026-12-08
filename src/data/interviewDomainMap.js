@@ -4,6 +4,13 @@
 // gr:<section>:<i> and grx:<i> = grillingTables.js; nov:<i> = nov2026Updates.js.
 // Value: [primary domain, up to two secondary domains].
 export const QUESTION_DOMAINS = {
+  'net:0': ['network'],
+  'net:1': ['network'],
+  'net:2': ['network'],
+  'net:3': ['network'],
+  'net:4': ['network'],
+  'net:5': ['network'],
+
   'role:grc-analyst:0': ['risk', 'tprm'],
   'role:grc-analyst:1': ['risk', 'audit'],
   'role:grc-analyst:2': ['audit'],
@@ -119,7 +126,7 @@ export const QUESTION_DOMAINS = {
   'role:lead-grc-situational:28': ['itops'],
   'role:lead-grc-situational:29': ['incident', 'bcdr'],
   'role:lead-grc-situational:30': ['cloud'],
-  'role:lead-grc-situational:31': ['cloud', 'logging'],
+  'role:lead-grc-situational:31': ['cloud', 'network', 'logging'],
   'role:lead-grc-situational:32': ['tprm'],
   'role:lead-grc-situational:33': ['privacy'],
   'role:lead-grc-situational:34': ['access'],
@@ -171,7 +178,7 @@ export const QUESTION_DOMAINS = {
   'role:grilling:6': ['ai', 'audit'],
   'role:grilling:7': ['audit'],
   'role:grilling:8': ['cloud', 'access'],
-  'role:grilling:9': ['cloud'],
+  'role:grilling:9': ['network', 'cloud'],
   'role:grilling:10': ['itops'],
   'role:grilling:11': ['audit'],
   'role:grilling:12': ['risk'],
@@ -373,7 +380,7 @@ export const QUESTION_DOMAINS = {
   'gr:infra:1': ['itops'],
   'gr:infra:2': ['itops'],
   'gr:infra:3': ['audit'],
-  'gr:infra:4': ['cloud', 'audit'],
+  'gr:infra:4': ['network', 'cloud', 'audit'],
   'gr:infra:5': ['auth'],
   'gr:infra:6': ['cloud'],
   'gr:infra:7': ['logging'],

@@ -154,7 +154,7 @@ export default function InfraConsultingTopic() {
           'Remote access: VPN with MFA, limited admin access to network devices, logging to the SIEM.',
           'Device hygiene: supported firmware, patched against known vulnerabilities, hardened configurations, backups of configurations.',
         ]} />
-        <p className={P}>The detailed rule review, port tables and auditor evidence are in the <Link className="ui-link" to="/knowledge?topic=infra-review">Infrastructure Security Review Playbook</Link>.</p>
+        <p className={P}>The detailed rule review, port tables and auditor evidence are in the <Link className="ui-link" to="/knowledge?topic=infranet#irp-firewall">Network Security topic</Link>.</p>
 
         <h3 className={H3}>ITIL 4 practices in ServiceNow</h3>
         <ModuleTable head={['Practice', 'Purpose', 'Good sign']} rows={[
