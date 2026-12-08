@@ -1,4 +1,5 @@
 import HipaaVsHitrust from "../../components/playbook/HipaaVsHitrust.jsx";
+import { FrameworkControlEvidence } from '../../components/kb/ControlEvidenceCatalog.jsx';
 import EvidenceChecklistLink from "../../components/EvidenceChecklistLink.jsx";
 import HipaaRequirementLibrary from "../../components/HipaaRequirementLibrary.jsx";
 import { RiskCrossCheckBlock } from "../../components/riskAssessment/RiskCrossCheck.jsx";
@@ -880,6 +881,7 @@ export default function Hipaa() {
   return (
     <>
       <LearningFrameworkPage framework={FRAMEWORK_WITH_EVIDENCE} />
+      <FrameworkControlEvidence framework="HIPAA" />
       <HipaaPhiUpload />
       <EvidenceChecklistLink framework="HIPAA" />
       <HipaaSoc2Crosswalk />

@@ -1,3 +1,4 @@
+import { FrameworkControlEvidence } from '../../components/kb/ControlEvidenceCatalog.jsx';
 import { EngPartnershipLink } from "../../components/engineering/EngineeringPartnership.jsx";
 import { Iso2013vs2022, Iso27001MandatoryDocs } from '../../components/iso/Iso27001Reference.jsx';
 import { RiskCrossCheckBlock } from "../../components/riskAssessment/RiskCrossCheck.jsx";
@@ -272,6 +273,7 @@ export default function Iso27001La() {
   return (
     <>
       <LearningFrameworkPage framework={FRAMEWORK_WITH_EVIDENCE} />
+      <FrameworkControlEvidence framework="ISO 27001" />
       <AllTemplates framework={FRAMEWORK_WITH_EVIDENCE} />
       <div id="engineering-partnership-links" className="max-w-6xl mx-auto px-4 my-8 scroll-mt-24"><EngPartnershipLink set="iso27001" /></div>
       <p className="max-w-6xl mx-auto px-4 mb-10 text-xs text-gray-600 dark:text-slate-400">Guidance only. Refer to ISO/IEC 27001:2022 for authoritative requirements.</p>
