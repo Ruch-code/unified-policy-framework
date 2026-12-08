@@ -43,6 +43,17 @@ const CHOOSER = [
   ['Rate and cost limits', 'Platform', 'Public endpoints, runaway agent loops, unexpected bills', ['Request in', 'Identify caller', 'Check quota', 'Throttle or queue', 'Alert on spikes']],
 ];
 
+const LAYERS = [
+  ['Before the model', 'User input layer', 'Captures what comes in and sets the context of the request.', 'User prompt, uploaded files, API request, session context'],
+  ['Before the model', 'Input security checks', 'Catches malicious instructions, sensitive data and harmful payloads before the model sees them.', 'Injection scan, jailbreak detection, PII detection, malware pattern check'],
+  ['Before the model', 'Context and retrieval control', 'Limits what information the model can draw on, so it only sees data the user is allowed to see.', 'Document filtering, access control on retrieved content, source validation, context isolation between users or tenants'],
+  ['Around the model', 'Model behaviour guardrails', 'Keeps the model within the organisation\'s policy and compliance limits.', 'System policy rules, output boundaries, refusal logic, limits on reasoning steps'],
+  ['Around the model', 'Tool and agent security', 'Controls which external actions an agent can take, and when.', 'Tool allow-listing, permission checks, human approval, action logging'],
+  ['After the model', 'Output security checks', 'Checks what leaves the system before the user receives it.', 'Sensitive data redaction, hallucination review, policy compliance check, citation validation'],
+  ['After the model', 'Monitoring and threat detection', 'Spots suspicious behaviour and keeps evidence for investigation.', 'Prompt logs, attack pattern tracking, anomaly detection, security alerts'],
+  ['After the model', 'Feedback and improvement', 'Uses human review and evaluation tests to make the system stronger over time.', 'Human review feedback, policy updates, evaluation tests, guardrail tuning'],
+];
+
 export default function AiGuardrailsMap() {
   useEffect(() => {
     if (typeof window === 'undefined' || window.location.hash !== '#ai-guardrails-map') return undefined;
@@ -84,6 +95,15 @@ export default function AiGuardrailsMap() {
         <table className="w-full text-sm min-w-[900px]">
           <thead><tr>{['Guardrail', 'Layer', 'Use when', 'How it works'].map((h) => <th key={h} scope="col" className="p-2 text-left font-semibold text-gray-900 dark:text-white bg-gray-50 dark:bg-gray-900">{h}</th>)}</tr></thead>
           <tbody>{CHOOSER.map((r) => <tr key={r[0]}>{r.map((c, j) => <td key={j} className={`p-2 align-top border-t border-gray-100 dark:border-gray-700 text-gray-700 dark:text-gray-300 ${j === 0 ? 'font-medium' : ''}`}>{j === 3 ? c.join(' → ') : c}</td>)}</tr>)}</tbody>
+        </table>
+      </div>
+
+      <h3 className="mt-5 mb-1 text-base font-semibold text-gray-900 dark:text-white">AI security layers: before, around and after the model</h3>
+      <p className="text-sm text-gray-700 dark:text-gray-300">Another way to read the same picture: group controls by where they act relative to the model. Useful when walking an auditor or a board through defence in depth.</p>
+      <div className="overflow-x-auto mt-2" tabIndex={0} role="region" aria-label="AI security layers">
+        <table className="w-full text-sm min-w-[820px]">
+          <thead><tr>{['Stage', 'Layer', 'Purpose', 'Typical controls'].map((h) => <th key={h} scope="col" className="p-2 text-left font-semibold text-gray-900 dark:text-white bg-gray-50 dark:bg-gray-900">{h}</th>)}</tr></thead>
+          <tbody>{LAYERS.map((r) => <tr key={r[1]}>{r.map((c, j) => <td key={j} className={`p-2 align-top border-t border-gray-100 dark:border-gray-700 text-gray-700 dark:text-gray-300 ${j === 1 ? 'font-medium text-gray-900 dark:text-white' : ''}`}>{c}</td>)}</tr>)}</tbody>
         </table>
       </div>
 
