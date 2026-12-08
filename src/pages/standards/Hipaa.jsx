@@ -1,3 +1,4 @@
+import HipaaVsHitrust from "../../components/playbook/HipaaVsHitrust.jsx";
 import EvidenceChecklistLink from "../../components/EvidenceChecklistLink.jsx";
 import HipaaRequirementLibrary from "../../components/HipaaRequirementLibrary.jsx";
 import { RiskCrossCheckBlock } from "../../components/riskAssessment/RiskCrossCheck.jsx";
@@ -882,6 +883,7 @@ export default function Hipaa() {
       <HipaaPhiUpload />
       <EvidenceChecklistLink framework="HIPAA" />
       <HipaaSoc2Crosswalk />
+      <HipaaVsHitrust />
       <HipaaRequirementLibrary />
       <HipaaCeVsBa />
       <HipaaEnforcementCases />

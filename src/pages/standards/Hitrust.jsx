@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import LearningFrameworkPage from "../../components/LearningFrameworkPage.jsx";
 
 const FRAMEWORK = {
@@ -149,6 +150,9 @@ export default function HitrustPage() {
   return (
     <>
       <LearningFrameworkPage framework={FRAMEWORK} />
+      <div className="max-w-6xl mx-auto px-4 my-6">
+        <p className="rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 p-4 text-sm text-gray-700 dark:text-gray-300">How HITRUST differs from HIPAA, and how the two work together: <Link className="ui-link" to="/hipaa#hipaa-vs-hitrust">HIPAA vs HITRUST comparison</Link>.</p>
+      </div>
     </>
   );
 }
