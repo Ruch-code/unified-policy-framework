@@ -53,7 +53,7 @@ function RelatedLinks({ title, links }) {
 const VULN_LINKS = [
   ['Vulnerability management policy: audit actions and evidence (policy matrix)', '/unified-framework#policy-framework-matrix'],
   ['Infrastructure Security Review Playbook (patching, firewall and exposure findings)', '/knowledge?topic=infra-review'],
-  ['Infra & Network Audit: patch, scanning and port controls', '/knowledge?topic=infranet'],
+  ['Network Security: firewall rules, ports and upgrades', '/knowledge?topic=infranet'],
   ['Cloud Control Testing Guide: testing vulnerability controls in AWS, GCP and Azure', '/knowledge?topic=cloud-testing'],
   ['Threat News: CISA KEV additions, VMware zero-day and AI-driven exploitation', '/knowledge?topic=threat-news'],
 ];

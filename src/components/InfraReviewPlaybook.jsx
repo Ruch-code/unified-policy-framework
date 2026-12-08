@@ -4,7 +4,8 @@ import { Link } from 'react-router-dom';
 import { PARTS, APPROACH, FINDING_FIELDS, LENS, LENS_EXAMPLES, DOMAINS, FIREWALL_COLUMNS, FIREWALL_EXAMPLES, FIREWALL_NOTE, FIREWALL_EVIDENCE, FIREWALL_EVIDENCE_NOTE, KEY, CONTRACTOR } from '../data/infraReviewPlaybook.js';
 
 // Knowledge Base topic: infrastructure security review playbook with an infrastructure leadership lens.
-export const IRP_PARTS = PARTS;
+export const IRP_PARTS = PARTS.filter(([id]) => id !== 'firewall');
+export const NET_PARTS = [['network-basics', 'VPN, allow-lists, ingress and egress'], ['network-upgrade-case', 'Network device upgrade case'], ['firewall', 'Firewall rules and ports']];
 const CARD = 'rounded-2xl border border-surface-200 dark:border-surface-dark-200 bg-white dark:bg-slate-900/60 p-4 md:p-6 mb-6 scroll-mt-24';
 const H2 = 'text-lg font-bold text-navy-900 dark:text-text-dark-primary mb-2';
 const H3 = 'mt-4 mb-1 font-semibold text-navy-900 dark:text-text-dark-primary';
@@ -27,9 +28,9 @@ function Table({ head, rows, min = 760 }) {
 const List = ({ items }) => <ul className={`list-disc pl-5 space-y-1 ${P}`}>{items.map((x) => <li key={x}>{x}</li>)}</ul>;
 const Section = ({ id, title, children }) => <details open id={`irp-${id}`} className={CARD}><summary className="cursor-pointer list-none"><h2 className={`${H2} inline`}>{title}</h2></summary><div className="mt-2">{children}</div></details>;
 
-export default function InfraReviewPlaybook() {
+export default function InfraReviewPlaybook({ network = false }) {
   useEffect(() => {
-    const els = PARTS.map(([id]) => document.getElementById(`irp-${id}`)).filter(Boolean);
+    const els = (network ? NET_PARTS : IRP_PARTS).map(([id]) => document.getElementById(`irp-${id}`)).filter(Boolean);
     if (!els.length || typeof IntersectionObserver === 'undefined') return undefined;
     const io = new IntersectionObserver((entries) => {
       const vis = entries.filter((e) => e.isIntersecting).sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
@@ -37,13 +38,14 @@ export default function InfraReviewPlaybook() {
     }, { rootMargin: '-90px 0px -60% 0px' });
     els.forEach((el) => io.observe(el));
     return () => io.disconnect();
-  }, []);
+  }, [network]);
 
   return (
     <div className="min-w-0">
+      {!network && (<>
       <section className={CARD}>
         <h2 className="text-xl font-bold text-navy-900 dark:text-text-dark-primary mb-2">Infrastructure Security Review Playbook</h2>
-        <p className={P}>How to review network security, BC/DR, incident response, access management and firewall rules end to end, and how to present each finding so an infrastructure leader can act on it: priority, effort, outage risk, rollback and the teams involved. Firewall types, common ports and BC/DR basics are in the <Link className="ui-link" to="/knowledge?topic=infranet">Infra &amp; Network Audit</Link> topic.</p>
+        <p className={P}>How to review network security, BC/DR, incident response, access management and firewall rules end to end, and how to present each finding so an infrastructure leader can act on it: priority, effort, outage risk, rollback and the teams involved. Network access basics, the firewall rule review register, port tables and the network device upgrade case are in the <Link className="ui-link" to="/knowledge?topic=infranet">Network Security</Link> topic.</p>
       </section>
 
       <section className={CARD} id="irp-six-measures">
@@ -75,6 +77,8 @@ export default function InfraReviewPlaybook() {
         <Table head={['Domain', 'What to review', 'Red flags']} rows={DOMAINS} min={900} />
       </Section>
 
+      </>)}
+      {network && (<>
       <Section id="network-basics" title="Network access basics: VPN, allow-lists, ingress, egress and default deny">
         <h3 className={H3}>How a VPN works</h3>
         <Table head={['Step', 'What happens']} rows={[
@@ -158,7 +162,7 @@ export default function InfraReviewPlaybook() {
         <p className={P}><strong>Framework links:</strong> ISO/IEC 27001:2022 A.8.8 (management of technical vulnerabilities), A.8.9 (configuration management), A.8.20 (networks security) and A.8.32 (change management); SOC 2 CC7.1 (vulnerability detection) and CC8.1 (change management); PCI DSS requirement 6.3.3 (critical security patches within one month of release) where card data is in scope; CIS Control 7 (continuous vulnerability management).</p>
       </Section>
 
-      <Section id="firewall" title="4. Firewall rule review register">
+      <Section id="firewall" title="Firewall rule review register and ports">
         <Table head={FIREWALL_COLUMNS} rows={FIREWALL_EXAMPLES} min={1500} />
         <p className={`mt-2 ${P}`}>{FIREWALL_NOTE}</p>
         <h4 className="mt-4 mb-1 font-semibold text-gray-900 dark:text-white">Insecure ports and their secure replacements</h4>
@@ -175,8 +179,9 @@ export default function InfraReviewPlaybook() {
         <Table head={['Evidence', 'What it proves', 'What the auditor checks']} rows={FIREWALL_EVIDENCE} min={900} />
         <p className={`mt-2 ${P}`}>{FIREWALL_EVIDENCE_NOTE}</p>
       </Section>
-
-      <Section id="key" title="5. Scenario: production key 180 days old against a 90-day rotation rule">
+      </>)}
+      {!network && (<>
+      <Section id="key" title="4. Scenario: production key 180 days old against a 90-day rotation rule">
         <p className={SAY}>{KEY.advisory}</p>
         <p className={`mt-3 ${P}`}><span className="font-semibold">Risk rating: </span>{KEY.rating}</p>
         <h3 className={H3}>Control mapping</h3>
@@ -188,7 +193,7 @@ export default function InfraReviewPlaybook() {
         <div className="mt-2"><Table head={['Area', 'Evidence']} rows={KEY.evidence} min={640} /></div>
       </Section>
 
-      <Section id="contractor" title="6. Scenario: outsourced security consultant needing access">
+      <Section id="contractor" title="5. Scenario: outsourced security consultant needing access">
         <p className={P}>{CONTRACTOR.scenario}</p>
         <h3 className={H3}>Risk classification depends on the access granted</h3>
         <Table head={['Rating', 'When it applies']} rows={CONTRACTOR.levels} min={600} />
@@ -209,6 +214,7 @@ export default function InfraReviewPlaybook() {
         <p className={SAY}>{CONTRACTOR.evidenceAsk}</p>
         <div className="mt-2"><Table head={['Area', 'Evidence']} rows={CONTRACTOR.evidence} min={640} /></div>
       </Section>
+      </>)}
     </div>
   );
 }
