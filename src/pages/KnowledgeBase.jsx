@@ -69,6 +69,7 @@ import ImplementationGuide, { IMPL_PARTS } from '../components/ImplementationGui
 import LogisticsSecurity from '../components/LogisticsSecurity.jsx';
 import KpiKriLibrary from '../components/maturity/KpiKriLibrary.jsx';
 import InfraReviewPlaybook, { IRP_PARTS, NET_PARTS } from '../components/InfraReviewPlaybook.jsx';
+import ControlEvidenceCatalog from '../components/kb/ControlEvidenceCatalog.jsx';
 import { NetworkSecurityIntro, VersionUpgradeChecks, NetworkInterviewQuestions } from '../components/kb/NetworkSecurityHub.jsx';
 
 const order = ['soc2', 'iso27001', 'iso42001', 'pci', 'hipaa', 'nist', 'gdpr', 'cis', 'hitrust', 'dpdpa', 'fedramp', 'cjis'];
@@ -122,6 +123,7 @@ const TABS = [
   { id: 'data-governance', label: 'Data Governance', icon: Shield, group: 'GRC: Security architecture', area: 'GRC', desc: 'Data discovery, classification, labelling, data flow mapping and records of processing' },
   { id: 'logistics', label: 'Logistics and Supply Chain Security', icon: Network, group: 'GRC: Industry', area: 'GRC', desc: 'Security, compliance and privacy for logistics, supply chain and transport platforms: hubs, fleets, driver apps, partners and DPDP' },
   { id: 'crypto', label: 'Crypto Exchanges (VDA)', icon: Key, group: 'GRC: Industry', area: 'GRC', desc: 'Security and compliance for crypto exchanges: CERT-In, FIU-IND, DPDP, CCSS, and two anonymised exchange incidents as worked examples' },
+  { id: 'control-evidence-catalog', label: 'Control Evidence Catalog', icon: Package, group: 'GRC: Programme and tooling', area: 'GRC', desc: 'SOC 2, HIPAA and ISO 27001 controls with category, automated or document type, evidence timing, overlap, and common nonconformities with fixes.' },
   { id: 'evidence', label: 'Evidence Automation', icon: Package, group: 'GRC: Programme and tooling', area: 'GRC', desc: 'Automating evidence collection and keeping it audit-ready.' },
   { id: 'tooling', label: 'GRC Tooling', icon: Package, group: 'GRC: Programme and tooling', area: 'GRC', desc: 'GRC tools by category, what evidence they produce and what to watch for.' },
   { id: 'rcsa', label: 'Risk and Control Self-Assessment', icon: ShieldAlert, group: 'GRC: Programme and tooling', area: 'GRC', desc: 'Running RCSA workshops, scoring control effectiveness and feeding results into the risk register' },
@@ -411,6 +413,7 @@ export default function KnowledgeBase() {
     cicd: <><CicdPipelineSecurity onOpenTab={setTab} /><DevOpsGrcCollaboration /><ApiTestingTypes /></>,
     bom: <BomTab onOpenTab={setTab} />,
     evidence: <EvidenceAutomationKb />,
+    'control-evidence-catalog': <ControlEvidenceCatalog />,
     sysdesign: <SystemDesignKb />,
     otherfw: <><FrameworksByIndustry /><FrameworkCompareCobitIsoNist /><OtherFrameworksKb /></>,
     'evidence-checklist': <AuditEvidenceChecklist />,
