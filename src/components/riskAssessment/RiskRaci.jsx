@@ -27,6 +27,29 @@ const RACI = [
   ['Reputational', 'A', 'C', 'C', '-', 'C', 'C', 'C', 'C', 'C', 'R'],
 ];
 
+// Illustrative RACI for GRC activities across governance, risk, compliance, controls and assurance.
+const GRC_ROLES = ['Board', 'CEO', 'Risk owner', 'Control owner', 'Risk function', 'Compliance function', 'Legal', 'Internal audit'];
+const GRC_RACI = [
+  ['Governance: GRC framework approval', 'A', 'R', 'C', '-', 'C', 'C', 'C', 'I'],
+  ['Governance: risk appetite approval', 'A', 'R', 'C', '-', 'R', 'C', '-', 'I'],
+  ['Governance: enterprise policy framework', 'I', 'A', 'C', '-', 'R', 'R', 'C', '-'],
+  ['Risk: identification', '-', 'I', 'A/R', 'R', 'C', 'C', '-', '-'],
+  ['Risk: assessment', '-', 'I', 'A/R', 'R', 'C', 'C', '-', '-'],
+  ['Risk: treatment', '-', 'I', 'A/R', 'R', 'C', 'C', 'C', '-'],
+  ['Risk: delegated risk acceptance', '-', 'I', 'A/R', 'C', 'C', 'C', 'C', '-'],
+  ['Risk: enterprise risk reporting', 'I', 'A', 'R', '-', 'R', 'C', '-', 'I'],
+  ['Compliance: regulatory obligations mapping', '-', 'I', 'C', 'C', 'C', 'A/R', 'C', '-'],
+  ['Compliance: second-line compliance monitoring', '-', 'I', 'C', 'C', 'C', 'A/R', 'C', 'I'],
+  ['Compliance: training programme management', '-', 'I', 'R', 'C', '-', 'A/R', 'C', '-'],
+  ['Compliance: breach remediation', '-', 'I', 'A', 'R', 'C', 'C', 'C', 'I'],
+  ['Controls: design and operation', '-', '-', 'A', 'R', 'C', 'C', '-', '-'],
+  ['Controls: control self-assessment', '-', '-', 'A', 'R', 'C', 'C', '-', '-'],
+  ['Controls: audit action plan implementation', '-', 'I', 'A', 'R', 'C', 'C', '-', 'I'],
+  ['Assurance: internal audit plan approval', 'A', 'C', 'C', '-', 'C', 'C', '-', 'R'],
+  ['Assurance: independent audit execution', 'I', 'I', 'C', 'C', 'C', 'C', '-', 'A/R'],
+  ['Assurance: audit action plan verification', 'I', 'I', 'C', 'C', '-', '-', '-', 'A/R'],
+];
+
 export default function RiskRaci() {
   return (
     <details className="my-6 rounded-xl border border-gray-200 dark:border-slate-700 p-5" id="risk-raci">
@@ -42,6 +65,16 @@ export default function RiskRaci() {
           <li>Business units are usually Responsible: risk is managed where the work happens.</li>
           <li>The CRO and compliance functions are Consulted almost everywhere: they advise, monitor and challenge rather than own.</li>
           <li>The board oversees risk overall but sits outside operational ownership.</li>
+        </ul>
+
+        <h3 className={H}>RACI by GRC activity</h3>
+        <p className={P}>The table above assigns risk types to executives. This one assigns the GRC activities themselves, from setting the framework to verifying audit actions. A/R means the same role is accountable and does the work.</p>
+        <SortableGrid label="GRC activity RACI" headers={['GRC activity', ...GRC_ROLES]} rows={GRC_RACI} file="grc-activity-raci" min={900} />
+        <ul className={`mt-2 list-disc pl-5 space-y-1 ${P}`}>
+          <li>Risk owners can accept risk only within their approved authority and the risk appetite.</li>
+          <li>Management fixes audit findings; internal audit independently checks they are closed.</li>
+          <li>The board can act through an authorised committee, such as the audit or risk committee.</li>
+          <li>Work can be shared, but each activity keeps one clear accountable role.</li>
         </ul>
 
         <h3 className={H}>Three lines model</h3>

@@ -26,6 +26,16 @@ const DOMAINS = [
   'Data access', 'Monitoring and analytics', 'Non-human identities', 'AI agents',
 ];
 
+const TRENDS = [
+  ['AI agents get their own identities', 'Record which agent is acting, who authorised it and what task it is doing.', 'Manage and track AI agents like any other identity.'],
+  ['Non-human identity becomes core IAM', 'Service accounts, workloads and APIs, with discovery and a full lifecycle.', 'Bring every machine identity under IAM.'],
+  ['Permanent access loses ground', 'Access granted for a task and a time window, then revoked automatically.', 'Move towards zero standing privilege.'],
+  ['Authorisation becomes dynamic', 'Decisions use device, location and risk in real time, and are re-checked during the session.', 'A successful login no longer guarantees continued access.'],
+  ['Passkeys move from pilots to rollouts', 'Migrate legacy apps, plan account recovery and meet assurance requirements.', 'Scale passwordless with the right controls.'],
+  ['IAM merges with identity security', 'IAM, IGA, PAM and identity threat detection and response (ITDR), plus cloud entitlement management.', 'One connected view of identity risk.'],
+  ['IAM engineers need new skills', 'APIs, cloud security, automation, policy as code and authorisation for AI agents.', 'Go beyond configuring tools.'],
+];
+
 export default function UnifiedIdentityGovernance() {
   return (
     <section id="unified-identity-governance" className="mt-16 scroll-mt-24">
@@ -68,6 +78,14 @@ export default function UnifiedIdentityGovernance() {
             <li>Cover every environment and vendor, not only the systems behind single sign-on.</li>
             <li>Measure outcomes: actionable findings, steady improvement and audit-ready evidence.</li>
           </ul>
+
+          <h3 className={H}>Where IAM is heading: seven shifts</h3>
+          <div className="overflow-x-auto" tabIndex={0} role="region" aria-label="IAM trends">
+            <table className="w-full text-sm" style={{ minWidth: 680 }}>
+              <thead><tr>{['Shift', 'What it involves', 'What to do'].map((h) => <th key={h} className="p-2 text-left font-semibold text-gray-900 dark:text-white">{h}</th>)}</tr></thead>
+              <tbody>{TRENDS.map((r) => <tr key={r[0]}>{r.map((c, i) => <td key={i} className={`p-2 align-top border-t border-gray-200 dark:border-slate-700 text-gray-700 dark:text-slate-300 ${i === 0 ? 'font-medium text-gray-900 dark:text-white' : ''}`}>{c}</td>)}</tr>)}</tbody>
+            </table>
+          </div>
 
           <p className={P}><strong>Related on this page:</strong> persona rules for people, the AI agent persona, and non-human identities in user access reviews.</p>
           <p className={P}><strong>Framework links:</strong> ISO/IEC 27001:2022 A.5.15 to A.5.18 (access control, identity management, authentication information, access rights) and A.8.2 (privileged access); SOC 2 CC6.1 to CC6.3; NIST CSF 2.0 PR.AA; ISO/IEC 42001 for AI agent accountability.</p>
