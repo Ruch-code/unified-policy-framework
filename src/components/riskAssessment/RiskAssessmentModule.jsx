@@ -1,3 +1,4 @@
+import RiskCareerPath from './RiskCareerPath.jsx';
 import DeepDiveLinks from '../kb/DeepDiveLinks.jsx';
 import RansomwareWorkedExample from './RansomwareWorkedExample.jsx';
 import { MethodologySection, RubricSection, TreatmentSection } from './RiskMethodology.jsx';
@@ -61,6 +62,7 @@ export default function RiskAssessmentModule({ isDark = false }) {
       <SecurityExceptions />
       <RiskRegisterSection isDark={isDark} />
       <RansomwareWorkedExample />
+      <RiskCareerPath />
       <DeepDiveLinks context="risk management" />
       <PracticalScenarios />
       <RiskTraceability />
