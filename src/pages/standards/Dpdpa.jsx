@@ -1,3 +1,4 @@
+import PaySetuCaseFile from '../../components/dpdp/PaySetuCaseFile.jsx';
 import PrivacySecurityLeadership from '../../components/PrivacySecurityLeadership.jsx';
 import DpdpCourse from '../../components/dpdp/DpdpCourse.jsx';
 import { DpdpaUpdates } from "../../components/updates/Nov2026Blocks.jsx";
@@ -294,6 +295,7 @@ export default function Dpdpa() {
       </div>
       <div id="dpdpa-updates" className="max-w-6xl mx-auto px-4 my-8 scroll-mt-24"><DpdpaUpdates /></div>
       <IndiaUsScenarios />
+      <PaySetuCaseFile />
       <RiskCrossCheckBlock frameworkId="dpdpa" />
     </>
   );
