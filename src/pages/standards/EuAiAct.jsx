@@ -1,6 +1,7 @@
 import { RiskCrossCheckBlock } from "../../components/riskAssessment/RiskCrossCheck.jsx";
 import LearningFrameworkPage from "../../components/LearningFrameworkPage.jsx";
 import EuAiActOverview from "../../components/EuAiActOverview.jsx";
+import EuAiActStory from "../../components/EuAiActStory.jsx";
 
 const FRAMEWORK = {
   id: "eu-ai-act",
@@ -11,7 +12,7 @@ const FRAMEWORK = {
   flagAnimation: "pulse",
   basePath: "/eu-ai-act",
   referenceUrl: "https://eur-lex.europa.eu/eli/reg/2024/1689/oj",
-  extraSections: [<EuAiActOverview key="eu-ai-act-overview" />],
+  extraSections: [<EuAiActOverview key="eu-ai-act-overview" />, <EuAiActStory key="eu-ai-act-story" />],
   milestones: [
     { day: 7, label: "AI Inventory, Roles & Prohibited Use Check" },
     { day: 14, label: "Risk Classification & Transparency" },
