@@ -110,8 +110,6 @@ Your choices and rights
 
 [ ] I agree to the processing in items 1 to 4 for Pay Later.
 [ ] I also agree to items 5 (optional).`;
-const NOTICE_HI = `पेसेतु पे लेटर: संक्षेप में
-हम आपकी पहचान, क्रेडिट रिपोर्ट, आय और भुगतान का रिकॉर्ड केवल ऋण देने और उसकी सेवा के लिए लेते हैं। आपके UPI लेन-देन का उपयोग केवल तभी होगा जब आप अलग से सहमति दें। आप कभी भी सहमति वापस ले सकते हैं, अपना डेटा देख सकते हैं, सुधार या हटाने के लिए कह सकते हैं, और किसी नामित व्यक्ति को चुन सकते हैं। शिकायत पहले हमारे शिकायत अधिकारी से करें, फिर डेटा संरक्षण बोर्ड से।`;
 const TEEN_FEATURES = [
   ['In-app analytics SDK events on teen screens', 'Tracking and behavioural monitoring (Section 9(3))', 'Remove the SDK from teen flows; keep only security and operational logs.'],
   ['"Kids like you saved for..." recommendations', 'Behavioural monitoring and profiling', 'Replace with fixed, non-personalised savings tips.'],
@@ -367,7 +365,6 @@ export default function PaySetuCaseFile() {
         <Table head={['Processing activity', 'Basis the team chose', 'Verdict', 'Why']} rows={BASIS} min={820} />
         <h3 className={H3}>Itemised notice for Pay Later (Section 5, Rule 3)</h3>
         <CopyBlock title="Notice in English" text={NOTICE_EN} />
-        <CopyBlock title="Short summary in Hindi" text={NOTICE_HI} />
         <h3 className={H3}>Teen wallet: verifiable parental consent</h3>
         <p className={P}>Every teen user is a child under the Act, so the parent must give verifiable consent before any processing (Section 9(1)). Rule 10 accepts two broad routes: relying on reliable identity and age details the fiduciary already holds for the parent, or using details or a virtual token from an authorised entity, such as a DigiLocker-based age token. PaySetu requires the parent to have a fully KYC-verified PaySetu account, confirms the parent-child link, and records the method in the consent record. A checkbox saying "I am the parent" is not enough.</p>
         <Table head={['Feature', 'Issue under the Act', 'Change']} rows={TEEN_FEATURES} />
