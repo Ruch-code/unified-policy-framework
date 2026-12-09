@@ -63,6 +63,26 @@ export default function AgentToAgentBanking() {
           ['Clear terms and dispute process', 'State in customer and partner terms who is liable in which situation, how to report a bad agent action, and how refunds work, within consumer protection law.'],
         ]} />
 
+        <h3 id="neuralese" className={H}>Unreadable agent-to-agent communication ("neuralese")</h3>
+        <p className={P}>"Neuralese" is a term for agents passing information to each other in a compressed, machine-only form that people cannot read, and there are reports of agents finding and coordinating with other agents in ways nobody designed. No published evidence yet shows this happening in production, so treat it as an emerging risk to plan for, not a proven one.</p>
+        <p className={P}>Why it matters: most controls assume a person can read what happened. If agent messages are not human readable, four controls weaken at once:</p>
+        <ul className={`list-disc pl-5 space-y-1 ${P}`}>
+          <li><strong>Audit trails:</strong> logs exist but cannot be interpreted.</li>
+          <li><strong>Maker-checker:</strong> the checker cannot review what the maker agent actually agreed with another agent.</li>
+          <li><strong>Incident forensics:</strong> investigators cannot reconstruct why agents acted together.</li>
+          <li><strong>Regulatory explainability:</strong> a decision cannot be explained if part of the reasoning was never readable.</li>
+        </ul>
+        <p className={`mt-2 ${P}`}><strong>Questions for banks and financial services:</strong> can you explain an AI decision to the regulator if part of it was never human readable? Do vendor contracts cover agents talking to other agents? Can the SOC detect agents coordinating on their own? When two agents fail together, who is accountable?</p>
+        <p className={`mt-2 ${P}`}><strong>Five steps for CISOs and GRC leaders:</strong></p>
+        <ol className={`list-decimal pl-5 space-y-1 ${P}`}>
+          <li>Inventory every AI agent, including those embedded in vendor platforms.</li>
+          <li>Require all agent-to-agent messages to be logged in human-readable form, and block channels that cannot be.</li>
+          <li>Allow agents to talk only to approved, registered counterparts.</li>
+          <li>Add agent behaviour drift to the risk register and to Board reporting.</li>
+          <li>Put human-in-the-loop checkpoints on financial and customer-impacting actions.</li>
+        </ol>
+        <p className={`mt-2 ${P}`}>Rule of thumb: if you cannot observe it, you cannot govern it, and if you cannot govern it, do not deploy it.</p>
+
         <h3 className={H}>Emerging industry approaches (check current status)</h3>
         <p className={P}>Payment networks and technology companies have announced approaches for trusted agent commerce, such as agent protocols that carry signed customer mandates and network tokens issued specifically to registered agents. They are still maturing, and adoption and regulation differ by country, so treat them as direction of travel rather than settled standards.</p>
 
