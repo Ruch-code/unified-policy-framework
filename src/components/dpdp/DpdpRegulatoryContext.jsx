@@ -83,6 +83,25 @@ export default function DpdpRegulatoryContext() {
           <p className={`${P} mt-2`}>Check the First Schedule for the exact registration conditions and retention periods before relying on them.</p>
         </Part>
 
+        <Part id="dpdp-numbers" title="DPDP numbers and thresholds at a glance (final Rules, 2025)">
+          <p className={P}>Many printed cheat sheets were made from the January 2025 draft Rules, whose rule numbers differ from the final Rules notified in November 2025. This table uses the final numbering.</p>
+          <Table head={['Item', 'Number or threshold', 'Where']} rows={[
+            ['Breach: detailed report to the Board', 'Within 72 hours of becoming aware (Board can extend on request)', 'Rule 7'],
+            ['Logs and traffic data', 'Keep for at least one year', 'Rule 6'],
+            ['Erasure notice before deletion', 'At least 48 hours before erasing data of inactive users', 'Rule 8, Third Schedule'],
+            ['Third Schedule classes', 'E-commerce entities with 2 crore or more registered users in India; online gaming intermediaries with 50 lakh or more; social media intermediaries with 2 crore or more', 'Rule 8, Third Schedule'],
+            ['Inactivity period for those classes', 'Three years from the last interaction or rights request, or from commencement of the Rules, whichever is latest', 'Rule 8, Third Schedule'],
+            ['Grievance response', 'Within the period the fiduciary publishes, not more than 90 days', 'Rule 14'],
+            ['Significant Data Fiduciary DPIA and audit', 'Once every 12 months, with key findings reported to the Board', 'Rule 13'],
+            ['Children', 'Under 18; verifiable consent of a parent or lawful guardian', 'Section 9, Rule 10'],
+            ['Children exemptions', 'Classes such as healthcare, educational institutions, crèches and transport, for limited purposes', 'Rule 12, Fourth Schedule'],
+            ['Research, archiving and statistics', 'Exempt from some provisions if the Second Schedule safeguards are met', 'Rule 16, Second Schedule'],
+            ['Highest single penalty', 'Up to Rs 250 crore (security safeguards failure)', 'Schedule to the Act'],
+            ['Data Principal duties breach', 'Up to Rs 10,000', 'Section 15, Schedule'],
+            ['Appeal to TDSAT', 'Within 60 days of the Board\'s order', 'Section 29'],
+          ]} />
+          <p className={`${P} mt-2`}>Some cheat sheets quote a maximum of Rs 850 crore. That is the sum of the main Schedule caps (250, 200, 200, 150 and 50 crore), not a single fine; the Board sets a penalty per breach, up to the cap for that item.</p>
+        </Part>
         <Part id="dpdp-it-act-certin" title="DPDP Act, IT Act and CERT-In: how they fit together">
           <Table head={['Topic', 'DPDP Act and Rules', 'IT Act and CERT-In']} rows={[
             ['Personal data protection', 'Main law for digital personal data.', 'Section 43A (compensation for failing to protect sensitive personal data) and the SPDI Rules are omitted by Section 44(2) of the DPDP Act once that provision commences.'],

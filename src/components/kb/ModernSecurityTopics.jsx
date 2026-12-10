@@ -31,6 +31,7 @@ const SECTIONS = [
   ['mst-ssdf', 'Secure Software Development Framework (SSDF)', Code2],
   ['mst-shiftleft', 'Shift-left security', ArrowLeft],
   ['mst-memory', 'Memory-safe programming', Bot],
+  ['mst-pets', 'Protecting data in use: privacy-enhancing technologies', KeyRound],
 ];
 
 function Sec({ id, title, icon: Icon, children }) {
@@ -214,6 +215,38 @@ export default function ModernSecurityTopics() {
           ['Practical path', 'Write new components in a memory-safe language, rewrite the riskiest parsing and network code first, and harden remaining C and C++ with compiler protections, fuzzing and sanitizers.'],
         ]} cols="sm:grid-cols-3" />
         <GrcAngle>ISO 27001:2022 A.8.28 (secure coding) and A.8.27 (secure architecture); a language choice can be recorded as a secure coding standard. Evidence: approved languages list, roadmap, fuzzing results.</GrcAngle>
+      </Sec>
+      <Sec {...S['mst-pets']}>
+        <p className={P}>Encryption at rest (AES, transparent database encryption) and in transit (TLS) is standard, and keys sit in HSMs or secrets vaults. The gap is data in use: to search, match or analyse personal data, most systems decrypt it in memory, where an insider, a compromised server or a cloud operator could see it. Privacy-enhancing technologies (PETs) close that gap.</p>
+        <h3 className={H}>Two broad approaches</h3>
+        <Cards items={[
+          ['Hardware: confidential computing', 'Processing runs inside a trusted execution environment (TEE), a protected area of the CPU that even the host or cloud operator cannot read. Offered by the major cloud providers.'],
+          ['Software: cryptographic PETs', 'The data stays encrypted or split while it is processed, so plain values are never exposed to the system doing the work.'],
+        ]} />
+        <h3 className={H}>Common techniques</h3>
+        <Cards items={[
+          ['Tokenisation', 'Replace an identifier such as a PAN or account number with a token; the real value is kept in a separate vault.'],
+          ['Format-preserving encryption (FPE)', 'Encrypts a value but keeps its format, such as 16 digits, so legacy systems and validations still work.'],
+          ['Searchable encryption', 'Lets a system search or match on encrypted values, including fuzzy matching in some products, without decrypting them.'],
+          ['Fully homomorphic encryption (FHE)', 'Allows calculations on encrypted data; the result is decrypted only by the key holder. Powerful but still slow for many workloads.'],
+          ['Secure multi-party computation (SMPC)', 'Several parties compute a joint result, for example fraud matching across banks, without revealing their inputs to each other.'],
+          ['Differential privacy', 'Adds calibrated noise to statistics so individuals cannot be singled out from published results.'],
+        ]} cols="sm:grid-cols-3" />
+        <h3 className={H}>Where it helps</h3>
+        <Ul items={[
+          'Banks, NBFCs, insurers and telecoms matching customer records for KYC, de-duplication or fraud without exposing full identifiers.',
+          'Sharing data with analytics teams or partners while keeping identifiers hidden.',
+          'Reducing what counts as exposed personal data if a system is breached, which supports the security safeguards duty under DPDPA Section 8(5) and Rule 6, and GDPR Article 32.',
+        ]} />
+        <h3 className={H}>What to check before buying</h3>
+        <Ul items={[
+          'Which data states it really protects: at rest, in transit and in use.',
+          'Whether claims rest on standard, reviewed algorithms or on proprietary cryptography with no independent review.',
+          'Who holds the keys, and whether the vendor can ever see plain data.',
+          'Performance on your real volumes, and what happens to search accuracy.',
+          'Whether tokens or encrypted values count as personal data under the laws that apply. Usually they still do if re-identification is possible.',
+        ]} />
+        <GrcAngle>ISO 27001:2022 A.8.24 (use of cryptography), A.8.11 (data masking) and A.5.34 (privacy and PII protection); ISO 27701 PII controls; SOC 2 CC6.1 and C1.1. Evidence: data flow diagrams showing where data is decrypted, key management records, and the vendor&apos;s cryptographic review or certification.</GrcAngle>
       </Sec>
     </div>
   );
