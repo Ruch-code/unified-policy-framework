@@ -70,6 +70,7 @@ import LogisticsSecurity from '../components/LogisticsSecurity.jsx';
 import KpiKriLibrary from '../components/maturity/KpiKriLibrary.jsx';
 import InfraReviewPlaybook, { IRP_PARTS, NET_PARTS } from '../components/InfraReviewPlaybook.jsx';
 import ProfessionalCertifications from '../components/kb/ProfessionalCertifications.jsx';
+import LinuxServerAudit from '../components/kb/LinuxServerAudit.jsx';
 import IsmsToolkit from '../components/kb/IsmsToolkit.jsx';
 import ControlEvidenceCatalog from '../components/kb/ControlEvidenceCatalog.jsx';
 import { NetworkSecurityIntro, VersionUpgradeChecks, NetworkInterviewQuestions } from '../components/kb/NetworkSecurityHub.jsx';
@@ -433,7 +434,7 @@ export default function KnowledgeBase() {
     'implementation': <ImplementationGuide />,
     'logistics': <LogisticsSecurity />,
     'kpi-kri': <KpiKriLibrary />,
-    'infra-review': <InfraReviewPlaybook />,
+    'infra-review': <><InfraReviewPlaybook /><LinuxServerAudit /></>,
     'policy-lifecycle': <PolicyLifecycleTab />,
     streamline: <><GrcOperatingModel /><StreamlineGrc /></>,
     'finding-classification': <FindingClassification />,
