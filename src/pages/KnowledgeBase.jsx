@@ -70,6 +70,7 @@ import LogisticsSecurity from '../components/LogisticsSecurity.jsx';
 import KpiKriLibrary from '../components/maturity/KpiKriLibrary.jsx';
 import InfraReviewPlaybook, { IRP_PARTS, NET_PARTS } from '../components/InfraReviewPlaybook.jsx';
 import ProfessionalCertifications from '../components/kb/ProfessionalCertifications.jsx';
+import IsmsToolkit from '../components/kb/IsmsToolkit.jsx';
 import ControlEvidenceCatalog from '../components/kb/ControlEvidenceCatalog.jsx';
 import { NetworkSecurityIntro, VersionUpgradeChecks, NetworkInterviewQuestions } from '../components/kb/NetworkSecurityHub.jsx';
 
@@ -125,6 +126,7 @@ const TABS = [
   { id: 'logistics', label: 'Logistics and Supply Chain Security', icon: Network, group: 'GRC: Industry', area: 'GRC', desc: 'Security, compliance and privacy for logistics, supply chain and transport platforms: hubs, fleets, driver apps, partners and DPDP' },
   { id: 'crypto', label: 'Crypto Exchanges (VDA)', icon: Key, group: 'GRC: Industry', area: 'GRC', desc: 'Security and compliance for crypto exchanges: CERT-In, FIU-IND, DPDP, CCSS, and two anonymised exchange incidents as worked examples' },
   { id: 'professional-certifications', label: 'Privacy and Continuity Certifications', icon: Package, group: 'GRC: Programme and tooling', area: 'GRC', desc: 'DCPP (DSCI), CIPP/E (IAPP), ISO 22301 Lead Implementer and ISO 27701 Lead Auditor: who awards them, what they show, exam and upkeep.' },
+  { id: 'isms-toolkit', label: 'ISO 27001 ISMS Toolkit', icon: Package, group: 'GRC: Programme and tooling', area: 'GRC', desc: 'Scoping questionnaire that drafts Annex A applicability, a nonconformity and CAPA register, an internal audit report builder, and the certification body audit pack.' },
   { id: 'control-evidence-catalog', label: 'Control Evidence Catalog', icon: Package, group: 'GRC: Programme and tooling', area: 'GRC', desc: 'SOC 2, HIPAA and ISO 27001 controls with category, automated or document type, evidence timing, overlap, and common nonconformities with fixes.' },
   { id: 'evidence', label: 'Evidence Automation', icon: Package, group: 'GRC: Programme and tooling', area: 'GRC', desc: 'Automating evidence collection and keeping it audit-ready.' },
   { id: 'tooling', label: 'GRC Tooling', icon: Package, group: 'GRC: Programme and tooling', area: 'GRC', desc: 'GRC tools by category, what evidence they produce and what to watch for.' },
@@ -416,6 +418,7 @@ export default function KnowledgeBase() {
     bom: <BomTab onOpenTab={setTab} />,
     evidence: <EvidenceAutomationKb />,
     'control-evidence-catalog': <ControlEvidenceCatalog />,
+    'isms-toolkit': <IsmsToolkit />,
     'professional-certifications': <ProfessionalCertifications />,
     sysdesign: <SystemDesignKb />,
     otherfw: <><FrameworksByIndustry /><FrameworkCompareCobitIsoNist /><OtherFrameworksKb /></>,
