@@ -70,6 +70,7 @@ import LogisticsSecurity from '../components/LogisticsSecurity.jsx';
 import KpiKriLibrary from '../components/maturity/KpiKriLibrary.jsx';
 import InfraReviewPlaybook, { IRP_PARTS, NET_PARTS } from '../components/InfraReviewPlaybook.jsx';
 import ProfessionalCertifications from '../components/kb/ProfessionalCertifications.jsx';
+import NetworkSwitchingServices from '../components/kb/NetworkSwitchingServices.jsx';
 import LinuxServerAudit from '../components/kb/LinuxServerAudit.jsx';
 import IsmsToolkit from '../components/kb/IsmsToolkit.jsx';
 import ControlEvidenceCatalog from '../components/kb/ControlEvidenceCatalog.jsx';
@@ -446,7 +447,7 @@ export default function KnowledgeBase() {
     'customer-trust': <CustomerTrustTab />,
     awareness: <AwarenessTab />,
     zerotrust: <ZeroTrustShadowIt />,
-    infranet: <><NetworkSecurityIntro /><InfraReviewPlaybook network /><VersionUpgradeChecks /><InfraNetworkAudit /><NetworkFundamentals /><NetworkInterviewQuestions /></>,
+    infranet: <><NetworkSecurityIntro /><InfraReviewPlaybook network /><VersionUpgradeChecks /><NetworkSwitchingServices /><InfraNetworkAudit /><NetworkFundamentals /><NetworkInterviewQuestions /></>,
     'threat-news': <ThreatNewsNov2026 />,
     tooling: <GrcToolingKb />,
     gaps: <ItgcGapsKb initialFramework={new URLSearchParams(location.search).get('gapfw') || 'all'} />,

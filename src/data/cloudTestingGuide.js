@@ -243,6 +243,7 @@ export const EVIDENCE = [
   ['Privileged role assignment exports', 'IAM and Identity Center assignments', '`get-iam-policy` for org and projects', '`az role assignment list`, PIM report', 'Quarterly', 'Audit period plus policy retention'],
   ['Logging configuration', 'CloudTrail trails and status', 'Audit config and log sinks', 'Diagnostic settings', 'At audit start and end', 'Audit period plus policy retention'],
   ['Threat detection status', 'GuardDuty detectors per region, Security Hub', 'Security Command Center settings', 'Defender for Cloud plans', 'At audit start and end', 'Audit period plus policy retention'],
+  ['DNS configuration', 'Route 53 hosted zones, DNSSEC status, query logging; check for dangling records pointing at deleted resources', 'Cloud DNS zones, DNSSEC, logging', 'Azure DNS zones, alias records', 'At audit start and end', 'Audit period plus policy retention'],
   ['Vulnerability reports', 'Inspector coverage and findings', 'SCC and Artifact Registry findings', 'Defender recommendations', 'Monthly', 'Audit period plus policy retention'],
   ['Change population', 'CI/CD and repository history, CloudTrail', 'CI/CD and repository history, Admin Activity logs', 'CI/CD and repository history, Activity Log', 'Per audit period', 'Audit period plus policy retention'],
   ['Backup job history', 'AWS Backup jobs', 'Cloud SQL backups, snapshot schedules', 'Recovery Services vault jobs', 'Monthly', 'Audit period plus policy retention'],

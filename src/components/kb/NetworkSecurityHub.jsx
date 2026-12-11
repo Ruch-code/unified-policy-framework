@@ -35,11 +35,12 @@ export function NetworkSecurityIntro() {
   return (
     <section className={CARD} id="network-security">
       <h2 className="text-xl font-bold text-gray-900 dark:text-white mb-2">Network Security</h2>
-      <p className={P}>Everything on network security in one place: firewall rule reviews and port tables, VPN and segmentation, device upgrades, the network audit checklist, networking fundamentals and interview questions. Cloud and legacy infrastructure is in the <Link className="ui-link" to="/knowledge?topic=cloud-testing">Cloud Control Testing Guide</Link>, and Cisco and Fortinet posture reviews are in <Link className="ui-link" to="/knowledge?topic=infra-consulting">Infrastructure Management Consulting</Link>.</p>
+      <p className={P}>Everything on network security in one place: firewall rule reviews and port tables, VPN and segmentation, device upgrades, the network audit checklist, networking fundamentals and interview questions. Linux servers and MySQL are covered in the <Link className="ui-link" to="/knowledge?topic=infra-review#linux-server-audit">Linux server audit</Link>. Cloud and legacy infrastructure is in the <Link className="ui-link" to="/knowledge?topic=cloud-testing">Cloud Control Testing Guide</Link>, and Cisco and Fortinet posture reviews are in <Link className="ui-link" to="/knowledge?topic=infra-consulting">Infrastructure Management Consulting</Link>.</p>
       <ul className={`mt-2 list-disc pl-5 space-y-0.5 ${P}`}>
         <li><a className="ui-link" href="#irp-firewall">Firewall rule review register and ports</a></li>
         <li><a className="ui-link" href="#irp-network-basics">VPN, allow-lists, ingress, egress and default deny</a></li>
         <li><a className="ui-link" href="#ns-version-upgrade">What to check in a version upgrade</a></li>
+        <li><a className="ui-link" href="#ns-infrastructure">Switching, VPNs, device admin (TACACS+, RADIUS), DNS/DHCP, monitoring and cabling</a></li>
         <li><a className="ui-link" href="#irp-network-upgrade-case">Making the case to upgrade outdated network devices</a></li>
         <li><a className="ui-link" href="#infra-network-audit">Infrastructure and network security audit</a></li>
         <li><a className="ui-link" href="#ns-interview">Network security interview questions</a></li>
