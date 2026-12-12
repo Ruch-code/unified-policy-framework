@@ -95,12 +95,13 @@ export default function NetworkFundamentals() {
         <h3 className={H}>Defence check by layer</h3>
         <p className={P}>Ask one question per layer. If the answer is no, that layer is the weak point.</p>
         <Cards items={[
-          ['Data', 'Controls: encryption at rest and in transit, key management, DLP, masking, immutable backups. Check: if an attacker copies the database or encrypts it, is the data still unreadable and recoverable?'],
-          ['Application', 'Controls: input validation, parameterised queries, secrets management, dependency scanning, API authorisation on every call. Check: can a single malformed request or leaked secret expose data?'],
-          ['Endpoint', 'Controls: EDR, patching, secure boot, application allow-listing, USB controls. Check: would a malicious download be blocked or caught and the device isolated?'],
-          ['Network', 'Controls: segmentation, IDS and IPS, ingress and egress filtering, DNS filtering. Check: can a compromised laptop reach production servers or call out to an attacker?'],
-          ['People and access', 'Controls: FIDO2 or passkeys, least privilege, just-in-time admin, separation of duties, phishing exercises. Check: could one phished password or one person alone cause serious harm?'],
+          ['Data', 'Controls: encryption at rest and in transit, key management, data access permissions, DLP, masking, integrity verification, immutable backups and recovery validation (restores actually tested). Check: if an attacker copies the database or encrypts it, is the data still unreadable and recoverable?'],
+          ['Application', 'Controls: input validation, parameterised queries, secrets management, dependency scanning, API authorisation on every call, verified software builds and workload isolation. Check: can a single malformed request or leaked secret expose data?'],
+          ['Endpoint', 'Controls: EDR, OS patching, secure boot, application allow-listing, macro restrictions, exploit protection, host firewalls, USB device controls. Check: would a malicious download be blocked or caught and the device isolated?'],
+          ['Network', 'Controls: segmentation and micro-segmentation, IDS and IPS, ingress and egress filtering, DNS filtering, network access control, encrypted transport, flow monitoring. Check: can a compromised laptop reach production servers or call out to an attacker?'],
+          ['People and access', 'Controls: FIDO2 or passkeys, least privilege, time-limited (just-in-time) admin, separate admin accounts, prompt account revocation, separation of duties, facility access controls, phishing exercises. Check: could one phished password or one person alone cause serious harm?'],
         ]} />
+        <p className={`${P} mt-2`}>Every layer also needs governance, monitoring, incident response and regular control testing; a control nobody watches or tests gives false comfort.</p>
         <GrcAngle>ISO 27001:2022 Annex A themes A.5 to A.8 (organisational, people, physical, technological) together; SOC 2 CC6 (logical and physical access) and CC7 (system operations). Auditors look for layers that back each other up, not a single control.</GrcAngle>
       </Sec>
 
