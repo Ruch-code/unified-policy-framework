@@ -37,12 +37,40 @@ const INCIDENTS = [
     controls: ['Scrub secrets from logs and training data before sharing with any vendor.', 'Scope vendor keys to the minimum and rotate them; alert on unusual use.', 'Sign extension packages and verify signatures before serving or installing.', 'Allow-list approved IDE extensions on company devices and pin versions.', 'EDR rules for new SSH keys and new scheduled tasks or launch agents on developer machines.'],
     src: [['Cybersecurity News', 'https://cybersecuritynews.com/cursor-data-breach/']],
   },
+  {
+    name: 'GitHub (malicious developer extension)',
+    happened: 'An employee installed a malicious version of the Nx Console VS Code extension. GitHub said in May 2026 that about 3,800 internal repositories were exfiltrated; the attacker group claimed about 4,000 and tried to sell the code. GitHub said it had no evidence that customer data outside the affected repositories was affected. Later reporting may revise these figures.',
+    remediate: ['Remove the extension version, isolate the device and revoke the tokens it could reach (CLI, OAuth, personal access tokens).', 'Review workflow runs and API calls made with the stolen tokens.', 'Rotate signing material and secrets stored in or reachable from the affected repositories.'],
+    controls: ['An allow-list of approved IDE extensions, with automatic updates reviewed for critical ones.', 'Short-lived, narrowly scoped developer tokens instead of long-lived broad ones.', 'Secrets kept out of repositories and scanned for.', 'Treat developer tools as suppliers in the TPRM register.'],
+    src: [['BleepingComputer', 'https://www.bleepingcomputer.com/news/security/github-confirms-breach-of-3-800-repos-via-malicious-vscode-extension/amp'], ['Infosecurity Magazine', 'https://infosecurity-magazine.com/news/github-breach-nx-console-vs-code']],
+  },
+  {
+    name: 'Liberty Mutual (claims photo vendor)',
+    happened: 'Liberty Mutual said it is investigating an incident at a vendor that handled homeowners\' claim photos uploaded through its mobile app, and disabled access to that vendor. Photos sent by text or email were not affected, and its own systems were not disrupted. An extortion group calling itself Redwire claims to have stolen claim records and home photos; Liberty Mutual has not confirmed the scope, the vendor or the claims.',
+    remediate: ['Suspend the vendor integration and confirm exactly which customers used it.', 'Treat the extortion claims as unverified, but prepare notifications.', 'Warn customers about scammers using real claim details to impersonate the insurer or contractors.'],
+    controls: ['A data-sharing register per vendor, including images and documents, not only database fields.', 'Retention limits so a photo vendor does not keep years of claim images.', 'Contract rights to prompt incident details and forensic summaries.'],
+    src: [['eSecurity Planet', 'https://www.esecurityplanet.com/threats/news-liberty-mutual-claims-photo-vendor-incident/'], ['BleepingComputer', 'https://bleepingcomputer.com/news/security/liberty-mutual-investigates-data-breach-after-hackers-email-customers']],
+  },
+  {
+    name: 'oRo applog (SaaS management platform)',
+    happened: 'Japanese provider oRo suspended applog, its SaaS management platform, after unauthorised activity from 4 December 2026 that it detected on 6 December. It confirmed theft of customer organisation and subscription details, user information and integration credentials, including user IDs and passwords, API keys, client secrets and two-factor settings. It has not said how many customers were affected.',
+    remediate: ['Rotate every credential, API key and client secret stored in the platform, and check the connected SaaS apps for misuse.', 'Watch for phishing that uses the stolen subscription and contact details.', 'Re-assess whether a SaaS management tool needs stored passwords at all.'],
+    controls: ['Prefer delegated, scoped OAuth over stored passwords and static API keys for integrations.', 'Treat any tool that holds credentials to other tools as a critical vendor.', 'An inventory of which secrets each vendor holds, so rotation is fast.'],
+    src: [['eSecurity Planet', 'https://www.esecurityplanet.com/threats/news-oro-applog-breach-customer-api-keys-japan-apac/']],
+  },
+  {
+    name: 'Fortra (Cobalt Strike)',
+    happened: 'Fortra took the Cobalt Strike download server offline on 30 November 2026 after what it called an AI-driven cybersecurity event, and paused some services for other products. It said it believes customer information and download packages were not affected, but revoked all current Cobalt Strike licence keys and reissued them with a new version. The download server returned on 8 December.',
+    remediate: ['Customers: move to the reissued keys and new version and stop using the old one.', 'Check any automation or engagements that rely on the old licences.', 'Watch for misuse of leaked builds in your environment.'],
+    controls: ['Supplier continuity plans for tools your teams depend on, including offensive security tools.', 'Software integrity checks on downloads from vendors.', 'Monitoring vendor security notices as part of TPRM, not only at annual review.'],
+    src: [['Help Net Security', 'https://www.helpnetsecurity.com/2026/12/08/cobalt-strike-license-revoked-security-incident/'], ['BleepingComputer', 'https://bleepingcomputer.com/news/security/fortra-revokes-all-cobalt-strike-license-keys-after-cyberattack']],
+  },
 ];
 
 export default function VendorIncidents2026() {
   return (
     <details className="rounded-2xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 p-5" id="vendor-incidents-2026">
-      <summary className="cursor-pointer text-lg font-bold text-gray-900 dark:text-white">Recent third-party incidents (October to November 2026): remediation and missing controls</summary>
+      <summary className="cursor-pointer text-lg font-bold text-gray-900 dark:text-white">Recent third-party incidents (October to December 2026): remediation and missing controls</summary>
       <p className={`${P} mt-3`}>Facts below are as reported at the time of writing and may change as investigations continue. Claims made by attackers are marked as claims. The remediation and control sections are our own analysis.</p>
       <div className="mt-3 space-y-3">
         {INCIDENTS.map((i) => (
@@ -57,6 +85,14 @@ export default function VendorIncidents2026() {
           </details>
         ))}
       </div>
+      <p className={`${P} mt-4 font-semibold`}>What TPRM teams should do now</p>
+      <ol className={`list-decimal pl-5 space-y-1 ${P}`}>
+        <li>Map which vendors hold the same customer data or sit in the same payment or SaaS chain, so one vendor incident is not five surprises.</li>
+        <li>Rotate or revoke API keys, OAuth tokens and integration secrets held by any affected vendor.</li>
+        <li>Verify developer extensions, CI/CD workflows and release signing, and treat developer tools as suppliers.</li>
+        <li>Ask suppliers for a customer-specific impact statement and forensic evidence, not only a generic notice.</li>
+        <li>Test fallback options for critical payment and SaaS services, and rehearse the customer notification workflow.</li>
+      </ol>
       <p className={`${P} mt-4`}><strong>Common thread:</strong> in most of these, the vendor's own credentials became the attacker's way in. The controls that break that path are least-privilege and short-lived vendor access, data minimisation before sharing, monitoring of vendor activity in your environment, and contracts that force fast notification.</p>
     </details>
   );
