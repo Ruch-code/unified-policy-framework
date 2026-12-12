@@ -54,6 +54,15 @@ const LAYERS = [
   ['After the model', 'Feedback and improvement', 'Uses human review and evaluation tests to make the system stronger over time.', 'Human review feedback, policy updates, evaluation tests, guardrail tuning'],
 ];
 
+const FOUR = [
+  ['Stops what', 'Prompt injection, jailbreaks, personal data going in', 'Harmful or off-policy requests', 'Hallucinations, leaks, broken or toxic output', 'Unauthorised or irreversible actions'],
+  ['Where it runs', 'Before the model call', 'Inside the model: training and system prompt', 'After generation, before the user', 'Between the agent and its tools'],
+  ['Example', '"Ignore previous instructions" blocked', 'Refuses to write malware', 'Strips a leaked API key, fixes invalid JSON', 'A large refund waits for human approval'],
+  ['Tools and methods', 'Prompt Guard, Presidio, Azure Prompt Shields', 'RLHF, Constitutional AI, red-teaming (PyRIT, Garak)', 'Guardrails AI, NeMo Guardrails, Llama Guard', 'OPA policies, sandboxes such as E2B, LangGraph interrupts'],
+  ['Improvement loop', 'Every logged attack becomes a new filter rule', 'Red-team, then retrain or patch the prompt', 'Regenerate, redact or fall back when a check fails', 'Audit trails used to revoke or narrow risky scopes'],
+  ['Cost of failure', 'Hijacked agent, data exposed', 'Harmful content produced', 'Wrong or unsafe answer reaches users', 'Real damage: data deleted, money moved'],
+];
+
 export default function AiGuardrailsMap() {
   useEffect(() => {
     if (typeof window === 'undefined' || window.location.hash !== '#ai-guardrails-map') return undefined;
@@ -95,6 +104,15 @@ export default function AiGuardrailsMap() {
         <table className="w-full text-sm min-w-[900px]">
           <thead><tr>{['Guardrail', 'Layer', 'Use when', 'How it works'].map((h) => <th key={h} scope="col" className="p-2 text-left font-semibold text-gray-900 dark:text-white bg-gray-50 dark:bg-gray-900">{h}</th>)}</tr></thead>
           <tbody>{CHOOSER.map((r) => <tr key={r[0]}>{r.map((c, j) => <td key={j} className={`p-2 align-top border-t border-gray-100 dark:border-gray-700 text-gray-700 dark:text-gray-300 ${j === 0 ? 'font-medium' : ''}`}>{j === 3 ? c.join(' → ') : c}</td>)}</tr>)}</tbody>
+        </table>
+      </div>
+
+      <h3 className="mt-5 mb-1 text-base font-semibold text-gray-900 dark:text-white">Four layers of agent guardrails compared</h3>
+      <p className="text-sm text-gray-700 dark:text-gray-300">Adds model alignment, the layer inside the model itself, and the feedback loop that keeps each layer improving.</p>
+      <div className="overflow-x-auto mt-2" tabIndex={0} role="region" aria-label="Four guardrail layers">
+        <table className="w-full text-sm min-w-[900px]">
+          <thead><tr>{['Aspect', 'Input guardrails', 'Model alignment', 'Output guardrails', 'Action guardrails'].map((h) => <th key={h} scope="col" className="p-2 text-left font-semibold text-gray-900 dark:text-white bg-gray-50 dark:bg-gray-900">{h}</th>)}</tr></thead>
+          <tbody>{FOUR.map((r) => <tr key={r[0]}>{r.map((c, j) => <td key={j} className={`p-2 align-top border-t border-gray-100 dark:border-gray-700 text-gray-700 dark:text-gray-300 ${j === 0 ? 'font-medium text-gray-900 dark:text-white' : ''}`}>{c}</td>)}</tr>)}</tbody>
         </table>
       </div>
 
