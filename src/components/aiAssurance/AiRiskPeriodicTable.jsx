@@ -58,6 +58,19 @@ const DOMAINS = [
   ]],
 ];
 
+const THREATS = [
+  ['Prompt injection', 'Malicious instructions in user input or retrieved content', 'Sensitive data exposure and unauthorised system actions', 'Input validation, isolation of untrusted content, strict instruction boundaries'],
+  ['Data poisoning', 'Compromised training or retrieval data corrupts outputs', 'Biased, harmful or manipulated responses', 'Dataset validation pipelines and continuous integrity monitoring'],
+  ['Model inversion', 'Attackers reconstruct sensitive data from model outputs', 'Leakage of proprietary or personal information', 'Output filtering and differential privacy'],
+  ['Sensitive data leakage', 'Poor context handling exposes confidential information', 'Regulatory breaches and loss of intellectual property', 'Strict access control and segmentation of context data'],
+  ['API key and credential theft', 'Stolen keys allow unauthorised model or service use', 'Financial loss and unauthorised system manipulation', 'Secret rotation and secure vault storage'],
+  ['Unauthorised tool invocation', 'Agents call unintended APIs or system actions', 'Harmful or non-compliant operations', 'Tool allow-listing and permission-based execution'],
+  ['Supply chain vulnerabilities', 'Third-party models or libraries carry hidden risks', 'Backdoors, malware or compromised dependencies', 'Vendor audits and dependency scanning'],
+  ['Model drift and behaviour change', 'Performance degrades as the environment changes', 'Inconsistent decisions and unreliable automation', 'Continuous monitoring with retraining governance'],
+  ['Excessive autonomy', 'Agents act beyond approved boundaries', 'Unintended financial, operational or reputational damage', 'Human-in-the-loop controls and escalation'],
+  ['Compliance violations', 'Outputs breach sector-specific rules', 'Legal penalties and loss of trust', 'Policy enforcement layers and audit logging'],
+];
+
 export default function AiRiskPeriodicTable() {
   const [domain, setDomain] = useState('All');
   let n = 0;
@@ -88,6 +101,13 @@ export default function AiRiskPeriodicTable() {
           </div>
         );
       })}
+      <h3 className="mt-5 mb-2 font-semibold text-gray-900 dark:text-white">Threat model view: the ten most common, with vector, impact and mitigation</h3>
+      <div className="overflow-x-auto" tabIndex={0} role="region" aria-label="AI threat model">
+        <table className="w-full text-sm" style={{ minWidth: 820 }}>
+          <thead><tr>{['Threat', 'Attack vector', 'Risk impact', 'Mitigation'].map((h) => <th key={h} className="p-2 text-left font-semibold text-gray-900 dark:text-white bg-gray-50 dark:bg-gray-900">{h}</th>)}</tr></thead>
+          <tbody>{THREATS.map((r) => <tr key={r[0]}>{r.map((c, i) => <td key={i} className={`p-2 align-top border-t border-gray-200 dark:border-gray-700 text-gray-700 dark:text-gray-300 ${i === 0 ? 'font-medium text-gray-900 dark:text-white' : ''}`}>{c}</td>)}</tr>)}</tbody>
+        </table>
+      </div>
       <p className="mt-4 text-sm text-gray-700 dark:text-gray-300"><strong>Related:</strong> agent and security risks line up with the OWASP Top 10 for LLM Applications and the AI guardrails section on this page; shadow AI has its own section on this page.</p>
     </details>
   );

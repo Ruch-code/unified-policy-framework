@@ -11,6 +11,7 @@ import AgentHarnessLayers from '../components/aiAssurance/AgentHarnessLayers.jsx
 import AiFrameworksAtAGlance from '../components/aiAssurance/AiFrameworksAtAGlance.jsx';
 import AiGuardrailsMap from '../components/aiAssurance/AiGuardrailsMap.jsx';
 import AiGovSecCompliance from '../components/aiAssurance/AiGovSecCompliance.jsx';
+import AiGovernanceAzure from '../components/aiAssurance/AiGovernanceAzure.jsx';
 import AiOpsAgents from '../components/aiAssurance/AiOpsAgents.jsx';
 import AiSecurityOperatingFlow from '../components/aiAssurance/AiSecurityOperatingFlow.jsx';
 import AgenticOcr from '../components/aiAssurance/AgenticOcr.jsx';
@@ -235,6 +236,7 @@ export default function AIGovernance({ isDark = false }) {
         <AiGuardrailsMap />
         <AiSecurityOperatingFlow />
         <AiEcosystemMap />
+        <AiGovernanceAzure />
         <ShadowAi />
         <AiSecurityAudit />
 
