@@ -1,3 +1,4 @@
+import AgenticSystemFlow from '../components/aiAssurance/AgenticSystemFlow.jsx';
 import AimsRoadmap from '../components/aiAssurance/AimsRoadmap.jsx';
 import AiSecurityAudit from '../components/aiAssurance/AiSecurityAudit.jsx';
 import AiSecurityFieldGuide from '../components/aiAssurance/AiSecurityFieldGuide.jsx';
@@ -232,6 +233,7 @@ export default function AIGovernance({ isDark = false }) {
         <AiOpsAgents />
         <AgenticGovernanceTerms />
         <AgentAutonomyControls />
+        <AgenticSystemFlow />
         <AgentHarnessLayers />
         <AiGuardrailsMap />
         <AiSecurityOperatingFlow />
