@@ -71,6 +71,22 @@ const THREATS = [
   ['Compliance violations', 'Outputs breach sector-specific rules', 'Legal penalties and loss of trust', 'Policy enforcement layers and audit logging'],
 ];
 
+const ECOSYSTEM = [
+  ['Users and identity', 'Employees, customers, partners', 'SSO, MFA, role-based access', 'Account takeover leading to misuse of AI tools'],
+  ['AI application', 'Chat and copilots, assistants, business apps', 'Input validation and guardrails', 'Prompt injection, jailbreaks'],
+  ['AI core', 'Models, RAG pipeline, agents and tools (including MCP servers)', 'Secure orchestration with policies and controls', 'RAG poisoning, excessive agency, MCP tool abuse, model and supply chain risks'],
+  ['Data and knowledge', 'Enterprise data, vector databases, knowledge bases', 'Data protection and privacy controls', 'Sensitive data exposure, poisoned knowledge'],
+  ['Enterprise systems', 'APIs, business applications, cloud services', 'API security and least privilege', 'Unauthorised actions through agent tool calls'],
+];
+const TM_STEPS = [
+  ['Identify assets and data flows', 'Draw the system from user to enterprise systems: models, prompts, retrieval sources, tools, memory and where data crosses trust boundaries.', 'Data flow diagram with trust boundaries'],
+  ['Analyse threats', 'Walk each component and boundary against OWASP LLM and agentic risks and MITRE ATLAS techniques.', 'Threat list per component'],
+  ['Assess risk', 'Rate likelihood and impact, considering who can reach the component and what the agent can do.', 'Rated risk register entries'],
+  ['Mitigate with controls', 'Choose controls per layer: guardrails, least privilege, data protection, approval gates, policy as code.', 'Treatment plan with owners'],
+  ['Validate', 'Red-team and test that controls actually stop the threats.', 'Red-team and test results'],
+  ['Monitor continuously', 'Observe runtime behaviour and re-run the model when components, tools or data sources change.', 'Monitoring alerts, review dates'],
+];
+
 export default function AiRiskPeriodicTable() {
   const [domain, setDomain] = useState('All');
   let n = 0;
@@ -108,6 +124,22 @@ export default function AiRiskPeriodicTable() {
           <tbody>{THREATS.map((r) => <tr key={r[0]}>{r.map((c, i) => <td key={i} className={`p-2 align-top border-t border-gray-200 dark:border-gray-700 text-gray-700 dark:text-gray-300 ${i === 0 ? 'font-medium text-gray-900 dark:text-white' : ''}`}>{c}</td>)}</tr>)}</tbody>
         </table>
       </div>
+      <h3 className="mt-5 mb-2 font-semibold text-gray-900 dark:text-white">Threat modelling the whole AI ecosystem, not just the model</h3>
+      <p className="text-sm text-gray-700 dark:text-gray-300">Threats land on different layers, so each layer needs its own control.</p>
+      <div className="mt-2 overflow-x-auto" tabIndex={0} role="region" aria-label="AI ecosystem layers">
+        <table className="w-full text-sm" style={{ minWidth: 820 }}>
+          <thead><tr>{['Layer', 'Components', 'Key control', 'Threats that land here'].map((h) => <th key={h} className="p-2 text-left font-semibold text-gray-900 dark:text-white bg-gray-50 dark:bg-gray-900">{h}</th>)}</tr></thead>
+          <tbody>{ECOSYSTEM.map((r) => <tr key={r[0]}>{r.map((c, i) => <td key={i} className={`p-2 align-top border-t border-gray-200 dark:border-gray-700 text-gray-700 dark:text-gray-300 ${i === 0 ? 'font-medium text-gray-900 dark:text-white' : ''}`}>{c}</td>)}</tr>)}</tbody>
+        </table>
+      </div>
+      <h3 className="mt-4 mb-2 font-semibold text-gray-900 dark:text-white">Running an AI threat model in six steps</h3>
+      <div className="overflow-x-auto" tabIndex={0} role="region" aria-label="AI threat modelling steps">
+        <table className="w-full text-sm" style={{ minWidth: 720 }}>
+          <thead><tr>{['Step', 'What to do', 'Output'].map((h) => <th key={h} className="p-2 text-left font-semibold text-gray-900 dark:text-white bg-gray-50 dark:bg-gray-900">{h}</th>)}</tr></thead>
+          <tbody>{TM_STEPS.map((r, i) => <tr key={r[0]}><td className="p-2 align-top border-t border-gray-200 dark:border-gray-700 font-medium text-gray-900 dark:text-white">{i + 1}. {r[0]}</td><td className="p-2 align-top border-t border-gray-200 dark:border-gray-700 text-gray-700 dark:text-gray-300">{r[1]}</td><td className="p-2 align-top border-t border-gray-200 dark:border-gray-700 text-gray-700 dark:text-gray-300">{r[2]}</td></tr>)}</tbody>
+        </table>
+      </div>
+      <p className="mt-2 text-sm text-gray-700 dark:text-gray-300">Reference frameworks: NIST AI RMF, MITRE ATLAS and the OWASP GenAI Security Project.</p>
       <p className="mt-4 text-sm text-gray-700 dark:text-gray-300"><strong>Related:</strong> agent and security risks line up with the OWASP Top 10 for LLM Applications and the AI guardrails section on this page; shadow AI has its own section on this page.</p>
     </details>
   );
