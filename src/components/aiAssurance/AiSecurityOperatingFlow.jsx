@@ -27,6 +27,14 @@ const TYPES = [
   ['Supply chain security', 'Models, datasets, libraries and plugins', 'Malicious model files (for example pickle), poisoned packages', 'LLM03', 'AML.T0010 AI Supply Chain Compromise', 'ModelScan, Sigstore model signing, CycloneDX for an AI-BOM'],
   ['Runtime security', 'Inference APIs, GPUs, keys and budgets', 'Unbounded consumption, key theft, abuse', 'LLM10', 'AML.T0029 Denial of AI Service', 'LiteLLM (budgets and limits), Langfuse (tracing)'],
 ];
+const TYPE_CONTROLS = [
+  ['Data security', 'Corrupt what the model learns', 'Collection, training, retrieval', 'Track data provenance; redact personal data before training; lock down vector database access; validate and de-duplicate datasets'],
+  ['Model security', 'Fool, copy or reverse the model', 'Training and inference', 'Adversarial training; rate-limit and watch query patterns; encrypt and restrict access to weights; return labels rather than raw scores'],
+  ['LLM application security', 'Override the app\'s instructions', 'Every request, at runtime', 'Input and output guardrails; treat model output as untrusted; keep secrets out of prompts; red-team before every release'],
+  ['Agent security', 'Make the agent act for them', 'Planning and every tool call', 'Least privilege per tool; human approval for risky actions; sandboxed code execution; log every tool call'],
+  ['Supply chain security', 'Ship malware inside a model', 'Download, build and deploy', 'Prefer safetensors over pickle; verify model signatures; keep an AI bill of materials (for example CycloneDX); pin and scan dependencies'],
+  ['Runtime security', 'Burn your budget or take you down', 'Production, around the clock', 'Rate limits and token quotas; authentication on every endpoint; monitor cost and anomalies; an AI incident playbook'],
+];
 const th = 'p-2 text-left font-semibold text-gray-900 dark:text-white align-top';
 const td = 'p-2 align-top text-gray-700 dark:text-gray-300 border-t border-gray-200 dark:border-gray-700';
 
@@ -53,6 +61,13 @@ export default function AiSecurityOperatingFlow() {
         <table className="w-full text-sm" style={{ minWidth: 1000 }}>
           <thead><tr>{['Type', 'Protects', 'Main attacks', 'OWASP LLM Top 10 (2025) or NIST', 'MITRE ATLAS', 'Open-source tools'].map((h) => <th key={h} className={th}>{h}</th>)}</tr></thead>
           <tbody>{TYPES.map((r) => <tr key={r[0]}>{r.map((c, i) => <td key={i} className={`${td} ${i === 0 ? 'font-medium text-gray-900 dark:text-white' : ''}`}>{c}</td>)}</tr>)}</tbody>
+        </table>
+      </div>
+      <h3 className="mt-4 mb-1 font-semibold text-gray-900 dark:text-white">Attacker goal and key controls by type</h3>
+      <div className="mt-2 overflow-x-auto" tabIndex={0} role="region" aria-label="Key controls by AI security type">
+        <table className="w-full text-sm" style={{ minWidth: 860 }}>
+          <thead><tr>{['Type', 'Attacker goal', 'When in the lifecycle', 'Key controls'].map((h) => <th key={h} className={th}>{h}</th>)}</tr></thead>
+          <tbody>{TYPE_CONTROLS.map((r) => <tr key={r[0]}>{r.map((c, i) => <td key={i} className={`${td} ${i === 0 ? 'font-medium text-gray-900 dark:text-white' : ''}`}>{c}</td>)}</tr>)}</tbody>
         </table>
       </div>
       <p className="mt-1 text-xs text-gray-500 dark:text-gray-400">Tool names are examples, not endorsements. ATLAS technique IDs change between releases; confirm against the current matrix.</p>
