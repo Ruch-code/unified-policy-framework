@@ -72,6 +72,7 @@ import InfraReviewPlaybook, { IRP_PARTS, NET_PARTS } from '../components/InfraRe
 import ProfessionalCertifications from '../components/kb/ProfessionalCertifications.jsx';
 import NetworkSwitchingServices from '../components/kb/NetworkSwitchingServices.jsx';
 import LinuxServerAudit from '../components/kb/LinuxServerAudit.jsx';
+import PolicyLibrary from '../components/kb/PolicyLibrary.jsx';
 import IsmsToolkit from '../components/kb/IsmsToolkit.jsx';
 import ControlEvidenceCatalog from '../components/kb/ControlEvidenceCatalog.jsx';
 import { NetworkSecurityIntro, VersionUpgradeChecks, NetworkInterviewQuestions } from '../components/kb/NetworkSecurityHub.jsx';
@@ -96,6 +97,7 @@ const TABS = [
   { id: 'implementation', label: 'Implementation Guide (SOC 2, ISO 27001, HIPAA)', icon: Layers, group: 'GRC: Start here', area: 'GRC', desc: 'A 12-week plan with intake, scope, control build sheet, evidence plan, testing, gap tracker and deliverables', parts: IMPL_PARTS, partPrefix: 'impl' },
   { id: 'kpi-kri', label: 'KPI and KRI Library', icon: Layers, group: 'GRC: Start here', area: 'GRC', desc: 'Programme KPIs and KRIs with definition, formula, data source, frequency, owner and green, amber and red thresholds' },
   { id: 'streamline', label: 'Streamlining GRC', icon: Layers, group: 'GRC: Start here', area: 'GRC', desc: 'Step by step: one control set, right-sized scope, one calendar, automated evidence and measures' },
+  { id: 'policy-library', label: 'Policy Library', icon: BookOpenCheck, group: 'GRC: Start here', area: 'GRC', desc: 'Core security policies one by one: purpose, required contents, owner, review cycle, ISO 27001 and SOC 2 mapping, common findings.' },
   { id: 'policy-lifecycle', label: 'Policy Lifecycle', icon: BookOpenCheck, group: 'GRC: Start here', area: 'GRC', desc: 'Policy, standard, procedure and guideline: drafting, approval, acknowledgement and review' },
   { id: 'audit', label: 'Audit & Rebuttals', icon: ShieldAlert, group: 'Fieldwork and findings', area: 'Internal audit', desc: 'Common audit observations for the selected framework and how to respond.' },
   { id: 'finding-classification', label: 'Classifying Findings', icon: ShieldAlert, group: 'Fieldwork and findings', area: 'Internal audit', desc: 'Major and minor nonconformity, OFI, observation, SOC 2 exceptions and opinions, SOX deficiencies and internal audit ratings' },
@@ -421,6 +423,7 @@ export default function KnowledgeBase() {
     evidence: <EvidenceAutomationKb />,
     'control-evidence-catalog': <ControlEvidenceCatalog />,
     'isms-toolkit': <IsmsToolkit />,
+    'policy-library': <PolicyLibrary />,
     'professional-certifications': <ProfessionalCertifications />,
     sysdesign: <SystemDesignKb />,
     otherfw: <><FrameworksByIndustry /><FrameworkCompareCobitIsoNist /><OtherFrameworksKb /></>,
