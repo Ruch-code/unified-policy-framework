@@ -1,6 +1,7 @@
 // Policy library: one card per core security policy with purpose, required contents, owner, review cycle, mappings and common findings.
 // Complements the Policies to Controls matrix (audit actions and evidence per document) without repeating it.
 import { useState } from 'react';
+import { ISP_SECTIONS } from '../../data/infosecPolicySections.js';
 
 const POLICIES = [
   { id: 'pl-infosec', name: 'Information security policy', type: 'Policy',
@@ -57,6 +58,8 @@ const P = 'text-sm leading-relaxed text-gray-700 dark:text-gray-300';
 
 export default function PolicyLibrary() {
   const [open, setOpen] = useState(null);
+  const [q, setQ] = useState('');
+  const secs = ISP_SECTIONS.filter((r) => !q || r.join(' ').toLowerCase().includes(q.toLowerCase()));
   return (
     <section id="policy-library" className="rounded-2xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 p-4 sm:p-5 mb-6 scroll-mt-24">
       <h2 className="text-xl font-bold text-gray-900 dark:text-white mb-2">Policy Library</h2>
@@ -76,6 +79,19 @@ export default function PolicyLibrary() {
                 <div key={k} className="rounded-lg bg-gray-50 dark:bg-gray-900 p-2"><p className="text-xs font-semibold text-gray-500 dark:text-gray-400">{k}</p><p className="text-gray-800 dark:text-gray-200">{v}</p></div>
               ))}
             </div>
+            {p.id === 'pl-infosec' && (
+              <div className="mt-3">
+                <p className={`${P} font-semibold`}>Sections inside a full information security policy ({ISP_SECTIONS.length})</p>
+                <p className={P}>Many organisations keep one combined policy with these sections; others split them into separate policies. Either works if each topic is covered, approved and reviewed.</p>
+                <input aria-label="Filter sections" placeholder="Filter sections, for example backup or A.8.8" value={q} onChange={(e) => setQ(e.target.value)} className="mt-2 w-full rounded-md border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-900 text-sm text-gray-900 dark:text-gray-100 px-2 py-1" />
+                <div className="mt-2 overflow-x-auto max-h-[32rem] overflow-y-auto" tabIndex={0} role="region" aria-label="Information security policy sections">
+                  <table className="w-full text-sm" style={{ minWidth: 760 }}>
+                    <thead className="sticky top-0"><tr>{['No.', 'Section', 'What it should require', 'ISO 27001:2022'].map((h) => <th key={h} className="p-2 text-left font-semibold text-gray-900 dark:text-white bg-gray-50 dark:bg-gray-900 align-top">{h}</th>)}</tr></thead>
+                    <tbody>{secs.map((r) => <tr key={r[0]}>{r.map((c, i) => <td key={i} className={`p-2 align-top border-t border-gray-200 dark:border-gray-700 text-gray-700 dark:text-gray-300 ${i === 1 ? 'font-medium text-gray-900 dark:text-white' : ''} ${i === 0 || i === 3 ? 'whitespace-nowrap' : ''}`}>{c}</td>)}</tr>)}</tbody>
+                  </table>
+                </div>
+              </div>
+            )}
             <p className={`${P} mt-2 font-semibold`}>Common audit findings</p>
             <ul className={`list-disc pl-5 space-y-0.5 ${P}`}>{p.findings.map((c) => <li key={c}>{c}</li>)}</ul>
           </details>
