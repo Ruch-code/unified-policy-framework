@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 // DPDP Act: regulatory context not covered elsewhere on the page.
 // Board process and appeals, Consent Manager framework, interplay with the IT Act and CERT-In, and a UK GDPR comparison.
 const P = 'text-sm leading-relaxed text-slate-700 dark:text-slate-300';
@@ -101,6 +102,27 @@ export default function DpdpRegulatoryContext() {
             ['Appeal to TDSAT', 'Within 60 days of the Board\'s order', 'Section 29'],
           ]} />
           <p className={`${P} mt-2`}>Some cheat sheets quote a maximum of Rs 850 crore. That is the sum of the main Schedule caps (250, 200, 200, 150 and 50 crore), not a single fine; the Board sets a penalty per breach, up to the cap for that item.</p>
+        </Part>
+        <Part id="data-localisation-audit" title="Data localisation audits in India: what is required and how to audit it">
+          <p className={P}>Several Indian rules require certain data to stay in India. A localisation audit proves where the data actually lives, including backups, logs, support tools and vendors, not only the primary database.</p>
+          <Table head={['Rule', 'What must stay in India', 'Audit expectation']} rows={[
+            ['RBI storage of payment system data (circular of 6 April 2018, with FAQs)', 'The entire end-to-end payment data of payment system operators and their partners: customer details, payment credentials and transaction data. Processing abroad is allowed only if the data is deleted abroad and brought back to India within the time RBI allows.', 'A System Audit Report (SAR) by a CERT-In empanelled auditor, approved by the Board and submitted to RBI. Many entities repeat it after major changes or yearly.'],
+            ['DPDP Act Section 16 and Rule 13', 'Personal data the Government may restrict from transfer, and, for Significant Data Fiduciaries, specified data a Government committee notifies.', 'Evidence of where restricted data is stored and processed; part of the SDF annual audit.'],
+            ['Sector regulators (for example SEBI, IRDAI)', 'Regulatory and customer records the regulator requires to be kept in India.', 'Check the current circular or regulation for scope; expect the same evidence as below.'],
+            ['Government and public sector cloud use', 'Government data hosted only with empanelled cloud services in Indian data centres.', 'Empanelment proof and data centre locations.'],
+          ]} />
+          <h3 className="mt-4 mb-1 font-semibold text-gray-900 dark:text-white">How to audit localisation</h3>
+          <Table head={['Step', 'What to check', 'Evidence']} rows={[
+            ['1. Scope the data', 'Which data types fall under each rule (for example, all payment data, not just card numbers).', 'Data inventory tagged with the localisation rule that applies'],
+            ['2. Map every copy', 'Primary stores, replicas, backups, disaster recovery sites, logs, analytics, support and CRM tools, AI services and vendors.', 'Data flow diagrams and a data location register'],
+            ['3. Verify cloud regions', 'Resources holding in-scope data exist only in Indian regions; replication and backup targets are Indian too.', 'Cloud resource inventory by region; policies that block non-Indian regions (AWS SCPs or Config, Azure Policy, GCP organisation policy)'],
+            ['4. Check vendors', 'Each processor storing in-scope data confirms Indian hosting, including its sub-processors and support access.', 'Contract clauses, vendor attestations, sub-processor lists'],
+            ['5. Test processing abroad', 'Where data is processed outside India, confirm deletion abroad and return within the allowed time.', 'Deletion logs, reconciliation reports'],
+            ['6. Test monitoring', 'Try to create a resource outside India and confirm it is blocked or alerted.', 'Test record and alert'],
+            ['7. Report and track', 'Findings to the Board; regulator submission where required; fixes tracked to closure.', 'Audit report, Board approval, submission acknowledgement, action log'],
+          ]} />
+          <p className={`${P} mt-2`}><strong>Common findings:</strong> backups or DR copies in a foreign region; support tickets with payment data in an overseas SaaS tool; logs shipped to a global SIEM; a vendor&apos;s sub-processor outside India; no evidence of deletion after offshore processing.</p>
+          <p className={`${P} mt-2`}>Related: the PaySetu case file on this page shows how RBI localisation interacts with DPDPA Section 16, and the <Link className="ui-link" to="/rbi">RBI page</Link> covers the wider RBI audit scope.</p>
         </Part>
         <Part id="dpdp-it-act-certin" title="DPDP Act, IT Act and CERT-In: how they fit together">
           <Table head={['Topic', 'DPDP Act and Rules', 'IT Act and CERT-In']} rows={[
