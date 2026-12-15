@@ -82,7 +82,7 @@ export default function PolicyLibrary() {
             {p.id === 'pl-infosec' && (
               <div className="mt-3">
                 <p className={`${P} font-semibold`}>Sections inside a full information security policy ({ISP_SECTIONS.length})</p>
-                <p className={P}>Many organisations keep one combined policy with these sections; others split them into separate policies. Either works if each topic is covered, approved and reviewed.</p>
+                <p className={P}>Together these sections map to all 93 ISO 27001:2022 Annex A controls. Many organisations keep one combined policy with these sections; others split them into separate policies. Either works if each topic is covered, approved and reviewed.</p>
                 <input aria-label="Filter sections" placeholder="Filter sections, for example backup or A.8.8" value={q} onChange={(e) => setQ(e.target.value)} className="mt-2 w-full rounded-md border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-900 text-sm text-gray-900 dark:text-gray-100 px-2 py-1" />
                 <div className="mt-2 overflow-x-auto max-h-[32rem] overflow-y-auto" tabIndex={0} role="region" aria-label="Information security policy sections">
                   <table className="w-full text-sm" style={{ minWidth: 760 }}>
