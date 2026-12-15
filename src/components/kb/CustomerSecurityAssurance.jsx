@@ -48,13 +48,13 @@ const GEO_EX = [
   'Payment-related data for an Indian payment business can fall under RBI localisation even if the customer prefers another region.',
 ];
 const GROUP = [
-  ['Gupshup', 'Conversational messaging platform founded in 2004 as an SMS network in India. Lets businesses reach customers over SMS, WhatsApp, RCS, Instagram, Messenger and voice, with chatbots and conversational AI. An early WhatsApp business partner.'],
-  ['Dotgo', 'RCS (rich communication services) business messaging platform based in New Jersey, acquired in September 2021.'],
-  ['Knowlarity', 'Cloud telephony and voice communications company, acquired in February 2022.'],
-  ['Active.ai', 'Conversational AI platform for banks and fintechs, acquired in April 2022.'],
-  ['AskSid', 'Conversational AI shopping assistant for retail and e-commerce brands, acquired in April 2022.'],
-  ['OneDirect', 'Customer experience and agent support platform, acquired in June 2022.'],
-];
+  ['Parent platform', 'Core messaging platform across SMS, chat apps, RCS, social channels and voice, with chatbots and conversational AI.'],
+  ['RCS messaging business', 'Rich communication services messaging, working with Google and mobile carriers.'],
+  ['Cloud telephony business', 'Virtual numbers, IVR, call routing and call recording.'],
+  ['Banking AI business', 'Conversational AI for banks and fintechs, often serving regulated financial institutions in several countries.'],
+  ['Retail AI business', 'AI shopping assistants for retail and e-commerce brands.'],
+  ['Customer experience business', 'Ticketing and agent support tools.'],
+]
 const GROUP_GRC = [
   'Which legal entity signs and which entity processes the data must match what the certificates and reports cover.',
   'Acquired companies often start with their own policies, tools and certifications; customers will ask whether controls are consistent across the group.',
@@ -134,7 +134,7 @@ const CHECKLIST = [
   'Regulatory register per product and country',
   'Incident notification templates for customers and regulators',
 ];
-const TOC = [['ca-quickstart', 'Quick start'], ['ca-lifecycle', 'Deal lifecycle'], ['ca-questionnaire', 'Answering questionnaires'], ['ca-apis', 'APIs'], ['ca-webapp-infra', 'Web app and infrastructure'], ['ca-geography', 'Geography'], ['ca-regulations', 'Regulations'], ['ca-cpaas-example', 'CPaaS example'], ['ca-checklist', 'Checklist']];
+const TOC = [['ca-quickstart', 'Quick start'], ['ca-lifecycle', 'Deal lifecycle'], ['ca-questionnaire', 'Answering questionnaires'], ['ca-apis', 'APIs'], ['ca-webapp-infra', 'Web app and infrastructure'], ['ca-geography', 'Geography'], ['ca-regulations', 'Regulations'], ['ca-cpaas-example', 'Group example'], ['ca-checklist', 'Checklist']];
 
 export default function CustomerSecurityAssurance() {
   const go = (id) => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
@@ -226,9 +226,9 @@ export default function CustomerSecurityAssurance() {
       </section>
 
       <section id="ca-cpaas-example" className={CARD}>
-        <h2 className={H2}>7. Worked example: a multi-entity CPaaS group (Gupshup)</h2>
-        <p className={P}>Gupshup sells messaging, voice and conversational AI to businesses and builds on channel platforms such as WhatsApp. It grew through acquisitions, so a customer review often spans several entities. Descriptions are from public reporting.</p>
-        <Flow label="Group structure" steps={GROUP.map((g) => g[0])} />
+        <h2 className={H2}>7. Worked example: a multi-entity communications platform group</h2>
+        <p className={P}>A typical communications platform (CPaaS) group sells messaging, voice and conversational AI to businesses, builds on channel platforms such as WhatsApp, and grows through acquisitions. A customer review can span several entities, each with a different risk profile.</p>
+        
         <ul className={`mt-3 space-y-1 ${P}`}>{GROUP.map(([e, d]) => <li key={e}><strong>{e}:</strong> {d}</li>)}</ul>
         <Label>What this means for customer assurance</Label><Bullets items={GROUP_GRC} />
       </section>
