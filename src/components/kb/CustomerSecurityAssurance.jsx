@@ -106,6 +106,27 @@ const ROLE_NOTE = [
   'Breach: the processor tells the customer without delay; the customer notifies the regulator (DPDP Board, or a GDPR authority within 72 hours) and affected people.',
   'For its own account and employee data, the vendor is the fiduciary or controller and carries those duties itself.',
 ];
+const TENANCY = [
+  ['Shared database, shared tables (pooled)', 'All customers\' rows sit in the same tables, separated by a tenant ID column.', 'Cheapest and easiest to scale; one bug in a query filter can expose another customer\'s data.', 'Tenant ID enforced in every query, ideally by the database (row-level security), not only by application code; automated cross-tenant tests.'],
+  ['Shared database, separate schema per customer', 'One database server, but each customer has its own schema or set of tables.', 'Stronger separation than pooled tables; still shares server resources, admin accounts and backups.', 'Schema-level permissions, separate database users per tenant, per-tenant restore tested.'],
+  ['Separate database per customer (silo)', 'Each customer gets its own database, usually on shared infrastructure.', 'Clear data boundary; easier per-customer deletion, restore and encryption keys; higher cost and more to patch and monitor.', 'Per-tenant encryption keys, automated provisioning so every database gets the same hardening, monitoring across all of them.'],
+  ['Dedicated stack or single-tenant deployment', 'The customer gets its own application and database instances, sometimes in its own cloud account or region.', 'Strongest isolation and easiest to meet residency or regulator demands; most expensive and slowest to upgrade.', 'Same security baseline as the shared platform, separate admin access, clear patching schedule in the contract.'],
+  ['Hybrid', 'Shared application layer with dedicated databases, or dedicated storage only for sensitive data such as recordings.', 'Balances cost and isolation; architecture diagrams must show exactly which parts are shared.', 'Data flow diagram per customer showing shared and dedicated components.'],
+];
+const TENANCY_QS = [
+  'Is our data separated by a tenant ID in shared tables, a separate schema, a separate database, or a dedicated deployment?',
+  'Where is tenant isolation enforced: application code only, or also in the database (for example row-level security)?',
+  'How do you test that one customer cannot see another\'s data, and how often? Is it in your penetration test scope?',
+  'Are encryption keys per customer or shared? Can we bring or manage our own key?',
+  'Are backups shared across customers? Can you restore only our data without touching others?',
+  'At contract end, can you delete only our data, including from backups, and certify it?',
+  'Which parts stay shared even in a dedicated setup: logging, monitoring, support tools, admin accounts, AI models?',
+  'Who on your side can access our database, how is access approved and logged, and do support staff see production data?',
+  'If another tenant is compromised or overloads the system, what stops it from affecting us (noisy neighbour, blast radius)?',
+  'For a dedicated setup: is it patched on the same schedule as the shared platform, and is it covered by the same SOC 2 and ISO scope?',
+  'Is any of our data used to train or tune shared AI models used by other customers?',
+  'Can you choose the region for our database and any replicas and backups?',
+];
 
 // ---------- handbook building blocks ----------
 function Flow({ steps, label }) {
@@ -155,7 +176,7 @@ const CHECKLIST = [
   'Regulatory register per product and country',
   'Incident notification templates for customers and regulators',
 ];
-const TOC = [['ca-quickstart', 'Quick start'], ['ca-lifecycle', 'Deal lifecycle'], ['ca-questionnaire', 'Answering questionnaires'], ['ca-evidence', 'NDA and evidence review'], ['ca-apis', 'APIs'], ['ca-webapp-infra', 'Web app and infrastructure'], ['ca-geography', 'Geography'], ['ca-regulations', 'Regulations'], ['ca-cpaas-example', 'Group example'], ['ca-checklist', 'Checklist']];
+const TOC = [['ca-quickstart', 'Quick start'], ['ca-lifecycle', 'Deal lifecycle'], ['ca-questionnaire', 'Answering questionnaires'], ['ca-evidence', 'NDA and evidence review'], ['ca-apis', 'APIs'], ['ca-webapp-infra', 'Web app and infrastructure'], ['ca-tenancy', 'Multi-tenant vs dedicated'], ['ca-geography', 'Geography'], ['ca-regulations', 'Regulations'], ['ca-cpaas-example', 'Group example'], ['ca-checklist', 'Checklist']];
 
 export default function CustomerSecurityAssurance() {
   const go = (id) => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
@@ -228,6 +249,46 @@ export default function CustomerSecurityAssurance() {
         <p className={P}>The customer console is tested as a web application; the platform behind it is reviewed as infrastructure.</p>
         <Step title="Web application (customer console)">{WEBAPP.map(([a, b]) => <div key={a}><Label>{a}</Label><Bullets items={split(b)} /></div>)}</Step>
         <Step title="Infrastructure setup">{INFRA.map(([a, b]) => <div key={a}><Label>{a}</Label><Bullets items={split(b)} /></div>)}</Step>
+      </section>
+
+      <section id="ca-tenancy" className={CARD}>
+        <h2 className={H2}>4a. Multi-tenant versus dedicated: how customer data is separated</h2>
+        <p className={P}>Multi-tenant means many customers share the same platform. That does not always mean one database: sharing can happen at the table, schema, database or application level. Dedicated (single-tenant) means a customer gets its own database or its own full deployment. Reviewers want to know exactly where the line is drawn.</p>
+        <Flow label="Isolation levels" steps={['Shared tables (tenant ID)', 'Separate schema', 'Separate database', 'Dedicated stack']} />
+        <p className="mt-1 text-xs text-gray-500 dark:text-gray-400">Left to right: lower cost and easier scaling, moving to stronger isolation and higher cost.</p>
+        {TENANCY.map(([m, what, trade, controls]) => (
+          <Step key={m} title={m}>
+            <Label>How it works</Label><p className={P}>{what}</p>
+            <Label>Trade-off</Label><p className={P}>{trade}</p>
+            <Label>Controls to look for</Label><Bullets items={split(controls)} />
+          </Step>
+        ))}
+        <Label>When customers usually ask for dedicated</Label>
+        <Bullets items={['Banks, insurers and healthcare customers whose regulators expect strong separation', 'Data residency in a specific country or region', 'Customer-managed encryption keys', 'Very large volumes that need their own capacity', 'Contracts that require deletion or audit of only their data']} />
+        <Label>Before answering any tenancy question</Label>
+        <Bullets items={[
+          'Most customers ask for a dedicated setup, but only those who paid for it or have it in their agreement get one; everyone else is on the multi-tenant platform.',
+          'Check the signed order form, MSA or the deal record in the CRM, and confirm with Sales every time.',
+          'Default answer: multi-tenant with logical separation. Answer "dedicated" only when the contract says so.',
+          'A pre-contract request for dedicated is a commercial decision for Sales, not a security answer.',
+        ]} />
+        <Label>How to confirm where each service is hosted</Label>
+        <Flow label="Hosting verification" steps={['Read the documents', 'Verify in the cloud consoles', 'Check backups, DR, logs and AI providers', 'Record it in a hosting register']} />
+        <Step title="1. Read the documents">
+          <Bullets items={['SOC 2 report, section III system description: hosting providers and regions for services in scope', 'ISO 27001 certificate scope and Statement of Applicability: locations and data centres', 'Sub-processor list and DPA: cloud and data centre providers with regions', 'Records of processing and data flow diagrams per product', 'Provider contracts: colocation agreements name the facility; cloud accounts show the region']} />
+        </Step>
+        <Step title="2. Verify in the systems (with the cloud or DevOps team)">
+          <Bullets items={['AWS: Resource Explorer, AWS Config or billing by region to list where resources run', 'Azure: Resource Graph or the portal, filtered by location', 'Private data centres: data centre name, city and contract reference from the platform team', 'From outside: look up service hostnames (dig, whois, ASN) against the providers\' published IP ranges; this shows where the front end answers, not where data is stored, so use it only as a sanity check']} />
+        </Step>
+        <Step title="3. Look beyond the primary database">
+          <Bullets items={['Disaster recovery region and backups, snapshots and replicas', 'Logs shipped to monitoring or SIEM tools', 'Support, ticketing and CRM tools that hold customer data', 'LLM or AI providers and where they process prompts', 'Services split across providers: which parts run where and how data moves between them']} />
+        </Step>
+        <Step title="4. Keep a hosting register">
+          <Bullets items={['One row per service: provider, primary region, DR region, backup location, tenancy model, evidence link, owner', 'Owned by DevOps or the platform team, reviewed every quarter and after migrations', 'Used as the single source for questionnaire answers']} />
+        </Step>
+        <Label>Intelligent questions to ask</Label>
+        <ol className={`list-decimal pl-5 space-y-1 ${P}`}>{TENANCY_QS.map((q) => <li key={q}>{q}</li>)}</ol>
+        <p className={`${P} mt-2`}>Controls: ISO 27001:2022 A.8.3 (access restriction), A.8.22 (segregation of networks), A.8.24 (cryptography), A.5.23 (cloud services); SOC 2 CC6.1 and C1.1.</p>
       </section>
 
       <section id="ca-geography" className={CARD}>
