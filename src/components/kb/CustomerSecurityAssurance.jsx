@@ -265,6 +265,27 @@ export default function CustomerSecurityAssurance() {
         ))}
         <Label>When customers usually ask for dedicated</Label>
         <Bullets items={['Banks, insurers and healthcare customers whose regulators expect strong separation', 'Data residency in a specific country or region', 'Customer-managed encryption keys', 'Very large volumes that need their own capacity', 'Contracts that require deletion or audit of only their data']} />
+        <Label>Before answering any tenancy question</Label>
+        <Bullets items={[
+          'Most customers ask for a dedicated setup, but only those who paid for it or have it in their agreement get one; everyone else is on the multi-tenant platform.',
+          'Check the signed order form, MSA or the deal record in the CRM, and confirm with Sales every time.',
+          'Default answer: multi-tenant with logical separation. Answer "dedicated" only when the contract says so.',
+          'A pre-contract request for dedicated is a commercial decision for Sales, not a security answer.',
+        ]} />
+        <Label>How to confirm where each service is hosted</Label>
+        <Flow label="Hosting verification" steps={['Read the documents', 'Verify in the cloud consoles', 'Check backups, DR, logs and AI providers', 'Record it in a hosting register']} />
+        <Step title="1. Read the documents">
+          <Bullets items={['SOC 2 report, section III system description: hosting providers and regions for services in scope', 'ISO 27001 certificate scope and Statement of Applicability: locations and data centres', 'Sub-processor list and DPA: cloud and data centre providers with regions', 'Records of processing and data flow diagrams per product', 'Provider contracts: colocation agreements name the facility; cloud accounts show the region']} />
+        </Step>
+        <Step title="2. Verify in the systems (with the cloud or DevOps team)">
+          <Bullets items={['AWS: Resource Explorer, AWS Config or billing by region to list where resources run', 'Azure: Resource Graph or the portal, filtered by location', 'Private data centres: data centre name, city and contract reference from the platform team', 'From outside: look up service hostnames (dig, whois, ASN) against the providers\' published IP ranges; this shows where the front end answers, not where data is stored, so use it only as a sanity check']} />
+        </Step>
+        <Step title="3. Look beyond the primary database">
+          <Bullets items={['Disaster recovery region and backups, snapshots and replicas', 'Logs shipped to monitoring or SIEM tools', 'Support, ticketing and CRM tools that hold customer data', 'LLM or AI providers and where they process prompts', 'Services split across providers: which parts run where and how data moves between them']} />
+        </Step>
+        <Step title="4. Keep a hosting register">
+          <Bullets items={['One row per service: provider, primary region, DR region, backup location, tenancy model, evidence link, owner', 'Owned by DevOps or the platform team, reviewed every quarter and after migrations', 'Used as the single source for questionnaire answers']} />
+        </Step>
         <Label>Intelligent questions to ask</Label>
         <ol className={`list-decimal pl-5 space-y-1 ${P}`}>{TENANCY_QS.map((q) => <li key={q}>{q}</li>)}</ol>
         <p className={`${P} mt-2`}>Controls: ISO 27001:2022 A.8.3 (access restriction), A.8.22 (segregation of networks), A.8.24 (cryptography), A.5.23 (cloud services); SOC 2 CC6.1 and C1.1.</p>
