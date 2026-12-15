@@ -109,7 +109,17 @@ function Step({ id, title, children }) {
   );
 }
 const Label = ({ children }) => <p className="text-xs font-semibold uppercase tracking-wide text-gray-500 dark:text-gray-400 mt-2">{children}</p>;
-const split = (t) => t.split(/;\s*|,\s(?=[A-Z])/).map((x) => x.trim()).filter(Boolean);
+const split = (t) => {
+  const out = []; let depth = 0; let cur = '';
+  for (let i = 0; i < t.length; i += 1) {
+    const c = t[i];
+    if (c === '(') depth += 1;
+    if (c === ')') depth -= 1;
+    if (depth === 0 && (c === ';' || c === ',')) { out.push(cur); cur = ''; } else cur += c;
+  }
+  out.push(cur);
+  return out.map((x) => x.trim().replace(/\.$/, '').replace(/^(and|or) /, '')).map((x) => x.charAt(0).toUpperCase() + x.slice(1)).filter(Boolean);
+};
 
 const QUESTIONNAIRE_FLOW = ['Receive request', 'Log it and set a due date', 'Check NDA and scope (product, entity, region)', 'Answer from the library', 'Send gaps to experts', 'GRC and legal review', 'Attach evidence', 'Submit', 'Record new answers and commitments'];
 const GEO_FLOW = ['Where is the customer?', 'Where are the end users?', 'Where is the data stored and accessed?', 'Which channels are used?', 'Which sector is the customer in?', 'List the rules that apply'];
