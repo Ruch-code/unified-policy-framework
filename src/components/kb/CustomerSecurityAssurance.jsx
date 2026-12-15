@@ -3,16 +3,6 @@
 const CARD = 'rounded-2xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 p-4 sm:p-5 mb-6 scroll-mt-24';
 const P = 'text-sm leading-relaxed text-gray-700 dark:text-gray-300';
 const H2 = 'text-lg font-bold text-gray-900 dark:text-white mb-2';
-const TH = 'p-2 text-left font-semibold text-gray-900 dark:text-white align-top bg-gray-50 dark:bg-gray-900';
-const TD = 'p-2 align-top text-gray-700 dark:text-gray-300 border-t border-gray-200 dark:border-gray-700';
-const T = ({ head, rows, min = 760, label }) => (
-  <div className="mt-2 overflow-x-auto" tabIndex={0} role="region" aria-label={label || head[0]}>
-    <table className="w-full text-sm" style={{ minWidth: min }}>
-      <thead><tr>{head.map((h) => <th key={h} className={TH}>{h}</th>)}</tr></thead>
-      <tbody>{rows.map((r) => <tr key={r[0]}>{r.map((c, i) => <td key={i} className={`${TD} ${i === 0 ? 'font-medium text-gray-900 dark:text-white' : ''}`}>{c}</td>)}</tr>)}</tbody>
-    </table>
-  </div>
-);
 
 const LIFECYCLE = [
   ['RFI and RFP (request for information or proposal)', 'Security and compliance sections in the tender: certifications held, hosting locations, data handling, AI use, incident history.', 'Standard answers library, certificate copies, high-level architecture, trust centre link.', 'Pre-sales with security and GRC', 'Answer only what is true today; mark roadmap items clearly as planned.'],
@@ -95,47 +85,147 @@ const REG_CHECKS = [
   'Expect customers to ask for ISO 27001, SOC 2 Type II and increasingly ISO 27701 and ISO 42001 for AI products.',
 ];
 
+
+// ---------- handbook building blocks ----------
+function Flow({ steps, label }) {
+  return (
+    <ol aria-label={label} className="mt-3 flex flex-col sm:flex-row sm:flex-wrap gap-2 items-stretch">
+      {steps.map((st, i) => (
+        <li key={st} className="flex sm:items-center gap-2">
+          <span className="flex-1 rounded-lg border border-indigo-200 dark:border-indigo-800 bg-indigo-50 dark:bg-indigo-900/30 px-3 py-2 text-sm font-medium text-indigo-900 dark:text-indigo-100"><span className="mr-1 text-xs text-indigo-500 dark:text-indigo-300">{i + 1}</span>{st}</span>
+          {i < steps.length - 1 && <span aria-hidden="true" className="text-indigo-400 self-center rotate-90 sm:rotate-0">&#8594;</span>}
+        </li>
+      ))}
+    </ol>
+  );
+}
+const Bullets = ({ items }) => <ul className={`list-disc pl-5 space-y-1 ${P}`}>{items.map((x) => <li key={x}>{x}</li>)}</ul>;
+function Step({ id, title, children }) {
+  return (
+    <details id={id} className="mt-3 rounded-xl border border-gray-200 dark:border-gray-700 p-3 scroll-mt-24">
+      <summary className="cursor-pointer font-semibold text-gray-900 dark:text-white">{title}</summary>
+      <div className="mt-2 space-y-2">{children}</div>
+    </details>
+  );
+}
+const Label = ({ children }) => <p className="text-xs font-semibold uppercase tracking-wide text-gray-500 dark:text-gray-400 mt-2">{children}</p>;
+const split = (t) => t.split(/;\s*|,\s(?=[A-Z])/).map((x) => x.trim()).filter(Boolean);
+
+const QUESTIONNAIRE_FLOW = ['Receive request', 'Log it and set a due date', 'Check NDA and scope (product, entity, region)', 'Answer from the library', 'Send gaps to experts', 'GRC and legal review', 'Attach evidence', 'Submit', 'Record new answers and commitments'];
+const GEO_FLOW = ['Where is the customer?', 'Where are the end users?', 'Where is the data stored and accessed?', 'Which channels are used?', 'Which sector is the customer in?', 'List the rules that apply'];
+const CHECKLIST = [
+  'Trust centre or security page with certificates, policies summary and sub-processor list',
+  'Answer library reviewed every quarter, with owner and last-updated date per answer',
+  'Current SOC 2 Type II and ISO 27001 reports and certificates, scope matched to products and entities',
+  'Latest penetration test summary and remediation status',
+  'Architecture and data flow diagram per product',
+  'Standard DPA, security schedule and clause playbook',
+  'Commitments register: every contractual promise with owner and due date',
+  'Regulatory register per product and country',
+  'Incident notification templates for customers and regulators',
+];
+const TOC = [['ca-quickstart', 'Quick start'], ['ca-lifecycle', 'Deal lifecycle'], ['ca-questionnaire', 'Answering questionnaires'], ['ca-apis', 'APIs'], ['ca-webapp-infra', 'Web app and infrastructure'], ['ca-geography', 'Geography'], ['ca-regulations', 'Regulations'], ['ca-cpaas-example', 'CPaaS example'], ['ca-checklist', 'Checklist']];
+
 export default function CustomerSecurityAssurance() {
+  const go = (id) => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
   return (
     <div>
       <section id="customer-assurance" className={CARD}>
-        <h2 className="text-xl font-bold text-gray-900 dark:text-white mb-2">Customer Security Assurance (vendor side)</h2>
-        <p className={P}>When your company is the vendor, enterprise customers will assess you before and after they sign. This covers the deal lifecycle from RFP to exit, what reviewers check for APIs, web applications and infrastructure, how customer geography differs from end-user geography, and a worked example of a multi-entity communications platform. For assessing your own suppliers, see Third-Party Risk Management.</p>
+        <h2 className="text-xl font-bold text-gray-900 dark:text-white mb-2">Customer Security Assurance Handbook (vendor side)</h2>
+        <p className={P}>A playbook for when your company is the vendor and enterprise customers assess you. Each chapter starts with a flow you can follow, then short bullets. Open only the step you need. For assessing your own suppliers, see Third-Party Risk Management.</p>
+        <div className="mt-3 flex flex-wrap gap-2">{TOC.map(([id, l]) => <button key={id} type="button" onClick={() => go(id)} className="rounded-full border border-indigo-200 dark:border-indigo-800 px-3 py-1 text-xs font-medium text-indigo-700 dark:text-indigo-300">{l}</button>)}</div>
       </section>
+
+      <section id="ca-quickstart" className={CARD}>
+        <h2 className={H2}>Quick start: the five things to get right</h2>
+        <Bullets items={[
+          'Know your scope: which product, which legal entity and which hosting region the customer is buying.',
+          'Answer only what is true today; mark roadmap items as planned.',
+          'Keep evidence ready: reports, certificates, pentest summary, data flow diagrams.',
+          'Never sign a commitment the operation cannot meet; log every commitment you do sign.',
+          'Check three locations every time: the customer, the end users and the data.',
+        ]} />
+      </section>
+
       <section id="ca-lifecycle" className={CARD}>
-        <h2 className={H2}>1. The deal lifecycle: RFP, pre-contract, contract and in contract</h2>
-        <T head={['Stage', 'What the customer asks for', 'What the vendor provides', 'Owner', 'Watch out for']} rows={LIFECYCLE} min={1000} />
+        <h2 className={H2}>1. The deal lifecycle</h2>
+        <Flow label="Deal lifecycle" steps={LIFECYCLE.map((r) => r[0].replace(/ \(.*\)/, ''))} />
+        {LIFECYCLE.map(([stage, asks, provides, owner, watch]) => (
+          <Step key={stage} id={undefined} title={stage}>
+            <Label>Customer asks for</Label><Bullets items={split(asks)} />
+            <Label>Vendor provides</Label><Bullets items={split(provides)} />
+            <Label>Owner</Label><p className={P}>{owner}</p>
+            <Label>Watch out for</Label><p className={P}>{watch}</p>
+          </Step>
+        ))}
       </section>
+
+      <section id="ca-questionnaire" className={CARD}>
+        <h2 className={H2}>2. Answering a security questionnaire</h2>
+        <Flow label="Questionnaire workflow" steps={QUESTIONNAIRE_FLOW} />
+        <Bullets items={[
+          'Typical formats: SIG, CAIQ, the customer\'s own spreadsheet or a portal.',
+          'Reuse approved answers; never copy an answer written for a different product or entity.',
+          'Where the honest answer is "no", say so and add the compensating control or planned date.',
+          'Share reports only under NDA and only for the scope requested.',
+          'Track turnaround time and recurring questions to improve the answer library.',
+        ]} />
+      </section>
+
       <section id="ca-apis" className={CARD}>
-        <h2 className={H2}>2. Types of APIs and what security reviewers check</h2>
-        <T head={['API type', 'Typical use', 'What reviewers check']} rows={APIS} />
+        <h2 className={H2}>3. APIs: types and what reviewers check</h2>
+        <Flow label="API review flow" steps={['List every API the customer uses', 'Check authentication', 'Check rate limits and input validation', 'Check logging', 'Check webhooks are signed', 'Map to OWASP API Top 10']} />
+        {APIS.map(([t, use, check]) => (
+          <Step key={t} title={t}>
+            <Label>Typical use</Label><p className={P}>{use}</p>
+            <Label>What reviewers check</Label><Bullets items={split(check)} />
+          </Step>
+        ))}
       </section>
+
       <section id="ca-webapp-infra" className={CARD}>
-        <h2 className={H2}>3. Web application and infrastructure setup</h2>
-        <p className={P}>The customer console or dashboard is usually tested as a web application; the platform behind it is reviewed as infrastructure.</p>
-        <T head={['Web application area', 'What reviewers expect']} rows={WEBAPP} min={560} />
-        <T head={['Infrastructure area', 'What reviewers expect']} rows={INFRA} min={560} />
+        <h2 className={H2}>4. Web application and infrastructure</h2>
+        <p className={P}>The customer console is tested as a web application; the platform behind it is reviewed as infrastructure.</p>
+        <Step title="Web application (customer console)">{WEBAPP.map(([a, b]) => <div key={a}><Label>{a}</Label><Bullets items={split(b)} /></div>)}</Step>
+        <Step title="Infrastructure setup">{INFRA.map(([a, b]) => <div key={a}><Label>{a}</Label><Bullets items={split(b)} /></div>)}</Step>
       </section>
+
       <section id="ca-geography" className={CARD}>
-        <h2 className={H2}>4. Customer geography versus end-user geography</h2>
-        <p className={P}>For a platform that messages or calls people on behalf of businesses, three locations matter and each brings different rules.</p>
-        <T head={['Location', 'What it means', 'What it governs']} rows={GEO} />
-        <p className={`${P} mt-3 font-semibold`}>Examples</p>
-        <ul className={`list-disc pl-5 space-y-1 ${P}`}>{GEO_EX.map((x) => <li key={x}>{x}</li>)}</ul>
+        <h2 className={H2}>5. Customer geography versus end-user geography</h2>
+        <Flow label="Geography decision flow" steps={GEO_FLOW} />
+        {GEO.map(([loc, means, governs]) => (
+          <Step key={loc} title={loc}>
+            <Label>What it means</Label><p className={P}>{means}</p>
+            <Label>What it governs</Label><p className={P}>{governs}</p>
+          </Step>
+        ))}
+        <Label>Examples</Label><Bullets items={GEO_EX} />
       </section>
-      <section id="ca-cpaas-example" className={CARD}>
-        <h2 className={H2}>5. Worked example: a multi-entity CPaaS group (Gupshup)</h2>
-        <p className={P}>Gupshup sells messaging, voice and conversational AI to businesses and works on top of channel platforms such as WhatsApp. It grew through acquisitions, so a customer review often spans several entities. Descriptions are from public reporting.</p>
-        <T head={['Entity', 'What it does']} rows={GROUP} min={560} />
-        <p className={`${P} mt-3 font-semibold`}>What this means for customer assurance</p>
-        <ul className={`list-disc pl-5 space-y-1 ${P}`}>{GROUP_GRC.map((x) => <li key={x}>{x}</li>)}</ul>
-      </section>
+
       <section id="ca-regulations" className={CARD}>
-        <h2 className={H2}>6. Regulations that apply to a messaging, voice and conversational AI vendor</h2>
-        <p className={P}>Which ones apply depends on the channel, the countries of customers and end users, and the customer&apos;s sector. Not legal advice; confirm scope with counsel.</p>
-        <T head={['Regulation or rule', 'Applies when', 'What to check']} rows={REGS} min={980} />
-        <p className={`${P} mt-3 font-semibold`}>How to keep on top of it</p>
-        <ul className={`list-disc pl-5 space-y-1 ${P}`}>{REG_CHECKS.map((x) => <li key={x}>{x}</li>)}</ul>
+        <h2 className={H2}>6. Regulations that apply and what to check</h2>
+        <p className={P}>Use the geography flow first; it tells you which of these apply. Not legal advice; confirm scope with counsel.</p>
+        <Flow label="Regulation flow" steps={['Product and channel', 'Countries of customers and end users', 'Customer sector', 'AI involved?', 'Regulatory register entry with owner and evidence']} />
+        {REGS.map(([r, when, check]) => (
+          <Step key={r} title={r}>
+            <Label>Applies when</Label><p className={P}>{when}</p>
+            <Label>What to check</Label><Bullets items={split(check)} />
+          </Step>
+        ))}
+        <Label>How to keep on top of it</Label><Bullets items={REG_CHECKS} />
+      </section>
+
+      <section id="ca-cpaas-example" className={CARD}>
+        <h2 className={H2}>7. Worked example: a multi-entity CPaaS group (Gupshup)</h2>
+        <p className={P}>Gupshup sells messaging, voice and conversational AI to businesses and builds on channel platforms such as WhatsApp. It grew through acquisitions, so a customer review often spans several entities. Descriptions are from public reporting.</p>
+        <Flow label="Group structure" steps={GROUP.map((g) => g[0])} />
+        <ul className={`mt-3 space-y-1 ${P}`}>{GROUP.map(([e, d]) => <li key={e}><strong>{e}:</strong> {d}</li>)}</ul>
+        <Label>What this means for customer assurance</Label><Bullets items={GROUP_GRC} />
+      </section>
+
+      <section id="ca-checklist" className={CARD}>
+        <h2 className={H2}>8. Readiness checklist</h2>
+        <Bullets items={CHECKLIST} />
       </section>
     </div>
   );
