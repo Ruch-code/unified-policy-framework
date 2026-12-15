@@ -72,6 +72,28 @@ const GROUP_GRC = [
   'Platform partners (for example messaging platforms) have their own terms; be clear which party is responsible for which data in each flow.',
   'Sector products (banking AI, voice recordings, retail chat) bring sector-specific questions, so keep product-specific evidence packs.',
 ];
+const REGS = [
+  ['DPDP Act 2023 and DPDP Rules 2025 (India)', 'Personal data of people in India is processed, as data processor for customers or as data fiduciary for your own users and staff.', 'Processor contracts with customers, security safeguards (Rule 6), breach notice to the customer without delay, deletion on instruction, one-year log retention.'],
+  ['CERT-In Directions, April 2022 (India)', 'Any service provider, intermediary, data centre or body corporate in India.', 'Report listed incidents within 6 hours, keep ICT logs in India for 180 days, synchronise clocks to approved NTP sources, named point of contact.'],
+  ['TRAI TCCCPR 2018 and DLT (India)', 'Commercial SMS and voice to Indian numbers.', 'Customer entity, headers and message templates registered on the DLT platform, consent records, scrubbing against do-not-disturb preferences, complaint handling.'],
+  ['Department of Telecommunications rules (India)', 'Cloud telephony, IVR and voice services connecting to telecom networks.', 'Licences or registrations the service model needs, interconnection terms, caller identity rules. Confirm the current position with telecom counsel.'],
+  ['GDPR and UK GDPR', 'Customers or end users in the EU or UK.', 'Article 28 DPA, records of processing, transfer mechanism (SCCs, UK addendum, adequacy), sub-processor notice, breach notice to the customer, EU or UK representative where needed.'],
+  ['US: TCPA, CAN-SPAM and A2P 10DLC', 'Calls, texts or emails to US numbers and addresses.', 'Prior express consent for marketing texts and calls, opt-out handling (STOP), quiet hours, brand and campaign registration for 10DLC SMS, email unsubscribe.'],
+  ['US state privacy laws (for example CCPA/CPRA)', 'Personal data of residents in those states.', 'Service provider terms, no selling or sharing of customer data, honouring opt-out signals passed by customers.'],
+  ['Call recording consent laws', 'Voice calls are recorded (for example through cloud telephony).', 'Announcement or consent before recording, stricter all-party consent in some US states and countries, retention and access controls on recordings.'],
+  ['Messaging platform policies (for example WhatsApp Business)', 'Sending through a channel platform as a business solution provider.', 'Opt-in before messaging, approved templates, commerce and content policies, quality ratings, token security; platform terms sit alongside the law.'],
+  ['Sector rules flowed down by customers', 'Customers in banking, insurance, securities, healthcare or payments.', 'RBI outsourcing and IT directions and payment data localisation, SEBI CSCRF, IRDAI guidelines, HIPAA business associate agreement, audit and inspection rights for the customer\'s regulator.'],
+  ['PCI DSS', 'Card data passes through IVR, chat or payment links.', 'Keep card data out of messages and recordings where possible, use PCI-compliant payment flows, scope reduction, AOC for any in-scope service.'],
+  ['EU AI Act and AI disclosure', 'Chatbots or AI agents talk to people in the EU.', 'Tell users they are interacting with AI (transparency duty for chatbots), label AI-generated content where required, AI vendor and model governance.'],
+];
+const REG_CHECKS = [
+  'Map each product to the channels it uses, the countries of customers and end users, and where data is stored.',
+  'Keep a regulatory register per product with owner, obligation, control and evidence.',
+  'Check that contracts (DPA, security schedule, sub-processor list) match what the operation actually does.',
+  'Hold consent and opt-out evidence for messaging and calling, by country.',
+  'Keep incident timelines aligned: CERT-In 6 hours, customer contractual notice, and any regulator the customer must inform.',
+  'Expect customers to ask for ISO 27001, SOC 2 Type II and increasingly ISO 27701 and ISO 42001 for AI products.',
+];
 
 export default function CustomerSecurityAssurance() {
   return (
@@ -107,6 +129,13 @@ export default function CustomerSecurityAssurance() {
         <T head={['Entity', 'What it does']} rows={GROUP} min={560} />
         <p className={`${P} mt-3 font-semibold`}>What this means for customer assurance</p>
         <ul className={`list-disc pl-5 space-y-1 ${P}`}>{GROUP_GRC.map((x) => <li key={x}>{x}</li>)}</ul>
+      </section>
+      <section id="ca-regulations" className={CARD}>
+        <h2 className={H2}>6. Regulations that apply to a messaging, voice and conversational AI vendor</h2>
+        <p className={P}>Which ones apply depends on the channel, the countries of customers and end users, and the customer&apos;s sector. Not legal advice; confirm scope with counsel.</p>
+        <T head={['Regulation or rule', 'Applies when', 'What to check']} rows={REGS} min={980} />
+        <p className={`${P} mt-3 font-semibold`}>How to keep on top of it</p>
+        <ul className={`list-disc pl-5 space-y-1 ${P}`}>{REG_CHECKS.map((x) => <li key={x}>{x}</li>)}</ul>
       </section>
     </div>
   );
