@@ -74,6 +74,9 @@ const REGS = [
   ['Messaging platform policies (for example WhatsApp Business)', 'Sending through a channel platform as a business solution provider.', 'Opt-in before messaging, approved templates, commerce and content policies, quality ratings, token security; platform terms sit alongside the law.'],
   ['Sector rules flowed down by customers', 'Customers in banking, insurance, securities, healthcare or payments.', 'RBI outsourcing and IT directions and payment data localisation, SEBI CSCRF, IRDAI guidelines, HIPAA business associate agreement, audit and inspection rights for the customer\'s regulator.'],
   ['PCI DSS', 'Card data passes through IVR, chat or payment links.', 'Keep card data out of messages and recordings where possible, use PCI-compliant payment flows, scope reduction, AOC for any in-scope service.'],
+  ['Google RBM and carrier policies (RCS)', 'Sending RCS business messages through Google\'s RCS Business Messaging and mobile carriers.', 'Brand verification, agent launch approval, carrier approvals, acceptable use, opt-out handling.'],
+  ['MAS Technology Risk Management guidelines (Singapore)', 'Serving Singapore financial institutions.', 'Technology risk governance, IT resilience, access control, cryptography, incident management, support for the institution\'s outsourcing obligations.'],
+  ['Consumer protection for AI chat', 'Bots answer consumers, for example in retail.', 'Fair and accurate answers, no misleading claims, clear disclosure that the user is talking to an AI, grievance route to a human.'],
   ['EU AI Act and AI disclosure', 'Chatbots or AI agents talk to people in the EU.', 'Tell users they are interacting with AI (transparency duty for chatbots), label AI-generated content where required, AI vendor and model governance.'],
 ];
 const REG_CHECKS = [
@@ -85,6 +88,24 @@ const REG_CHECKS = [
   'Expect customers to ask for ISO 27001, SOC 2 Type II and increasingly ISO 27701 and ISO 42001 for AI products.',
 ];
 
+const NDA_GATE = [
+  ['RFP or RFI, no NDA', 'Public material only: certificates, trust centre, public policies summary.'],
+  ['Pre-contract', 'Sign an NDA before sharing SOC reports, policies, pentest summaries or architecture.'],
+  ['In contract', 'Confirm the existing NDA, MSA or DPA covers what is being shared; flag if missing or expired.'],
+];
+const EVIDENCE = [
+  ['SOC 2 Type II report', ['Covers the entity and services being sold (group companies may have separate reports)', 'Audit period and issue date; a SOC report has no expiry, but customers usually accept it for about 12 months after the period ends', 'Offer a bridge letter when the period ended more than about 3 months ago', 'Trust Services Criteria in scope, auditor exceptions and management responses', 'Complementary user entity controls (CUECs) the customer must operate', 'Shared only under NDA']],
+  ['ISO 27001 certificate', ['Certificate number, certification body, issue and expiry date', 'Scope: entities, locations and services', 'Statement of Applicability', 'Date of last surveillance audit and any open nonconformities']],
+  ['Data processing agreement', ['Subject matter, duration, purpose, data categories and data subjects', 'Security measures annex', 'Sub-processors, including channel platforms, telecom operators, cloud and LLM providers', 'Audit rights, breach timelines, return or deletion at contract end, liability', 'Any customer clause the company cannot meet, flagged to Legal']],
+  ['Data retention and purging', ['Retention period for each service', 'Deletion process at contract end, including backups', 'Who issues the purging certificate (often Legal, not Security)']],
+  ['AI and zero data retention', ['Which LLM providers are used and where', 'Confirmation customer data is not used for training', 'Zero data retention terms with each provider', 'Prompt-injection and output-safety controls, documented for customers']],
+  ['Open customer audits', ['Every open TPRM, TPSA, vendor risk or customer internal audit', 'Deadline, pending evidence and owner for each', 'Anything past the committed date flagged']],
+];
+const ROLE_NOTE = [
+  'As a processor of customer data, the vendor acts on the customer\'s instructions; the customer (fiduciary or controller) owns notice and consent.',
+  'Breach: the processor tells the customer without delay; the customer notifies the regulator (DPDP Board, or a GDPR authority within 72 hours) and affected people.',
+  'For its own account and employee data, the vendor is the fiduciary or controller and carries those duties itself.',
+];
 
 // ---------- handbook building blocks ----------
 function Flow({ steps, label }) {
@@ -134,7 +155,7 @@ const CHECKLIST = [
   'Regulatory register per product and country',
   'Incident notification templates for customers and regulators',
 ];
-const TOC = [['ca-quickstart', 'Quick start'], ['ca-lifecycle', 'Deal lifecycle'], ['ca-questionnaire', 'Answering questionnaires'], ['ca-apis', 'APIs'], ['ca-webapp-infra', 'Web app and infrastructure'], ['ca-geography', 'Geography'], ['ca-regulations', 'Regulations'], ['ca-cpaas-example', 'Group example'], ['ca-checklist', 'Checklist']];
+const TOC = [['ca-quickstart', 'Quick start'], ['ca-lifecycle', 'Deal lifecycle'], ['ca-questionnaire', 'Answering questionnaires'], ['ca-evidence', 'NDA and evidence review'], ['ca-apis', 'APIs'], ['ca-webapp-infra', 'Web app and infrastructure'], ['ca-geography', 'Geography'], ['ca-regulations', 'Regulations'], ['ca-cpaas-example', 'Group example'], ['ca-checklist', 'Checklist']];
 
 export default function CustomerSecurityAssurance() {
   const go = (id) => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
@@ -180,6 +201,15 @@ export default function CustomerSecurityAssurance() {
           'Share reports only under NDA and only for the scope requested.',
           'Track turnaround time and recurring questions to improve the answer library.',
         ]} />
+      </section>
+
+      <section id="ca-evidence" className={CARD}>
+        <h2 className={H2}>2a. NDA gating and evidence review</h2>
+        <Flow label="Evidence sharing flow" steps={['Identify deal stage', 'Check NDA status', 'Confirm report scope matches entity and product', 'Check dates and exceptions', 'Share with watermark and log it']} />
+        <Label>What can be shared at each stage</Label>
+        <ul className={`space-y-1 ${P}`}>{NDA_GATE.map(([k, v]) => <li key={k}><strong>{k}:</strong> {v}</li>)}</ul>
+        {EVIDENCE.map(([t, items]) => <Step key={t} title={t}><Bullets items={items} /></Step>)}
+        <Label>Processor or controller: who does what</Label><Bullets items={ROLE_NOTE} />
       </section>
 
       <section id="ca-apis" className={CARD}>
