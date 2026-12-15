@@ -195,6 +195,36 @@ export default function NetworkFundamentals() {
           ['SOA', 'Zone details: primary server, admin contact, serial number', 'One per zone', 'Restrict zone transfers'],
           ['CAA', 'Which certificate authorities may issue certificates for the domain', 'example.com allows one named CA', 'Stops unapproved CAs issuing certificates'],
         ]} min={900} />
+        <h3 className={H}>What good DNS looks like: recommended values</h3>
+        <p className={P}>Values use example.com; replace with your domain and providers. Check them with dig, nslookup or an online DNS checker.</p>
+        <Table head={['Record or setting', 'Recommended value', 'Why', 'How to check']} rows={[
+          ['SPF (TXT on the root domain)', 'v=spf1 include:<your mail provider> -all', 'Lists who may send mail for the domain; -all rejects everyone else. Stay under 10 DNS lookups.', 'dig TXT example.com'],
+          ['SPF on domains that send no mail', 'v=spf1 -all', 'Stops attackers spoofing parked or unused domains.', 'dig TXT parked-domain.com'],
+          ['DKIM (TXT at selector._domainkey)', 'v=DKIM1; k=rsa; p=<public key>, 2048-bit key', 'Lets receivers verify messages were signed by you. Rotate keys periodically.', 'dig TXT selector._domainkey.example.com'],
+          ['DMARC (TXT at _dmarc)', 'v=DMARC1; p=reject; rua=mailto:dmarc@example.com; adkim=s; aspf=s (start at p=none, move to quarantine, then reject)', 'Tells receivers what to do with mail that fails SPF and DKIM, and sends you reports.', 'dig TXT _dmarc.example.com'],
+          ['MTA-STS (TXT at _mta-sts plus policy file)', 'v=STSv1; id=<date>, with policy mode: enforce at https://mta-sts.example.com/.well-known/mta-sts.txt', 'Forces TLS for incoming mail and blocks downgrade attacks.', 'dig TXT _mta-sts.example.com and open the policy URL'],
+          ['TLS-RPT (TXT at _smtp._tls)', 'v=TLSRPTv1; rua=mailto:tls-reports@example.com', 'Reports TLS delivery failures to you.', 'dig TXT _smtp._tls.example.com'],
+          ['CAA', 'example.com CAA 0 issue "<your CA>" and 0 iodef "mailto:security@example.com"', 'Only your chosen certificate authorities can issue certificates.', 'dig CAA example.com'],
+          ['DNSSEC', 'Enabled, with a DS record at the registrar', 'Protects against forged DNS answers.', 'dig +dnssec example.com and check the AD flag on a validating resolver'],
+          ['Zone transfers (AXFR)', 'Denied to everyone except your own secondary name servers', 'Stops attackers downloading your full list of hostnames.', 'dig AXFR example.com @ns1 should fail'],
+          ['Name servers (NS)', 'At least two, on separate networks or providers', 'Resilience if one provider fails.', 'dig NS example.com'],
+          ['TTL', '300 to 3600 seconds for most records; lower a day before planned changes', 'Balances cache load and how fast changes take effect.', 'TTL shown in dig output'],
+          ['Registrar account', 'MFA on, registrar or registry lock on, auto-renew on, contacts current', 'Domain hijack or expiry takes everything down.', 'Registrar settings screenshot; WHOIS for lock status'],
+          ['Dangling records', 'None: every CNAME, A and AAAA points to a resource you still own', 'Prevents subdomain takeover.', 'Regular scan of all records against your asset inventory'],
+          ['Internal resolvers', 'Not open to the internet; DNS filtering and logging on; DNS over HTTPS or TLS to trusted resolvers', 'Blocks malicious domains and gives investigation logs.', 'Resolver configuration, SIEM DNS logs'],
+        ]} min={1000} />
+        <h3 className={H}>IPv6: what to check</h3>
+        <p className={P}>IPv6 is often enabled by default on devices, cloud networks and ISPs even when nobody planned for it. If security controls only cover IPv4, IPv6 can become an unmonitored path in or out.</p>
+        <Table head={['Area', 'What good looks like']} rows={[
+          ['Decide deliberately', 'Either run dual stack (IPv4 and IPv6) with equal controls, or disable IPv6 where it is not needed and document why.'],
+          ['Firewall parity', 'Every IPv4 rule has a matching IPv6 rule; default deny applies to both; cloud security groups cover ::/0 as well as 0.0.0.0/0.'],
+          ['Address plan', 'Documented IPv6 prefixes per site and VPC, recorded in the IP address management tool.'],
+          ['ICMPv6', 'Allow the types IPv6 needs to work (neighbour discovery, packet too big) and block the rest; do not block ICMPv6 entirely.'],
+          ['Rogue router advertisements', 'RA Guard and DHCPv6 snooping on access switches so a rogue device cannot become the gateway.'],
+          ['Tunnelling', 'Block unneeded transition tunnels (6to4, Teredo) that can bypass perimeter controls.'],
+          ['Monitoring and logging', 'IDS, SIEM, flow logs and vulnerability scans include IPv6 addresses.'],
+          ['DNS', 'AAAA records only for services meant to be reachable over IPv6, with matching PTR records for mail servers.'],
+        ]} min={700} />
         <GrcAngle>ISO 27001:2022 A.8.20 (networks security), A.8.21 (security of network services), A.8.23 (web filtering via DNS filtering); SOC 2 CC6.6 and CC7.2. Evidence: DNS change records, registrar MFA, DNS filtering logs.</GrcAngle>
       </Sec>
 
