@@ -73,6 +73,8 @@ import ProfessionalCertifications from '../components/kb/ProfessionalCertificati
 import NetworkSwitchingServices from '../components/kb/NetworkSwitchingServices.jsx';
 import LinuxServerAudit from '../components/kb/LinuxServerAudit.jsx';
 import CustomerSecurityAssurance from '../components/kb/CustomerSecurityAssurance.jsx';
+import BcpDrHandbook from '../components/kb/BcpDrHandbook.jsx';
+import DataProtectionCloudPosture from '../components/kb/DataProtectionCloudPosture.jsx';
 import PolicyLibrary from '../components/kb/PolicyLibrary.jsx';
 import IsmsToolkit from '../components/kb/IsmsToolkit.jsx';
 import ControlEvidenceCatalog from '../components/kb/ControlEvidenceCatalog.jsx';
@@ -132,6 +134,8 @@ const TABS = [
   { id: 'crypto', label: 'Crypto Exchanges (VDA)', icon: Key, group: 'GRC: Industry', area: 'GRC', desc: 'Security and compliance for crypto exchanges: CERT-In, FIU-IND, DPDP, CCSS, and two anonymised exchange incidents as worked examples' },
   { id: 'professional-certifications', label: 'Privacy and Continuity Certifications', icon: Package, group: 'GRC: Programme and tooling', area: 'GRC', desc: 'DCPP (DSCI), CIPP/E (IAPP), ISO 22301 Lead Implementer and ISO 27701 Lead Auditor: who awards them, what they show, exam and upkeep.' },
   { id: 'isms-toolkit', label: 'ISO 27001 ISMS Toolkit', icon: Package, group: 'GRC: Programme and tooling', area: 'GRC', desc: 'Scoping questionnaire that drafts Annex A applicability, a nonconformity and CAPA register, an internal audit report builder, and the certification body audit pack.' },
+  { id: 'bcp-dr', label: 'BCP and DR Handbook', icon: ShieldAlert, group: 'GRC: Programme and tooling', area: 'GRC', desc: 'BIA, RTO and RPO, BCP vs DRP, DR strategies, testing, roles, evidence, framework mapping and a worked failover example.' },
+  { id: 'data-protection', label: 'Data Protection and Cloud Posture', icon: ShieldAlert, group: 'GRC: Security architecture', area: 'GRC', desc: 'Data at rest, in transit and in use; data purging and sanitisation; multi-tenant data protection; CSPM.' },
   { id: 'customer-assurance', label: 'Customer Assurance Handbook', icon: Package, group: 'GRC: Programme and tooling', area: 'GRC', desc: 'Vendor side: RFP to contract and renewal, API, web app and infrastructure reviews, customer vs end-user geography, CPaaS group example.' },
   { id: 'control-evidence-catalog', label: 'Control Evidence Catalog', icon: Package, group: 'GRC: Programme and tooling', area: 'GRC', desc: 'SOC 2, HIPAA and ISO 27001 controls with category, automated or document type, evidence timing, overlap, and common nonconformities with fixes.' },
   { id: 'evidence', label: 'Evidence Automation', icon: Package, group: 'GRC: Programme and tooling', area: 'GRC', desc: 'Automating evidence collection and keeping it audit-ready.' },
@@ -427,6 +431,8 @@ export default function KnowledgeBase() {
     'isms-toolkit': <IsmsToolkit />,
     'policy-library': <PolicyLibrary />,
     'customer-assurance': <CustomerSecurityAssurance />,
+    'bcp-dr': <BcpDrHandbook />,
+    'data-protection': <DataProtectionCloudPosture />,
     'professional-certifications': <ProfessionalCertifications />,
     sysdesign: <SystemDesignKb />,
     otherfw: <><FrameworksByIndustry /><FrameworkCompareCobitIsoNist /><OtherFrameworksKb /></>,
