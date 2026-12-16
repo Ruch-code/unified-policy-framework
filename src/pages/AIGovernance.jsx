@@ -1,3 +1,4 @@
+import NistSiRmfDraft from '../components/aiAssurance/NistSiRmfDraft.jsx';
 import AgenticSystemFlow from '../components/aiAssurance/AgenticSystemFlow.jsx';
 import AimsRoadmap from '../components/aiAssurance/AimsRoadmap.jsx';
 import AiSecurityAudit from '../components/aiAssurance/AiSecurityAudit.jsx';
@@ -66,7 +67,7 @@ const PILLARS = [
       { label: 'AIGP standard page', to: '/aigp' },
       { label: 'NIST page', to: '/nist' },
     ],
-    tags: ['4 functions', 'profiles', 'playbook', 'trustworthy AI', 'US federal'],
+    tags: ['4 functions', 'profiles', 'playbook', 'trustworthy AI', 'US federal', 'SI RMF 2.0 draft'],
   },
 ];
 
@@ -217,6 +218,7 @@ export default function AIGovernance({ isDark = false }) {
         <AiFieldsMap />
         <AiGovernanceGlossary />
         <AiFrameworksAtAGlance />
+        <NistSiRmfDraft />
         <AiGovernanceSixLayers />
         <AiSecurityIceberg />
         <RaiCrosswalk />
