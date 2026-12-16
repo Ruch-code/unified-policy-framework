@@ -28,8 +28,20 @@ function Table({ head, rows }) {
     <div className="overflow-x-auto -mx-1 my-3">
       <table className="min-w-full text-sm border-collapse">
         <thead className="bg-gray-50 dark:bg-gray-900/40"><tr>{head.map((h) => <th key={h} className={TH}>{h}</th>)}</tr></thead>
-        <tbody>{rows.map((r) => <tr key={r[0]} className="border-t border-gray-100 dark:border-gray-700">{r.map((c, i) => <td key={i} className={TD}>{i === 0 ? <b>{c}</b> : c}</td>)}</tr>)}</tbody>
+        <tbody>{rows.map((r) => <tr key={r.join('|')} className="border-t border-gray-100 dark:border-gray-700">{r.map((c, i) => <td key={i} className={TD}>{i === 0 ? <b>{c}</b> : c}</td>)}</tr>)}</tbody>
       </table>
+
+      <section id="dp-aws" className={CARD}>
+        <h2 className={H2}>AWS controls: data stores, key management, logging and monitoring</h2>
+        <p className={P}>What an auditor checks in AWS and the evidence to collect. Map references use ISO 27001:2022 Annex A and SOC 2 criteria.</p>
+        <h3 className="font-semibold text-sm mt-3 mb-1 text-gray-900 dark:text-white">Databases and storage (RDS, S3, EBS, DynamoDB)</h3>
+        <Table head={AWS_HEAD} rows={AWS_DATA} />
+        <h3 className="font-semibold text-sm mt-3 mb-1 text-gray-900 dark:text-white">Key management (KMS, Secrets Manager)</h3>
+        <Table head={AWS_HEAD} rows={AWS_KMS} />
+        <h3 className="font-semibold text-sm mt-3 mb-1 text-gray-900 dark:text-white">Logging and monitoring</h3>
+        <Table head={AWS_HEAD} rows={AWS_LOG} />
+        <Flow steps={['CloudTrail and service logs', 'Central log archive account', 'GuardDuty and Security Hub findings', 'CloudWatch alarms or SIEM', 'Ticket to owner', 'Fix and evidence']} />
+      </section>
     </div>
   );
 }
@@ -77,6 +89,38 @@ const CSPM_RELATED = [
   ['CNAPP', 'Platform that combines the above with code and pipeline scanning.'],
 ];
 
+
+const AWS_HEAD = ['Service', 'Control', 'How to check (evidence)', 'Maps to'];
+const AWS_DATA = [
+  ['RDS and Aurora', 'Encryption at rest with KMS enabled at creation (cannot be switched on later for an existing instance; needs snapshot copy and restore)', 'Console or CLI describe-db-instances: StorageEncrypted true, KmsKeyId', 'ISO A.8.24, SOC 2 CC6.1'],
+  ['RDS and Aurora', 'Not publicly accessible, in private subnets, security group limited to app tier', 'PubliclyAccessible false, subnet group, security group rules', 'ISO A.8.20, SOC 2 CC6.6'],
+  ['RDS and Aurora', 'TLS enforced for connections', 'Parameter group: rds.force_ssl (PostgreSQL) or require_secure_transport (MySQL)', 'ISO A.8.24, SOC 2 CC6.7'],
+  ['RDS and Aurora', 'Automated backups with retention set, Multi-AZ for production, deletion protection on', 'BackupRetentionPeriod, MultiAZ, DeletionProtection values; restore test record', 'ISO A.8.13, A.8.14, SOC 2 A1.2'],
+  ['RDS and Aurora', 'IAM database authentication or secrets in Secrets Manager with rotation; no shared master password use', 'Secrets Manager rotation config, DB user list', 'ISO A.5.17, A.8.5'],
+  ['RDS and Aurora', 'Snapshots encrypted and not shared publicly', 'Snapshot attributes: restore not set to all', 'ISO A.8.12'],
+  ['S3', 'Block Public Access on at account and bucket level', 'Account and bucket BPA settings', 'ISO A.8.3, SOC 2 CC6.1'],
+  ['S3', 'Default encryption (SSE-S3 is default for new objects; SSE-KMS where key control is needed), bucket policy denying non-TLS', 'Bucket encryption config, aws:SecureTransport deny statement', 'ISO A.8.24'],
+  ['S3', 'Versioning, Object Lock for backups, lifecycle rules for retention and deletion', 'Versioning, Object Lock and lifecycle configuration', 'ISO A.8.10, A.8.13'],
+  ['EBS and DynamoDB', 'EBS encryption by default for the region; DynamoDB encrypted (always on) with point-in-time recovery', 'EC2 setting EBS encryption by default, PITR status', 'ISO A.8.24, A.8.13'],
+];
+const AWS_KMS = [
+  ['KMS', 'Customer managed keys for sensitive data, with automatic rotation enabled', 'Key list, KeyRotationEnabled true', 'ISO A.8.24, SOC 2 CC6.1'],
+  ['KMS', 'Key policies separate key administrators from key users; no wildcard principals', 'Key policy review record', 'ISO A.5.15, A.8.2'],
+  ['KMS', 'Scheduled key deletion alerts (waiting period 7 to 30 days) and approval before deletion', 'EventBridge or CloudWatch alarm on ScheduleKeyDeletion', 'ISO A.8.24'],
+  ['KMS', 'Key use logged and reviewed in CloudTrail', 'CloudTrail events for Decrypt and GenerateDataKey', 'ISO A.8.15'],
+  ['Secrets Manager and Certificate Manager', 'Secrets rotated, no secrets in code or environment files; certificates tracked for expiry', 'Rotation schedule, ACM expiry alarms', 'ISO A.5.17, A.8.24'],
+  ['Crypto-shredding', 'Per-tenant or per-dataset keys allow deletion by destroying the key', 'Key design document, deletion record', 'ISO A.8.10'],
+];
+const AWS_LOG = [
+  ['CloudTrail', 'Organisation trail, all regions, management events on, log file validation on, logs encrypted with KMS', 'Trail config: IsMultiRegionTrail, LogFileValidationEnabled, KmsKeyId', 'ISO A.8.15, SOC 2 CC7.2'],
+  ['CloudTrail logs', 'Stored in a separate log archive account, S3 Object Lock or restricted delete, retention meets policy', 'Bucket policy, Object Lock, lifecycle', 'ISO A.8.15'],
+  ['CloudWatch', 'Alarms for root login, IAM policy changes, security group changes, failed console logins, KMS key disable', 'Metric filters and alarms list', 'ISO A.8.16, SOC 2 CC7.2'],
+  ['GuardDuty', 'Enabled in all accounts and regions, findings routed to the response process', 'Detector status per region, sample finding ticket', 'ISO A.8.16, SOC 2 CC7.3'],
+  ['Security Hub and AWS Config', 'Security Hub with a benchmark standard (CIS or AWS Foundational Security Best Practices); Config recorder on all resources', 'Standards enabled, compliance score trend, Config rules', 'ISO A.8.9, SOC 2 CC7.1'],
+  ['VPC Flow Logs and service logs', 'Flow logs on production VPCs; RDS, load balancer and WAF logs enabled', 'Flow log configuration, log group retention', 'ISO A.8.15, A.8.20'],
+  ['IAM Access Analyzer and IAM', 'External access findings reviewed; root MFA, no root access keys, SSO for people', 'Analyzer findings, credential report', 'ISO A.5.18, A.8.5'],
+];
+
 export default function DataProtectionCloudPosture() {
   return (
     <div>
@@ -110,6 +154,18 @@ export default function DataProtectionCloudPosture() {
         <Bullets items={CSPM_CHECKS} />
         <Table head={['Tool category', 'Focus']} rows={CSPM_RELATED} />
         <Bullets items={['Audit evidence: coverage list of connected accounts, benchmark used, finding trend, SLA for fixing critical findings, risk acceptances with expiry.', 'Map: ISO 27001 A.5.23 cloud services, A.8.9 configuration management, A.8.8 technical vulnerabilities; SOC 2 CC7.1.', 'Ask: are all accounts and subscriptions connected, including new ones created last month?']} />
+      </section>
+
+      <section id="dp-aws" className={CARD}>
+        <h2 className={H2}>AWS controls: data stores, key management, logging and monitoring</h2>
+        <p className={P}>What an auditor checks in AWS and the evidence to collect. Map references use ISO 27001:2022 Annex A and SOC 2 criteria.</p>
+        <h3 className="font-semibold text-sm mt-3 mb-1 text-gray-900 dark:text-white">Databases and storage (RDS, S3, EBS, DynamoDB)</h3>
+        <Table head={AWS_HEAD} rows={AWS_DATA} />
+        <h3 className="font-semibold text-sm mt-3 mb-1 text-gray-900 dark:text-white">Key management (KMS, Secrets Manager)</h3>
+        <Table head={AWS_HEAD} rows={AWS_KMS} />
+        <h3 className="font-semibold text-sm mt-3 mb-1 text-gray-900 dark:text-white">Logging and monitoring</h3>
+        <Table head={AWS_HEAD} rows={AWS_LOG} />
+        <Flow steps={['CloudTrail and service logs', 'Central log archive account', 'GuardDuty and Security Hub findings', 'CloudWatch alarms or SIEM', 'Ticket to owner', 'Fix and evidence']} />
       </section>
     </div>
   );
