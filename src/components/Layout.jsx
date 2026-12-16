@@ -1,7 +1,7 @@
 import { Outlet, Link, useLocation } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext.jsx';
 import { DISCLAIMER } from '../data/legal.js';
-import { Menu, X, Linkedin, User as UserIcon, ShieldCheck, LogOut, BookOpenCheck, Sun, Moon, Search, ChevronDown, Globe, Building2, Shield, Users, Briefcase, Key, ClipboardCheck, Sparkles, ExternalLink, Table2, LayersNav } from 'lucide-react';
+import { MessageSquare, Menu, X, Linkedin, User as UserIcon, ShieldCheck, LogOut, BookOpenCheck, Sun, Moon, Search, ChevronDown, Globe, Building2, Shield, Users, Briefcase, Key, ClipboardCheck, Sparkles, ExternalLink, Table2, LayersNav } from 'lucide-react';
 import { useState, useEffect, useRef } from 'react';
 import VisitorCounter from './VisitorCounter.jsx';
 import NavHoverIcon from './NavHoverIcon.jsx';
@@ -489,6 +489,9 @@ export default function Layout() {
           <div className="flex items-center gap-2 shrink-0">
             {user && (
               <>
+              <Link to="/knowledge?topic=customer-assurance" aria-label="Customer Assurance Handbook" title="Customer Assurance Handbook" className="inline-flex items-center justify-center h-9 w-9 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">
+                <MessageSquare className="w-4 h-4" aria-hidden="true" />
+              </Link>
               <Link to="/cheat-sheets" aria-label="Cheat Sheets" title="Cheat Sheets" className="hidden sm:inline-flex items-center justify-center h-9 w-9 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">
                 <Table2 className="w-4 h-4" aria-hidden="true" />
               </Link>
