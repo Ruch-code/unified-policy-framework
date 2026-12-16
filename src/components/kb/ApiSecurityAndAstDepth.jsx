@@ -63,6 +63,48 @@ const API_EVIDENCE = [
   'Mapping: ISO 27001 A.8.26 application security requirements, A.8.28 secure coding, A.8.29 security testing, A.5.15 access control; SOC 2 CC6.1, CC6.6, CC7.1; PCI DSS 6.2.4.',
 ];
 
+const API_BEST = [
+  ['Design', [
+    'Write the OpenAPI spec first and review it for security before coding.',
+    'Threat model every new public or partner API.',
+    'Return only the fields the caller needs; never return whole database objects.',
+    'Use unguessable IDs (UUIDs) as defence in depth, but still check ownership on every call.',
+    'Version APIs (for example /v2) and publish a deprecation and retirement date for old versions.',
+  ]],
+  ['Authentication and tokens', [
+    'Use OAuth 2.0 or OIDC; client credentials for machine to machine, authorisation code with PKCE for apps.',
+    'Keep access tokens short-lived (minutes to an hour) and use refresh tokens with rotation.',
+    'Validate JWT signature, algorithm, issuer, audience and expiry; reject alg none.',
+    'Never put tokens or API keys in URLs, logs, browser storage or front-end code.',
+    'Use mTLS or signed requests for high-value partner integrations.',
+  ]],
+  ['Authorisation', [
+    'Deny by default; check object level and function level access on the server for every request.',
+    'Use scopes for coarse access and per-object checks for fine access.',
+    'Keep admin APIs separate, on a different path or host, with extra controls.',
+  ]],
+  ['Traffic protection', [
+    'Put every API behind a gateway or WAF; no API reachable directly.',
+    'Set rate limits per client and per endpoint, with stricter limits on login, OTP and search.',
+    'Return HTTP 429 with a Retry-After header when limits are hit.',
+    'Cap payload size, page size and request timeouts.',
+    'Allow-list partner IPs where possible and restrict CORS to known origins.',
+  ]],
+  ['Data handling', [
+    'TLS 1.2 or higher everywhere, HSTS on public endpoints.',
+    'Validate input against the schema and reject unknown fields.',
+    'Mask personal and payment data in responses and logs.',
+    'Return generic error messages; keep stack traces out of responses.',
+  ]],
+  ['Operations', [
+    'Keep a live API inventory and compare it with gateway traffic to find shadow APIs.',
+    'Log every call with caller, endpoint, status and correlation ID, and alert on anomalies.',
+    'Rotate keys and secrets on a schedule and immediately on staff exit or suspected leak.',
+    'Test with API-aware DAST in the pipeline and pentest at least yearly.',
+    'Review third-party APIs you call as part of vendor risk management.',
+  ]],
+];
+
 const SAST_PROGRAMME = [
   ['Coverage', 'Every repository in scope is onboarded; new repos added automatically.', 'List of repos vs list scanned'],
   ['Where it runs', 'IDE plugin for early feedback, required check on pull requests, full scan on main branch nightly.', 'Branch protection showing required check'],
@@ -95,6 +137,15 @@ export default function ApiSecurityAndAstDepth() {
         <Table head={['Risk', 'Example', 'Control', 'How to test']} rows={OWASP_API} />
         <h3 className={H3}>Control baseline</h3>
         <Table head={['Area', 'What good looks like']} rows={API_CONTROLS} />
+        <h3 className={H3}>Best practices checklist</h3>
+        <div className="grid gap-3 sm:grid-cols-2">
+          {API_BEST.map(([t, items]) => (
+            <div key={t} className="rounded-xl border border-gray-100 dark:border-gray-700 p-3">
+              <p className="font-semibold text-sm text-gray-900 dark:text-white mb-1">{t}</p>
+              <Bullets items={items} />
+            </div>
+          ))}
+        </div>
         <h3 className={H3}>Audit evidence</h3>
         <Bullets items={API_EVIDENCE} />
       </section>
