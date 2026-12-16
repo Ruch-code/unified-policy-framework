@@ -75,6 +75,7 @@ import NetworkSwitchingServices from '../components/kb/NetworkSwitchingServices.
 import LinuxServerAudit from '../components/kb/LinuxServerAudit.jsx';
 import CustomerSecurityAssurance from '../components/kb/CustomerSecurityAssurance.jsx';
 import ChangeTicketTypes from '../components/kb/ChangeTicketTypes.jsx';
+import CustomerAssessmentWalkthrough from '../components/kb/CustomerAssessmentWalkthrough.jsx';
 import BcpDrHandbook from '../components/kb/BcpDrHandbook.jsx';
 import DataProtectionCloudPosture from '../components/kb/DataProtectionCloudPosture.jsx';
 import PolicyLibrary from '../components/kb/PolicyLibrary.jsx';
@@ -432,7 +433,7 @@ export default function KnowledgeBase() {
     'control-evidence-catalog': <ControlEvidenceCatalog />,
     'isms-toolkit': <IsmsToolkit />,
     'policy-library': <PolicyLibrary />,
-    'customer-assurance': <CustomerSecurityAssurance />,
+    'customer-assurance': <><CustomerSecurityAssurance /><CustomerAssessmentWalkthrough /></>,
     'bcp-dr': <BcpDrHandbook />,
     'data-protection': <DataProtectionCloudPosture />,
     'professional-certifications': <ProfessionalCertifications />,
