@@ -73,6 +73,7 @@ import ProfessionalCertifications from '../components/kb/ProfessionalCertificati
 import NetworkSwitchingServices from '../components/kb/NetworkSwitchingServices.jsx';
 import LinuxServerAudit from '../components/kb/LinuxServerAudit.jsx';
 import CustomerSecurityAssurance from '../components/kb/CustomerSecurityAssurance.jsx';
+import ChangeTicketTypes from '../components/kb/ChangeTicketTypes.jsx';
 import BcpDrHandbook from '../components/kb/BcpDrHandbook.jsx';
 import DataProtectionCloudPosture from '../components/kb/DataProtectionCloudPosture.jsx';
 import PolicyLibrary from '../components/kb/PolicyLibrary.jsx';
@@ -423,7 +424,7 @@ export default function KnowledgeBase() {
     'crypto-algorithms': <CryptoAlgorithms />,
     'modern-security': <ModernSecurityTopics />,
     secrets: <SecretsScanningTab />,
-    change: <><ChangeManagementTab onOpenTab={setTab} /><DeepDiveLinks context="change management" /></>,
+    change: <><ChangeManagementTab onOpenTab={setTab} /><ChangeTicketTypes /><DeepDiveLinks context="change management" /></>,
     cicd: <><CicdPipelineSecurity onOpenTab={setTab} /><DevOpsGrcCollaboration /><ApiTestingTypes /></>,
     bom: <BomTab onOpenTab={setTab} />,
     evidence: <EvidenceAutomationKb />,
