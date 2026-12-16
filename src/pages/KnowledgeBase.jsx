@@ -47,6 +47,7 @@ import ModernSecurityTopics from '../components/kb/ModernSecurityTopics.jsx';
 import CryptoAlgorithms from '../components/kb/CryptoAlgorithms.jsx';
 import NetworkFundamentals from '../components/kb/NetworkFundamentals.jsx';
 import ApiTestingTypes from '../components/kb/ApiTestingTypes.jsx';
+import ApiSecurityAndAstDepth from '../components/kb/ApiSecurityAndAstDepth.jsx';
 import GitcCaseStudy from '../components/toolkit/GitcCaseStudy.jsx';
 import ControlFunctions from '../components/kb/ControlFunctions.jsx';
 import EdrExplainer from '../components/kb/EdrExplainer.jsx';
@@ -425,7 +426,7 @@ export default function KnowledgeBase() {
     'modern-security': <ModernSecurityTopics />,
     secrets: <SecretsScanningTab />,
     change: <><ChangeManagementTab onOpenTab={setTab} /><ChangeTicketTypes /><DeepDiveLinks context="change management" /></>,
-    cicd: <><CicdPipelineSecurity onOpenTab={setTab} /><DevOpsGrcCollaboration /><ApiTestingTypes /></>,
+    cicd: <><CicdPipelineSecurity onOpenTab={setTab} /><DevOpsGrcCollaboration /><ApiTestingTypes /><ApiSecurityAndAstDepth /></>,
     bom: <BomTab onOpenTab={setTab} />,
     evidence: <EvidenceAutomationKb />,
     'control-evidence-catalog': <ControlEvidenceCatalog />,
