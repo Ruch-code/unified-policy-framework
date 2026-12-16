@@ -130,6 +130,7 @@ const MEGA_MENU_REGIONS = [
       { path: '/cobit', label: 'COBIT', desc: 'ISACA I&T governance (COBIT 7)' },
       { path: '/knowledge?topic=customer-assurance', label: 'Customer Assurance Handbook', desc: 'RFP to renewal, APIs, tenancy, geography and regulations' },
       { path: '/knowledge?topic=customer-assurance#ca-assessment-walkthrough', label: 'Customer security assessment', desc: 'Assessor questions, best practice answers and evidence' },
+      { path: '/knowledge?topic=cicd#api-security', label: 'API security', desc: 'OWASP API Top 10 (2023), controls, testing and evidence' },
     ],
   },
   {
