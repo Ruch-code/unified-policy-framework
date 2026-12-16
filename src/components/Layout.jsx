@@ -128,6 +128,8 @@ const MEGA_MENU_REGIONS = [
       { path: '/gli-19', label: 'GLI-19', desc: 'Interactive gaming systems (GLI)' },
       { path: '/isf-sogp', label: 'ISF SoGP', desc: 'ISF Standard of Good Practice' },
       { path: '/cobit', label: 'COBIT', desc: 'ISACA I&T governance (COBIT 7)' },
+      { path: '/knowledge?topic=customer-assurance', label: 'Customer Assurance Handbook', desc: 'RFP to renewal, APIs, tenancy, geography and regulations' },
+      { path: '/knowledge?topic=customer-assurance#ca-assessment-walkthrough', label: 'Customer security assessment', desc: 'Assessor questions, best practice answers and evidence' },
     ],
   },
   {
