@@ -127,6 +127,20 @@ const TENANCY_QS = [
   'Is any of our data used to train or tune shared AI models used by other customers?',
   'Can you choose the region for our database and any replicas and backups?',
 ];
+const ENTITY_MATRIX = [
+  { e: 'Messaging platform (SMS, chat apps, social channels)', data: 'Phone numbers, names, message content, delivery logs', regs: 'DPDP Act, CERT-In Directions, TRAI DLT rules, messaging platform policies, GDPR for EU users, TCPA and 10DLC for US numbers', sec: 'API authentication and rate limits, signed webhooks, encryption in transit and at rest, token vaulting for channel credentials, abuse and spam monitoring', priv: 'Customer-provided consent, opt-out handling, message retention limits, masking in support tools', comp: 'SOC 2, ISO 27001, DLT registrations, platform partner status, sub-processor list', tenancy: 'Multi-tenant by default; dedicated numbers or sender IDs per customer; dedicated setup only if contracted' },
+  { e: 'RCS business messaging', data: 'Phone numbers, rich message content, brand details', regs: 'Google RBM and carrier policies, DPDP Act, GDPR, CERT-In Directions', sec: 'Brand verification, agent credential protection, API security as above', priv: 'Opt-in and opt-out per carrier rules, retention limits', comp: 'Brand and agent approvals, carrier approvals, SOC 2 or ISO scope covering the service', tenancy: 'Multi-tenant platform with per-brand agents' },
+  { e: 'Cloud telephony and IVR', data: 'Caller numbers, call recordings, IVR inputs (sometimes card or account details), call logs', regs: 'DoT and TRAI telecom rules, call recording consent laws, DPDP Act, CERT-In Directions, PCI DSS if card details are entered', sec: 'Encrypted recordings, access control on recordings, number fraud and toll-bypass monitoring, secure SIP and carrier links', priv: 'Recording announcements, recording retention and deletion, redaction of card or account digits', comp: 'Telecom licences or registrations, PCI AOC or scope exclusion, SOC 2 or ISO scope', tenancy: 'Shared telephony platform; dedicated numbers; dedicated recording storage only if contracted' },
+  { e: 'Banking conversational AI', data: 'Customer identifiers, account and transaction data, conversation logs, sometimes card data', regs: 'RBI outsourcing and IT directions, RBI payment data localisation, MAS TRM for Singapore banks, PCI DSS, DPDP Act, GDPR, EU AI Act transparency', sec: 'Strong tenant isolation, encryption with per-customer keys where offered, secure core-banking integrations, AI guardrails and prompt-injection controls, logging of every AI action', priv: 'Data minimisation in prompts, masking of account data, no training on customer data, zero data retention with model providers', comp: 'Right to audit for the bank and its regulator, BCP and DR testing evidence, localisation confirmation, AI risk assessment', tenancy: 'Banks often require or pay for dedicated databases or full dedicated deployments' },
+  { e: 'Retail and e-commerce conversational AI', data: 'Shopper names, contact details, order data, chat transcripts', regs: 'DPDP Act, GDPR, consumer protection rules, EU AI Act chatbot disclosure, PCI DSS if payments are taken in chat', sec: 'API security, guardrails against harmful or wrong answers, secure order-system integrations', priv: 'AI disclosure to shoppers, consent for marketing, transcript retention limits', comp: 'SOC 2 or ISO scope, AI model and provider documentation', tenancy: 'Multi-tenant by default' },
+  { e: 'Customer experience and ticketing', data: 'Ticket content, customer contact details, attachments, agent notes', regs: 'DPDP Act, GDPR, CCPA/CPRA, CERT-In Directions', sec: 'Role-based access for agents, attachment scanning, SSO and MFA for agents, audit logs', priv: 'Retention and deletion of tickets, masking of sensitive fields, data subject request support', comp: 'SOC 2 or ISO scope, sub-processor list', tenancy: 'Multi-tenant by default' },
+];
+const SURFACE_CONTROLS = [
+  ['APIs', 'Authentication (API keys, OAuth 2.0, mTLS), rate limits, input validation, signed webhooks, OWASP API Top 10 testing', 'No personal data in URLs or logs, field-level minimisation, purpose-limited endpoints', 'API security testing in pentest scope, change management for API versions, API inventory'],
+  ['Web applications and consoles', 'SSO and MFA, role-based access, session controls, WAF, OWASP Top 10 testing', 'Masking of personal data on screen, export controls, configurable retention, audit trail of who viewed data', 'Annual pentest, access reviews, audit logs available to customers'],
+  ['Infrastructure and hosting', 'Hardened images, network segmentation, encryption at rest, key management, monitoring, patching', 'Data residency, backup and DR location aligned to commitments, deletion at contract end', 'Hosting register, SOC 2 system description, ISO scope, localisation evidence'],
+  ['AI components', 'Prompt-injection and output guardrails, tool permission limits, model and prompt change control', 'No training on customer data, zero data retention terms, masking before prompts', 'AI risk and impact assessment, model provider due diligence, ISO 42001 readiness'],
+];
 
 // ---------- handbook building blocks ----------
 function Flow({ steps, label }) {
@@ -176,7 +190,7 @@ const CHECKLIST = [
   'Regulatory register per product and country',
   'Incident notification templates for customers and regulators',
 ];
-const TOC = [['ca-quickstart', 'Quick start'], ['ca-lifecycle', 'Deal lifecycle'], ['ca-questionnaire', 'Answering questionnaires'], ['ca-evidence', 'NDA and evidence review'], ['ca-apis', 'APIs'], ['ca-webapp-infra', 'Web app and infrastructure'], ['ca-tenancy', 'Multi-tenant vs dedicated'], ['ca-geography', 'Geography'], ['ca-regulations', 'Regulations'], ['ca-cpaas-example', 'Group example'], ['ca-checklist', 'Checklist']];
+const TOC = [['ca-quickstart', 'Quick start'], ['ca-lifecycle', 'Deal lifecycle'], ['ca-questionnaire', 'Answering questionnaires'], ['ca-evidence', 'NDA and evidence review'], ['ca-apis', 'APIs'], ['ca-webapp-infra', 'Web app and infrastructure'], ['ca-tenancy', 'Multi-tenant vs dedicated'], ['ca-geography', 'Geography'], ['ca-regulations', 'Regulations'], ['ca-cpaas-example', 'Group example'], ['ca-entity-matrix', 'Controls by entity'], ['ca-checklist', 'Checklist']];
 
 export default function CustomerSecurityAssurance() {
   const go = (id) => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
@@ -322,6 +336,31 @@ export default function CustomerSecurityAssurance() {
         
         <ul className={`mt-3 space-y-1 ${P}`}>{GROUP.map(([e, d]) => <li key={e}><strong>{e}:</strong> {d}</li>)}</ul>
         <Label>What this means for customer assurance</Label><Bullets items={GROUP_GRC} />
+      </section>
+
+      <section id="ca-entity-matrix" className={CARD}>
+        <h2 className={H2}>7a. By entity: regulations, controls and tenancy</h2>
+        <p className={P}>Each type of business in a group processes different data, so different rules and controls apply. Open the one you are answering for.</p>
+        <Flow label="Entity assessment flow" steps={['Identify the entity and product', 'List the data it processes', 'Find the regulations that apply', 'Check security, privacy and compliance controls', 'Confirm tenancy with Sales and the contract']} />
+        {ENTITY_MATRIX.map((m) => (
+          <Step key={m.e} title={m.e}>
+            <Label>Data processed</Label><Bullets items={split(m.data)} />
+            <Label>Regulations that apply</Label><Bullets items={split(m.regs)} />
+            <Label>Security controls</Label><Bullets items={split(m.sec)} />
+            <Label>Privacy controls</Label><Bullets items={split(m.priv)} />
+            <Label>Compliance evidence</Label><Bullets items={split(m.comp)} />
+            <Label>Typical tenancy</Label><p className={P}>{m.tenancy}</p>
+          </Step>
+        ))}
+        <h3 className="mt-5 mb-1 font-semibold text-gray-900 dark:text-white">By surface: APIs, web applications, infrastructure and AI</h3>
+        {SURFACE_CONTROLS.map(([sfc, sec, priv, comp]) => (
+          <Step key={sfc} title={sfc}>
+            <Label>Security controls</Label><Bullets items={split(sec)} />
+            <Label>Privacy controls</Label><Bullets items={split(priv)} />
+            <Label>Compliance evidence</Label><Bullets items={split(comp)} />
+          </Step>
+        ))}
+        <p className={`${P} mt-3`}>Dedicated versus multi-tenant is explained in chapter 4a; the default for every entity is multi-tenant unless the contract says otherwise.</p>
       </section>
 
       <section id="ca-checklist" className={CARD}>
