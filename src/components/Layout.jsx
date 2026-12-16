@@ -102,6 +102,7 @@ const MEGA_MENU_REGIONS = [
       { path: '/iso-27701#privacy-controls-map', label: '50 privacy controls', desc: 'Operational privacy controls in ten areas' },
       { path: '/knowledge?topic=otherfw#frameworks-by-industry', label: 'Frameworks by industry', desc: 'Which framework applies where' },
       { path: '/knowledge?topic=evidence-checklist', label: 'Audit evidence checklist', desc: 'What to collect for each control' },
+      { path: '/knowledge?topic=itgc-checklists', label: 'ITGC audit checklists', desc: 'Auditor questions by ITGC area, export to Excel' },
       { path: '/knowledge?topic=checklist', label: 'Checklists and downloads', desc: 'Ready-to-use checklists and templates' },
       { path: '/cheat-sheets', label: 'Cheat sheets', desc: 'Quick reference sheets' },
     ],
@@ -131,6 +132,7 @@ const MEGA_MENU_REGIONS = [
       { path: '/knowledge?topic=customer-assurance', label: 'Customer Assurance Handbook', desc: 'RFP to renewal, APIs, tenancy, geography and regulations' },
       { path: '/knowledge?topic=customer-assurance#ca-assessment-walkthrough', label: 'Customer security assessment', desc: 'Assessor questions, best practice answers and evidence' },
       { path: '/knowledge?topic=cicd#api-security', label: 'API security', desc: 'OWASP API Top 10 (2023), controls, testing and evidence' },
+      { path: '/knowledge?topic=itgc-checklists', label: 'ITGC audit checklists', desc: 'Auditor questions by ITGC area, export to Excel' },
     ],
   },
   {
