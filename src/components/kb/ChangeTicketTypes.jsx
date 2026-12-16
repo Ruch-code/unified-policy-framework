@@ -27,19 +27,20 @@ const AUDIT = [
 ];
 
 const POLICY_ROWS = [
-  ['Purpose', 'Controls how any change reaches production safely: assessed, approved, tested, scheduled, reversible and recorded.', 'Defines how software is planned, designed, built, tested and released securely from idea to retirement.'],
-  ['Scope', 'Applications, infrastructure, cloud, network, configuration, databases, third-party SaaS settings.', 'Software the organisation builds or customises.'],
-  ['Focus', 'The moment of change and its risk to running services.', 'The whole build life cycle and the quality and security of what is built.'],
-  ['Key contents', 'Change types (standard, normal, emergency), CAB or approvers, risk rating, maintenance windows, back-out plans, post-implementation review, unauthorised change detection.', 'Security requirements, threat modelling, secure coding standards, code review, SAST, DAST and dependency scanning, environment separation, test data rules, release criteria, secrets handling.'],
-  ['Owner', 'IT operations or change manager.', 'Engineering leadership with application security.'],
-  ['Evidence', 'Change tickets, approvals, back-out plans, change calendar, audit log reconciliation.', 'Threat models, PR reviews, scan results, test reports, release notes, training records for developers.'],
-  ['Mapping', 'ISO 27001 A.8.32; SOC 2 CC8.1.', 'ISO 27001 A.8.25, A.8.26, A.8.27, A.8.28, A.8.29, A.8.31, A.8.33; SOC 2 CC8.1 and CC7.1; NIST SSDF (SP 800-218).'],
+  ['Purpose', 'Controls how any change reaches production safely: assessed, approved, tested, scheduled, reversible and recorded.', 'Defines how software is planned, designed, built, tested and released securely.', 'Keeps operating systems, software, firmware and images up to date so known vulnerabilities are fixed within set timelines.'],
+  ['Scope', 'Applications, infrastructure, cloud, network, configuration, databases, SaaS settings.', 'Software the organisation builds or customises.', 'Servers, endpoints, network devices, databases, third-party software, containers and golden images.'],
+  ['Trigger', 'Any planned or emergency modification.', 'A new feature, fix or product.', 'A vendor patch release or a vulnerability finding.'],
+  ['Key contents', 'Change types (standard, normal, emergency), approvers or CAB, risk rating, maintenance windows, back-out plans, post-implementation review.', 'Security requirements, threat modelling, secure coding, code review, SAST, DAST and dependency scanning, environment separation, release criteria.', 'Asset inventory, patch sources, severity-based timelines (for example critical within 14 to 30 days), testing, deployment rings, exceptions, compliance reporting, golden image rebuild cycle.'],
+  ['Owner', 'Change manager or IT operations.', 'Engineering leadership with application security.', 'IT operations, SRE or endpoint team, with security setting timelines.'],
+  ['Evidence', 'Change tickets, approvals, back-out plans, audit log reconciliation.', 'Threat models, PR reviews, scan results, test reports, release notes.', 'Patch compliance reports, scan results before and after, image age report, exception register.'],
+  ['Mapping', 'ISO 27001 A.8.32; SOC 2 CC8.1.', 'ISO 27001 A.8.25 to A.8.29, A.8.31, A.8.33; SOC 2 CC8.1; NIST SSDF.', 'ISO 27001 A.8.8, A.8.19, A.8.9; SOC 2 CC7.1; CIS Control 7; PCI DSS 6.3.3.'],
 ];
 const GOLDEN = [
   'A golden image is a pre-approved, hardened template for building servers, virtual machines or containers: for example an AMI, a VM template or a base container image.',
   'It contains the approved OS version, latest patches, CIS benchmark hardening, required agents (EDR, logging, vulnerability scanner), and no default accounts or embedded secrets.',
   'Every new instance is launched from it, so systems start secure and identical instead of being configured by hand.',
-  'Patching works by rebuilding the image and redeploying (immutable infrastructure) rather than patching live servers.',
+  'It is a patch management method: instead of patching live servers, the image is rebuilt with the new patches and instances are replaced (immutable infrastructure).',
+  'The image rebuild itself is a change and goes through change management, typically as a standard change.',
 ];
 const GOLDEN_FLOW = ['Base OS from trusted source', 'Harden to CIS benchmark', 'Install agents', 'Scan for vulnerabilities', 'Approve and version', 'Publish to registry or AMI catalogue', 'Launch only from approved images', 'Rebuild on patch cycle and retire old versions'];
 const GOLDEN_AUDIT = [
@@ -67,18 +68,18 @@ export default function ChangeTicketTypes() {
       <ul className="list-disc pl-5 space-y-1 text-sm text-gray-700 dark:text-gray-300">{AUDIT.map((t) => <li key={t}>{t}</li>)}</ul>
     </section>
     <section id="change-vs-sdlc" className={CARD}>
-      <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-2">Change management policy vs SDLC policy</h2>
-      <p className={P}>The SDLC policy governs how software is built; the change management policy governs how any change, including that software, is released into production. A code change is covered by both: SDLC up to the merge, change management at release.</p>
+      <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-2">Change management vs SDLC vs patch management</h2>
+      <p className={P}>The SDLC policy governs how software is built; the change management policy governs how any change, including that software, is released into production. Patch management decides what must be updated and by when. A code change is covered by SDLC up to the merge and change management at release; a patch is driven by patch management and deployed through change management (usually as a standard, pre-approved change).</p>
       <div className="overflow-x-auto -mx-1 my-3">
         <table className="min-w-full text-sm border-collapse">
-          <thead className="bg-gray-50 dark:bg-gray-900/40"><tr><th className={TH}>Aspect</th><th className={TH}>Change management policy</th><th className={TH}>SDLC policy</th></tr></thead>
-          <tbody>{POLICY_ROWS.map((r) => <tr key={r[0]} className="border-t border-gray-100 dark:border-gray-700"><td className={TD}><b>{r[0]}</b></td><td className={TD}>{r[1]}</td><td className={TD}>{r[2]}</td></tr>)}</tbody>
+          <thead className="bg-gray-50 dark:bg-gray-900/40"><tr><th className={TH}>Aspect</th><th className={TH}>Change management policy</th><th className={TH}>SDLC policy</th><th className={TH}>Patch management</th></tr></thead>
+          <tbody>{POLICY_ROWS.map((r) => <tr key={r[0]} className="border-t border-gray-100 dark:border-gray-700"><td className={TD}><b>{r[0]}</b></td><td className={TD}>{r[1]}</td><td className={TD}>{r[2]}</td><td className={TD}>{r[3]}</td></tr>)}</tbody>
         </table>
       </div>
       <p className={P}><b>Common gap:</b> infrastructure and SaaS configuration changes fall outside the SDLC policy and are missed unless the change management policy covers them explicitly.</p>
     </section>
     <section id="golden-image" className={CARD}>
-      <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-2">What is a golden image</h2>
+      <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-2">Golden images in patch management</h2>
       <ul className="list-disc pl-5 space-y-1 text-sm text-gray-700 dark:text-gray-300">{GOLDEN.map((t) => <li key={t}>{t}</li>)}</ul>
       <ol className="flex flex-col sm:flex-row sm:flex-wrap gap-2 my-3">{GOLDEN_FLOW.map((t, i) => <li key={t} className="text-xs sm:text-sm rounded-lg border border-indigo-200 dark:border-indigo-800 bg-indigo-50 dark:bg-indigo-900/30 px-3 py-2 text-indigo-900 dark:text-indigo-100"><b>{i + 1}.</b> {t}</li>)}</ol>
       <h3 className="font-semibold text-sm mt-3 mb-1 text-gray-900 dark:text-white">What auditors check</h3>
