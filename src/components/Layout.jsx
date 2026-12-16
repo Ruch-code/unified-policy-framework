@@ -453,7 +453,7 @@ export default function Layout() {
     <div className="min-h-screen flex flex-col bg-surface-50 dark:bg-dark-bg">
       {/* Responsive Header - Light mode: white with subtle border, Dark mode: dark slate */}
       <header className="sticky top-0 z-50 w-full bg-white dark:bg-slate-950 border-b border-slate-200 dark:border-slate-800">
-        <div className="container flex items-center justify-between h-16 px-4 gap-4">
+        <div className="container flex items-center justify-between h-16 px-3 sm:px-4 gap-2 sm:gap-4 min-w-0">
           {/* Left section: Brand Section (Hamburger + OneLens Logo + Title) - non-shrinking */}
           <div className="flex items-center shrink-0">
             {/* Mobile menu button - always visible on mobile, hidden on lg+ */}
@@ -481,30 +481,30 @@ export default function Layout() {
           </div>
 
           {/* Center: Search Bar - Fluid & Constrained */}
-          <div className="flex-1 max-w-xs sm:max-w-md mx-2 sm:mx-4 min-w-[140px] hidden sm:block">
+          <div className="flex-1 max-w-xs sm:max-w-md mx-1 sm:mx-2 lg:mx-4 min-w-[110px] hidden sm:block">
             <SearchBar isDark={isDark} />
           </div>
 
           {/* Right: Utility Controls - non-shrinking */}
-          <div className="flex items-center gap-2 shrink-0">
+          <div className="flex items-center gap-1 sm:gap-1.5 lg:gap-2 shrink-0">
             {user && (
               <>
-              <Link to="/knowledge?topic=customer-assurance" aria-label="Customer Assurance Handbook" title="Customer Assurance Handbook" className="inline-flex items-center justify-center h-9 w-9 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">
+              <Link to="/knowledge?topic=customer-assurance" aria-label="Customer Assurance Handbook" title="Customer Assurance Handbook" className="inline-flex items-center justify-center h-8 w-8 sm:h-9 sm:w-9 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">
                 <MessageSquare className="w-4 h-4" aria-hidden="true" />
               </Link>
-              <Link to="/cheat-sheets" aria-label="Cheat Sheets" title="Cheat Sheets" className="hidden sm:inline-flex items-center justify-center h-9 w-9 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">
+              <Link to="/cheat-sheets" aria-label="Cheat Sheets" title="Cheat Sheets" className="hidden sm:inline-flex items-center justify-center h-8 w-8 lg:h-9 lg:w-9 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">
                 <Table2 className="w-4 h-4" aria-hidden="true" />
               </Link>
-              <Link to="/unified-framework" aria-label="Unified Control Framework" title="Unified Control Framework" className="hidden sm:inline-flex items-center justify-center gap-1.5 h-9 px-2.5 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">
+              <Link to="/unified-framework" aria-label="Unified Control Framework" title="Unified Control Framework" className="hidden sm:inline-flex items-center justify-center gap-1.5 h-8 lg:h-9 px-2 lg:px-2.5 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">
                 <LayersNav className="w-4 h-4" aria-hidden="true" />
-                <span className="text-xs font-semibold">UCF</span>
+                <span className="hidden lg:inline text-xs font-semibold">UCF</span>
               </Link>
               </>
             )}
             {/* Theme Toggle - ALWAYS visible on header */}
             <button
               onClick={toggleDark}
-              className="inline-flex items-center justify-center w-9 h-9 rounded-lg border transition-colors
+              className="inline-flex items-center justify-center w-8 h-8 sm:w-9 sm:h-9 rounded-lg border transition-colors
                 bg-white dark:bg-slate-800
                 border-slate-200 dark:border-slate-700
                 text-slate-700 dark:text-slate-300
@@ -521,11 +521,14 @@ export default function Layout() {
                 href="https://inspiring-ganache-fdd3be.netlify.app/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="hidden sm:inline-flex items-center gap-2 px-3 py-2 rounded-lg text-sm font-medium transition-colors
+                aria-label="ISO 42001 site (external)"
+                title="ISO 42001 site (external)"
+                className="hidden sm:inline-flex items-center gap-1.5 px-2 lg:px-3 h-8 lg:h-9 rounded-lg text-xs lg:text-sm font-medium whitespace-nowrap transition-colors
                   bg-indigo-600 text-white hover:bg-indigo-700
                   dark:bg-indigo-500 dark:hover:bg-indigo-600"
               >
-                ISO 42001 site (external)
+                <span className="hidden xl:inline">ISO 42001 site (external)</span>
+                <span className="xl:hidden">42001</span>
                 <ExternalLink className="w-3.5 h-3.5 opacity-70" />
               </a>
             )}
@@ -557,7 +560,7 @@ export default function Layout() {
                     <GrcKbDropdown />
                   </div>
                   <Link to="/profile" className={NAV_LINK}>
-                    <UserIcon className="w-4 h-4" /> <span className="max-w-[90px] truncate">{user.name || user.email}</span>
+                    <UserIcon className="w-4 h-4" /> <span className="hidden xl:inline max-w-[90px] truncate">{user.name || user.email}</span>
                   </Link>
                   <button onClick={logout} className={NAV_LINK + ' px-2.5'} aria-label="Log out">
                     <LogOut className="w-4 h-4" />
