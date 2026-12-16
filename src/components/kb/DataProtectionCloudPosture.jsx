@@ -42,6 +42,17 @@ function Table({ head, rows }) {
         <Table head={AWS_HEAD} rows={AWS_LOG} />
         <Flow steps={['CloudTrail and service logs', 'Central log archive account', 'GuardDuty and Security Hub findings', 'CloudWatch alarms or SIEM', 'Ticket to owner', 'Fix and evidence']} />
       </section>
+      <section id="dp-aws" className={CARD}>
+        <h2 className={H2}>AWS control baseline: RDS, KMS, logging and monitoring</h2>
+        <p className={P}>Control, what to check, evidence and mapping kept in separate columns. Mappings show ISO 27001:2022 Annex A and SOC 2 criteria. Step-by-step CLI test procedures are in the <Link className="ui-link" to="/knowledge?topic=cloud-testing">Cloud Testing Guide</Link>.</p>
+        {AWS.map((g) => (
+          <div key={g.id} id={g.id} className="scroll-mt-24">
+            <h3 className="font-semibold text-sm mt-4 mb-1 text-gray-900 dark:text-white">{g.area}</h3>
+            <Table head={['Control', 'What good looks like', 'Evidence', 'Mapping']} rows={g.rows} />
+          </div>
+        ))}
+        <Flow steps={['Organisation-wide CloudTrail and Config', 'GuardDuty and Security Hub on', 'Encrypt with customer managed keys', 'Lock down RDS and S3', 'Alarms to on-call', 'Review findings monthly']} />
+      </section>
     </div>
   );
 }
@@ -119,6 +130,45 @@ const AWS_LOG = [
   ['Security Hub and AWS Config', 'Security Hub with a benchmark standard (CIS or AWS Foundational Security Best Practices); Config recorder on all resources', 'Standards enabled, compliance score trend, Config rules', 'ISO A.8.9, SOC 2 CC7.1'],
   ['VPC Flow Logs and service logs', 'Flow logs on production VPCs; RDS, load balancer and WAF logs enabled', 'Flow log configuration, log group retention', 'ISO A.8.15, A.8.20'],
   ['IAM Access Analyzer and IAM', 'External access findings reviewed; root MFA, no root access keys, SSO for people', 'Analyzer findings, credential report', 'ISO A.5.18, A.8.5'],
+];
+
+const AWS = [
+  { area: 'Amazon RDS and Aurora (databases)', id: 'aws-rds', rows: [
+    ['Encryption at rest', 'Storage encrypted with a KMS key; snapshots and read replicas inherit it. Encryption can only be set at creation, so an unencrypted instance needs a snapshot copy with encryption and a restore.', 'StorageEncrypted true for every instance', 'A.8.24, CC6.1'],
+    ['Encryption in transit', 'Force TLS: rds.force_ssl (PostgreSQL) or require_secure_transport (MySQL) in the parameter group.', 'Parameter group values', 'A.5.14, CC6.7'],
+    ['No public access', 'PubliclyAccessible false, private subnets, security group allows only the app tier.', 'Instance settings and security group rules', 'A.8.20, CC6.6'],
+    ['Authentication', 'Master password in Secrets Manager with rotation; IAM database authentication where supported; no shared app accounts.', 'Secrets Manager rotation config, DB user list', 'A.5.17, A.8.5, CC6.1'],
+    ['Backups and resilience', 'Automated backups with retention set to policy, Multi-AZ for production, deletion protection on, cross-region snapshot copy or AWS Backup for DR.', 'BackupRetentionPeriod, MultiAZ, DeletionProtection, restore test record', 'A.8.13, A.8.14, A1.2'],
+    ['Snapshots', 'Snapshots never public and shared only with approved accounts; snapshot encryption checked.', 'Snapshot attributes', 'A.8.12, C1.1'],
+    ['Logging and patching', 'Database logs exported to CloudWatch Logs; minor version auto-upgrade or a patch window; Performance Insights encrypted.', 'Log export settings, maintenance window, engine versions', 'A.8.15, A.8.8, CC7.1'],
+  ] },
+  { area: 'AWS KMS and secrets (key management)', id: 'aws-kms', rows: [
+    ['Customer managed keys', 'Use customer managed keys for sensitive data so key policy and rotation are under your control.', 'Key list with key manager CUSTOMER', 'A.8.24'],
+    ['Rotation', 'Automatic rotation enabled for symmetric customer managed keys (yearly by default; the period can be configured).', 'Rotation status per key', 'A.8.24, CC6.1'],
+    ['Key policy and separation of duties', 'Key administrators are not key users; no wildcard principals; grants reviewed.', 'Key policies, grant list', 'A.5.15, A.8.2'],
+    ['Deletion safeguards', 'Scheduled deletion uses a waiting period (7 to 30 days) and raises an alert; prefer disabling before deleting.', 'CloudWatch alarm on ScheduleKeyDeletion', 'A.8.24'],
+    ['Key usage logging', 'Every KMS API call is recorded in CloudTrail.', 'CloudTrail events for Decrypt, GenerateDataKey', 'A.8.15'],
+    ['Secrets', 'Secrets Manager or Parameter Store SecureString, rotation on, no secrets in code or environment files.', 'Rotation config, secret scanning results', 'A.5.17, A.8.4'],
+    ['Crypto-shredding', 'Destroying a tenant or dataset key makes its data unreadable, which supports purging.', 'Key deletion record, purge certificate', 'A.8.10'],
+  ] },
+  { area: 'Logging and monitoring', id: 'aws-logging', rows: [
+    ['CloudTrail', 'Organisation trail in all regions, management events on, S3 data events for sensitive buckets, log file validation on, KMS encrypted.', 'Trail configuration, validation output', 'A.8.15, CC7.2'],
+    ['Log protection', 'Logs in a separate log archive account; S3 Object Lock or restrictive bucket policy; retention set to policy.', 'Bucket policy, Object Lock, lifecycle rules', 'A.8.15, CC7.2'],
+    ['AWS Config', 'Recorder on in every region, conformance packs or rules for the baseline, aggregator in the security account.', 'Recorder status, compliance dashboard', 'A.8.9, CC7.1'],
+    ['GuardDuty', 'Enabled organisation-wide in all regions, with protection plans for S3, EKS, RDS and malware where relevant.', 'Detector status, finding handling tickets', 'A.8.16, CC7.2'],
+    ['Security Hub', 'Aggregates findings; enable the AWS Foundational Security Best Practices and CIS benchmark standards. This is AWS\'s native CSPM view.', 'Security score trend, open critical findings', 'A.8.8, CC7.1'],
+    ['CloudWatch alarms', 'Alarms for root login, IAM policy changes, security group changes, CloudTrail stopped, KMS key deletion, console login failures.', 'Alarm list and notification targets', 'A.8.16, CC7.2'],
+    ['Network logs', 'VPC Flow Logs on production VPCs, load balancer access logs, WAF logs.', 'Flow log configuration', 'A.8.16, A.8.20'],
+    ['Response', 'Findings routed to a ticket or SIEM with severity-based SLAs; Detective or Athena for investigation.', 'Sample findings with closure evidence', 'A.5.26, CC7.4'],
+  ] },
+  { area: 'Other core AWS controls', id: 'aws-core', rows: [
+    ['IAM and accounts', 'AWS Organizations with SCPs, IAM Identity Center with SSO and MFA, no root access keys, root MFA, IAM Access Analyzer.', 'Credential report, SCPs, Access Analyzer findings', 'A.5.15, A.8.2, A.8.5, CC6.1'],
+    ['S3', 'Block Public Access at account level, default encryption, versioning, TLS-only bucket policy, Macie for sensitive data discovery.', 'Account BPA setting, bucket policies, Macie results', 'A.8.12, A.8.24, CC6.1'],
+    ['EBS and backups', 'EBS encryption by default per region; AWS Backup plans with vault lock for immutable copies.', 'Region setting, backup plans, vault lock', 'A.8.13, A1.2'],
+    ['Network', 'No 0.0.0.0/0 on admin ports, VPC endpoints for AWS services, WAF and Shield on public endpoints.', 'Security group review, WAF association', 'A.8.20, A.8.22, CC6.6'],
+    ['Vulnerability management', 'Amazon Inspector for EC2, ECR images and Lambda; patching via Systems Manager.', 'Inspector findings and SLA', 'A.8.8, CC7.1'],
+    ['Region control', 'SCP denying unapproved regions, which supports data localisation commitments.', 'SCP text', 'A.5.34'],
+  ] },
 ];
 
 export default function DataProtectionCloudPosture() {
