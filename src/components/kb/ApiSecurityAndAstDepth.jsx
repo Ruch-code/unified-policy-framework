@@ -127,6 +127,75 @@ const DAST_PROGRAMME = [
 ];
 const AST_FLOW = ['Developer IDE (SAST hints, secrets)', 'Pull request (SAST, SCA, secrets, IaC)', 'Build (container scan)', 'Staging (DAST, IAST, API scan)', 'Release gate (no open critical)', 'Production (monitoring, scheduled DAST, bug bounty)', 'Annual pentest'];
 
+const RATE_LAYERS = [
+  ['WAF or CDN', 'Coarse limits per IP or network, flood and DDoS protection before traffic reaches anything else.', 'Stops volumetric attacks cheaply; cannot see which customer or user is calling.'],
+  ['API gateway', 'Limits and quotas per API key, client or plan; burst and sustained rates; returns HTTP 429.', 'Knows the client identity, so limits are fair per customer.'],
+  ['Application', 'Business-level limits: OTPs per number per hour, messages per second per sender, login attempts per user.', 'Only the application understands business rules; essential for legacy code with no gateway in front.'],
+  ['Downstream', 'Queues and throughput caps toward carriers or channel platforms, which impose their own limits.', 'Protects partners and avoids being throttled or blocked by them.'],
+];
+const GATEWAYS = [
+  ['Built-in (cloud native)', 'The cloud provider\'s own gateway, for example AWS API Gateway, Azure API Management, Google Apigee or Cloud Endpoints.', 'Quick to set up, integrates with the provider\'s identity, logging and WAF; tied to that cloud.'],
+  ['Third-party or self-hosted', 'Products such as Kong, Tyk, NGINX or Apigee hybrid, run in your own environment or as a service.', 'Works across clouds and on-premises, more control; you operate and patch it.'],
+  ['Service mesh or ingress', 'Envoy, Istio or Kubernetes ingress controllers for internal service-to-service traffic.', 'Enforces mTLS and policy between microservices; not a full public gateway.'],
+];
+const GATEWAY_CHECKS = [
+  'Authentication: rejects calls without a valid key or token before they reach the service.',
+  'Schema and parameter validation: for example a mobile number not in the expected format (such as E.164, +91XXXXXXXXXX) is rejected with HTTP 400 and a clear error code, so bad data never reaches the backend.',
+  'Payload limits: size, content type, required fields.',
+  'Rate limits and quotas per client.',
+  'IP allow-listing for customers that ask for it; not every customer can give fixed IPs, so it is offered per customer.',
+  'Routing and versioning to the right backend service.',
+];
+const SYNC = [
+  ['Synchronous', 'The caller waits for the result in the same response.', 'Validate a number, fetch an account balance.'],
+  ['Asynchronous', 'The API accepts the request (HTTP 202 with a message ID) and the result arrives later by webhook or polling.', 'Send an SMS or WhatsApp message, then receive a delivery receipt by webhook.'],
+];
+const CHANNELS = [
+  ['REST API', 'Direct integration from the customer\'s systems.', 'Customers with developers who want automation.'],
+  ['Web console or portal', 'Users log in and send campaigns, view reports, manage templates.', 'Teams without developers.'],
+  ['Bulk file upload (CSV or SFTP)', 'Files of recipients or records uploaded and processed in batches.', 'Large scheduled campaigns, legacy systems.'],
+  ['SDKs and client libraries', 'Code packages in common languages that wrap the API.', 'Faster developer integration.'],
+  ['Plugins and connectors', 'Ready integrations with CRMs, e-commerce or helpdesk tools.', 'Customers on common platforms.'],
+  ['Webhooks', 'The platform pushes events such as delivery receipts or inbound replies to the customer.', 'Real-time status updates.'],
+  ['SMPP or legacy protocols', 'Telecom-grade protocol for high-volume SMS.', 'Aggregators and very high volume senders.'],
+];
+const METHODS = [
+  ['GET', 'Read data, no change', 'GET /messages/{id}/status to check whether an SMS was delivered'],
+  ['POST', 'Create something new', 'POST /whatsapp/messages to send a WhatsApp template message'],
+  ['PUT', 'Replace a whole resource', 'PUT /templates/{id} to replace a message template'],
+  ['PATCH', 'Update part of a resource', 'PATCH /contacts/{id} to change only the opt-in flag'],
+  ['DELETE', 'Remove something', 'DELETE /webhooks/{id} to remove a callback URL'],
+];
+const STYLES = [
+  ['REST', 'Resources over HTTP methods, usually JSON. Most messaging APIs.', 'Sending SMS or WhatsApp messages, fetching reports.'],
+  ['Webhooks', 'Event callbacks pushed to the customer.', 'Inbound Instagram direct messages or WhatsApp replies delivered to the customer\'s URL.'],
+  ['GraphQL', 'Client asks for exactly the fields it needs from one endpoint.', 'Social platform graph APIs such as reading Instagram business account data.'],
+  ['SOAP', 'XML with a strict contract, older enterprise systems.', 'Legacy banking or telecom integrations.'],
+  ['gRPC and WebSocket', 'Fast binary or streaming connections.', 'Internal microservices, live chat streams.'],
+];
+const LOG_RETENTION = [
+  ['Application logs (debug and transaction)', 'Short online retention, for example 15 to 90 days depending on the microservice and its volume', 'Debugging, message counts, customer queries'],
+  ['API access logs', 'Online for the investigation window, then archived', 'Who called what, when, from where'],
+  ['Security and infrastructure audit logs', 'At least one year online or searchable, then archived', 'Investigations, audits, regulatory requests'],
+  ['Archived logs', 'Cold storage, encrypted, retrieval on request, deleted at end of retention', 'Long-term evidence'],
+];
+const METHODOLOGIES = [
+  ['OWASP (WSTG and API Security Top 10)', 'Web Security Testing Guide test cases plus the API Security Top 10 risks.', 'Web application and API testing scope and test cases.'],
+  ['OSSTMM (Open Source Security Testing Methodology Manual)', 'ISECOM methodology that measures operational security across channels (human, physical, wireless, telecom, data networks) with metrics.', 'Structured, measurable testing of the wider environment.'],
+  ['PTES (Penetration Testing Execution Standard)', 'Phases from pre-engagement and intelligence gathering through exploitation to reporting.', 'Overall test process and rules of engagement.'],
+  ['NIST SP 800-115', 'Technical guide to security testing and assessment.', 'Planning and running assessments in regulated settings.'],
+];
+const CVSS = [
+  ['None', '0.0'], ['Low', '0.1 to 3.9'], ['Medium', '4.0 to 6.9'], ['High', '7.0 to 8.9'], ['Critical', '9.0 to 10.0'],
+];
+const CRITICALITY = [
+  'Start with the CVSS base score (CVSS v4.0 is the current version; v3.1 is still widely reported). It reflects how exploitable the flaw is and its impact on confidentiality, integrity and availability.',
+  'Adjust for your environment: is the API internet-facing or internal, does it handle personal, payment or message content data, is the asset business critical, are compensating controls such as WAF rules in place.',
+  'Adjust for threat: is there a public exploit, is it on the CISA Known Exploited Vulnerabilities list, what is its EPSS probability of exploitation.',
+  'The result is the risk rating used for fix deadlines, for example critical 7 to 15 days, high 30 days, medium 90 days, low next planned release, as set in the vulnerability management policy.',
+  'Record the rating rationale so an auditor can see why a finding was raised or lowered from its CVSS score.',
+];
+
 export default function ApiSecurityAndAstDepth() {
   return (
     <>
@@ -148,6 +217,41 @@ export default function ApiSecurityAndAstDepth() {
         </div>
         <h3 className={H3}>Audit evidence</h3>
         <Bullets items={API_EVIDENCE} />
+      </section>
+
+      <section id="api-in-practice" className={CARD}>
+        <h2 className={H2}>APIs in practice: gateways, rate limits, integration options, logs and testing</h2>
+        <h3 className={H3}>Where rate limiting happens</h3>
+        <Table head={['Layer', 'What it limits', 'Why it matters']} rows={RATE_LAYERS} />
+        <p className={P}>Best practice is limits at more than one layer. A WAF alone cannot tell customers apart, and an application alone can be overwhelmed before its checks run.</p>
+        <h3 className={H3}>Built-in and third-party gateways</h3>
+        <Table head={['Type', 'Examples', 'Trade-off']} rows={GATEWAYS} />
+        <h3 className={H3}>What the gateway checks</h3>
+        <Bullets items={GATEWAY_CHECKS} />
+        <h3 className={H3}>Synchronous and asynchronous APIs</h3>
+        <Table head={['Type', 'How it works', 'Example']} rows={SYNC} />
+        <h3 className={H3}>Integration options: API is one of several</h3>
+        <p className={P}>Not every customer integrates by API. Assessors should ask which channels the customer actually uses, because each has its own controls.</p>
+        <Table head={['Option', 'How it works', 'Typical user']} rows={CHANNELS} />
+        <h3 className={H3}>HTTP methods with messaging examples</h3>
+        <Table head={['Method', 'Purpose', 'Example']} rows={METHODS} />
+        <h3 className={H3}>API styles with examples</h3>
+        <Table head={['Style', 'What it is', 'Example (SMS, WhatsApp, Instagram)']} rows={STYLES} />
+        <h3 className={H3}>API logging, SIEM and retention</h3>
+        <Bullets items={[
+          'API logs from the gateway, WAF and application are sent to the SIEM or a central log platform (for example Graylog, an open source log management tool) connected to production.',
+          'Operations also use the log platform to debug and count traffic, for example how many WhatsApp messages were sent or delivered. Detailed records may need to be pulled from the backend.',
+          'In a multi-tenant platform the logs hold every customer\'s activity, so access to the log platform is restricted and customers receive only their own extracts.',
+          'Retention is set per log type and per microservice in the Logging and Monitoring Policy, which should state where logs are stored, how long they stay online, when they are archived and when they are deleted.',
+        ]} />
+        <Table head={['Log type', 'Typical retention (set by your policy)', 'Purpose']} rows={LOG_RETENTION} />
+        <p className={P}>Check regulatory minimums: for example CERT-In directions require ICT logs to be kept for 180 days within India.</p>
+        <h3 className={H3}>API VAPT methodologies</h3>
+        <Table head={['Methodology', 'What it is', 'Used for']} rows={METHODOLOGIES} />
+        <h3 className={H3}>CVSS severity bands</h3>
+        <Table head={['Severity', 'CVSS score']} rows={CVSS} />
+        <h3 className={H3}>How criticality is determined</h3>
+        <Bullets items={CRITICALITY} />
       </section>
 
       <section id="ast-programme" className={CARD}>
