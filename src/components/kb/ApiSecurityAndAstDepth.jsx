@@ -40,6 +40,19 @@ const OWASP_API = [
   ['API9 Improper inventory management', 'Old /v1 endpoints or test APIs still live without current controls (shadow and zombie APIs).', 'API inventory from the gateway and traffic, versioning and retirement policy.', 'Compare discovered traffic with the documented inventory.'],
   ['API10 Unsafe consumption of APIs', 'Trusting data from a third-party API without validation.', 'Validate and sanitise third-party responses, TLS, timeouts, vendor risk review.', 'Simulate malicious or malformed partner responses.'],
 ];
+const OWASP_DIFF = [
+  ['API1', 'Broken Object Level Authorization', 'Broken Object Level Authorization', 'Unchanged; still the top risk.'],
+  ['API2', 'Broken User Authentication', 'Broken Authentication', 'Renamed; now covers machine and service authentication, not just users.'],
+  ['API3', 'Excessive Data Exposure', 'Broken Object Property Level Authorization', 'Merged 2019 API3 and API6 (Mass Assignment): both are about which fields a caller can read or write.'],
+  ['API4', 'Lack of Resources and Rate Limiting', 'Unrestricted Resource Consumption', 'Broadened from rate limits to all resource and cost exhaustion, including paid third-party calls such as SMS.'],
+  ['API5', 'Broken Function Level Authorization', 'Broken Function Level Authorization', 'Unchanged.'],
+  ['API6', 'Mass Assignment', 'Unrestricted Access to Sensitive Business Flows', 'New: automated abuse of legitimate flows such as bulk sign-ups, ticket scalping or OTP pumping.'],
+  ['API7', 'Security Misconfiguration', 'Server Side Request Forgery', 'New: SSRF added as APIs increasingly fetch user-supplied URLs.'],
+  ['API8', 'Injection', 'Security Misconfiguration', 'Misconfiguration moved down; Injection dropped as a separate item and is covered under misconfiguration and general testing.'],
+  ['API9', 'Improper Assets Management', 'Improper Inventory Management', 'Renamed; same focus on shadow, old and undocumented APIs.'],
+  ['API10', 'Insufficient Logging and Monitoring', 'Unsafe Consumption of APIs', 'New: trusting data from third-party APIs. Logging and Monitoring dropped from the list, though it remains an expected control.'],
+];
+
 const API_CONTROLS = [
   ['Inventory', 'Every API listed with owner, data classification, exposure (public, partner, internal) and version.'],
   ['Design', 'OpenAPI specification first, threat model for new APIs, security requirements in the spec.'],
@@ -204,6 +217,9 @@ export default function ApiSecurityAndAstDepth() {
         <p className={P}>APIs expose business logic and data directly, so the biggest risks are authorisation flaws rather than classic injection. The OWASP API Security Top 10 (2023 edition) is the standard reference.</p>
         <h3 className={H3}>OWASP API Security Top 10 (2023)</h3>
         <Table head={['Risk', 'Example', 'Control', 'How to test']} rows={OWASP_API} />
+        <h3 className={H3}>What changed from the 2019 edition to 2023</h3>
+        <Table head={['Rank', '2019', '2023', 'What changed']} rows={OWASP_DIFF} />
+        <Bullets items={['Three new risks in 2023: sensitive business flows, SSRF and unsafe consumption of APIs.', 'Merged: Excessive Data Exposure and Mass Assignment became Broken Object Property Level Authorization.', 'Dropped as separate items: Injection and Insufficient Logging and Monitoring. Auditors still expect both to be controlled.', 'When a pentest report or customer questionnaire cites OWASP API Top 10, check which edition it uses, since numbers differ (for example API6 and API7).']} />
         <h3 className={H3}>Control baseline</h3>
         <Table head={['Area', 'What good looks like']} rows={API_CONTROLS} />
         <h3 className={H3}>Best practices checklist</h3>
