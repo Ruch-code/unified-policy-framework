@@ -1,5 +1,55 @@
 // API security in depth (OWASP API Security Top 10 2023, controls, testing, audit evidence) and
 // running SAST and DAST as a programme. The SAST/DAST/IAST comparison itself lives in CicdPipelineSecurity.
+import { useState } from 'react';
+
+// Plain-language definitions shown on hover (or tap on mobile) in the best practices checklist.
+const GLOSSARY = {
+  'WAF': 'Web application firewall: sits in front of websites and APIs and blocks malicious requests such as SQL injection, bad bots and floods, using rules and IP reputation. It sees traffic, not business logic or which customer is calling.',
+  'gateway': 'API gateway: the single front door for APIs. It checks the API key or token, validates parameters against the schema, applies rate limits and quotas per client, and routes each call to the right backend service.',
+  'rate limits': 'A cap on how many requests a client can make in a period, for example 100 per second per API key. Protects capacity and stops abuse.',
+  '429': 'HTTP 429 Too Many Requests: the response sent when a client exceeds its rate limit. Retry-After tells the client when to try again.',
+  'CORS': 'Cross-Origin Resource Sharing: browser rule set by the API saying which websites may call it from a user\'s browser. "Allow any origin" lets any site use a logged-in user\'s session.',
+  'Allow-list': 'Only listed IP addresses or domains are accepted; everything else is refused.',
+  'OAuth 2.0': 'Standard for issuing access tokens to apps and services without sharing passwords.',
+  'OIDC': 'OpenID Connect: a layer on OAuth 2.0 that also proves who the user is (sign-in).',
+  'PKCE': 'Proof Key for Code Exchange: protects the OAuth sign-in code from being stolen and reused by another app.',
+  'JWT': 'JSON Web Token: a signed token carrying claims such as user, scopes and expiry. Must be validated on every call.',
+  'mTLS': 'Mutual TLS: both sides present certificates, so the server knows exactly which client system is calling.',
+  'TLS 1.2': 'Transport Layer Security: encrypts data in transit. Versions 1.0 and 1.1 are obsolete.',
+  'HSTS': 'HTTP Strict Transport Security: tells browsers to always use HTTPS for the site.',
+  'OpenAPI': 'A machine-readable description of every endpoint, parameter and response of an API, used for documentation, validation and testing.',
+  'DAST': 'Dynamic application security testing: scans the running API from outside, like an attacker.',
+  'shadow APIs': 'APIs running in production that are not in the inventory, so nobody secures or tests them.',
+};
+const TERM_RE = new RegExp(`(${Object.keys(GLOSSARY).map((k) => k.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|')})`, 'g');
+
+function Term({ word }) {
+  const [open, setOpen] = useState(false);
+  const def = GLOSSARY[word];
+  return (
+    <span className="relative inline-block">
+      <button type="button" onClick={() => setOpen(!open)} onMouseEnter={() => setOpen(true)} onMouseLeave={() => setOpen(false)} onBlur={() => setOpen(false)}
+        aria-expanded={open} className="underline decoration-dotted underline-offset-4 cursor-help text-indigo-700 dark:text-indigo-300">{word}</button>
+      {open && <span role="tooltip" className="absolute left-0 top-full z-40 mt-1 w-64 max-w-[80vw] rounded-lg border border-gray-200 dark:border-gray-600 bg-white dark:bg-gray-900 p-2 text-xs text-gray-800 dark:text-gray-100 shadow-lg">{def}</span>}
+    </span>
+  );
+}
+function withTerms(text) {
+  return text.split(TERM_RE).map((part, i) => (GLOSSARY[part] ? <Term key={i} word={part} /> : part));
+}
+function TermBullets({ items }) {
+  return <ul className="list-disc pl-5 space-y-1 text-sm text-gray-700 dark:text-gray-300">{items.map((t) => <li key={t}>{withTerms(t)}</li>)}</ul>;
+}
+const WAF_VS_GATEWAY = [
+  ['What it is', 'A security filter in front of web apps and APIs.', 'The managed front door that every API call passes through.'],
+  ['Main job', 'Block attacks: injection, cross-site scripting, bad bots, known exploit patterns, floods.', 'Control and route API traffic: authentication, validation, quotas, routing, versioning.'],
+  ['Knows who is calling?', 'Mostly by IP and request pattern only.', 'Yes: API key, token or client ID.'],
+  ['Rate limiting', 'Per IP or network, coarse.', 'Per customer, key or plan, fine-grained.'],
+  ['Validation', 'Generic attack signatures.', 'Request schema: required fields, formats such as phone numbers, sizes.'],
+  ['Examples', 'AWS WAF, Cloudflare, Akamai, Azure Front Door WAF.', 'AWS API Gateway, Azure API Management, Apigee, Kong.'],
+  ['Use together?', 'Yes. Traffic usually passes the WAF first, then the gateway, then the application.', ''],
+];
+
 const CARD = 'rounded-2xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 p-4 sm:p-5 my-6 scroll-mt-24';
 const P = 'text-sm leading-relaxed text-gray-700 dark:text-gray-300';
 const H2 = 'text-lg font-bold text-gray-900 dark:text-white mb-2';
@@ -239,11 +289,12 @@ export default function ApiSecurityAndAstDepth() {
         <h3 className={H3}>Control baseline</h3>
         <Table head={['Area', 'What good looks like']} rows={API_CONTROLS} />
         <h3 className={H3}>Best practices checklist</h3>
+        <p className={P}>Underlined terms show a plain-language definition when you hover over them or tap them.</p>
         <div className="grid gap-3 sm:grid-cols-2">
           {API_BEST.map(([t, items]) => (
             <div key={t} className="rounded-xl border border-gray-100 dark:border-gray-700 p-3">
               <p className="font-semibold text-sm text-gray-900 dark:text-white mb-1">{t}</p>
-              <Bullets items={items} />
+              <TermBullets items={items} />
             </div>
           ))}
         </div>
@@ -256,6 +307,8 @@ export default function ApiSecurityAndAstDepth() {
         <h3 className={H3}>Where rate limiting happens</h3>
         <Table head={['Layer', 'What it limits', 'Why it matters']} rows={RATE_LAYERS} />
         <p className={P}>Best practice is limits at more than one layer. A WAF alone cannot tell customers apart, and an application alone can be overwhelmed before its checks run.</p>
+        <h3 className={H3}>What a WAF does and what a gateway does</h3>
+        <Table head={['', 'WAF (web application firewall)', 'API gateway']} rows={WAF_VS_GATEWAY} />
         <h3 className={H3}>Built-in and third-party gateways</h3>
         <Table head={['Type', 'Examples', 'Trade-off']} rows={GATEWAYS} />
         <h3 className={H3}>What the gateway checks</h3>
