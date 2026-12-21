@@ -1,3 +1,5 @@
+import { Link } from 'react-router-dom';
+
 // Master Service Agreement from a security and compliance view: the contract stack, key clauses,
 // what to check, red flags, and vendor vs customer positions. Generic, no company names.
 const CARD = 'rounded-2xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 p-4 sm:p-5 mb-6 scroll-mt-24';
@@ -57,6 +59,18 @@ const POSITIONS = [
   ['Liability', 'Cap at 12 months\' fees, with a higher separate cap for data breach.', 'Unlimited liability for data and confidentiality breaches.'],
 ];
 
+const PURGE = [
+  ['What triggers it', 'Contract end or termination, a customer request during the term, end of the retention period in the DPA, or a data subject erasure request passed on by the customer.'],
+  ['What the contract should say', 'Deletion within a set period after termination (often 30 to 90 days); an optional export window first; backups deleted on their normal rotation and kept protected until then; a certificate on request; legal hold exceptions.'],
+  ['What is in scope', 'Production databases, file and object storage, logs and analytics copies, caches, search indexes, support tickets with customer data, sub-processor copies, and backups.'],
+  ['Multi-tenant specifics', 'Delete only that tenant\'s rows, files and keys; verify no other tenant is affected; where per-tenant keys exist, destroying the key (crypto-shredding) makes remaining copies unreadable.'],
+  ['Dedicated environments', 'Delete or decommission the whole stack: databases, volumes, snapshots, accounts, and confirm the cloud resources are gone.'],
+  ['Exceptions to state openly', 'Data the vendor must keep by law (for example billing records or logs under regulator retention rules), aggregated or anonymised statistics, and backups until they expire.'],
+  ['Purging certificate contents', 'Customer and contract reference, data categories and systems covered, method (deletion, crypto-shredding), date completed, backup expiry date, sub-processor confirmations, exceptions retained and why, name and role of performer and approver.'],
+  ['Evidence for auditors', 'The customer request or termination notice, the deletion ticket with approvals, system logs or screenshots showing deletion, sub-processor confirmations, the certificate sent, and the date it was sent against the contractual deadline.'],
+  ['Common red flags', 'Promising immediate deletion of backups, no inventory of where a customer\'s data lives, forgetting logs and support tickets, no sub-processor confirmation, certificates issued before deletion actually finished.'],
+];
+
 export default function MsaGuide() {
   return (
     <section id="ca-msa" className={CARD}>
@@ -68,6 +82,13 @@ export default function MsaGuide() {
       <Table head={['Clause', 'What to check', 'Red flag']} rows={CLAUSES} />
       <h3 className={H3}>Vendor and customer positions on the most negotiated clauses</h3>
       <Table head={['Clause', 'Typical vendor position', 'Typical regulated customer position']} rows={POSITIONS} />
+      <h3 className={H3}>Data purging at contract end and on request</h3>
+      <p className={P}>Customers, especially banks, ask how their data is purged and expect a purging certificate. The MSA or DPA should set the rules; operations must be able to deliver them. Technical sanitisation methods are in the <Link className="ui-link" to="/knowledge?topic=data-protection#dp-purging">Data Protection topic</Link>.</p>
+      <div className="overflow-x-auto -mx-1 my-2">
+        <table className="min-w-full text-sm border-collapse">
+          <tbody>{PURGE.map((r) => <tr key={r[0]} className="border-t border-gray-100 dark:border-gray-700"><th scope="row" className={`${TH} w-48 bg-gray-50 dark:bg-gray-900/40`}>{r[0]}</th><td className={TD}>{r[1]}</td></tr>)}</tbody>
+        </table>
+      </div>
       <h3 className={H3}>GRC's role in the MSA</h3>
       <ul className="list-disc pl-5 space-y-1 text-sm text-gray-700 dark:text-gray-300">{GRC_ROLE.map((t) => <li key={t}>{t}</li>)}</ul>
       <p className={`${P} mt-3`}>Mapping: ISO 27001 A.5.20 security in supplier agreements, A.5.31 legal and contractual requirements; SOC 2 CC9.2; DPDP Act and GDPR Article 28 for processor contracts. This is general guidance, not legal advice; final wording is for legal counsel.</p>
