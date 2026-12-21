@@ -1,0 +1,76 @@
+// Master Service Agreement from a security and compliance view: the contract stack, key clauses,
+// what to check, red flags, and vendor vs customer positions. Generic, no company names.
+const CARD = 'rounded-2xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 p-4 sm:p-5 mb-6 scroll-mt-24';
+const P = 'text-sm leading-relaxed text-gray-700 dark:text-gray-300';
+const H3 = 'font-semibold text-base mt-5 mb-1 text-gray-900 dark:text-white';
+const TH = 'text-left font-semibold px-3 py-2 text-gray-900 dark:text-white';
+const TD = 'align-top px-3 py-2 text-gray-700 dark:text-gray-300';
+
+function Table({ head, rows }) {
+  return (
+    <div className="overflow-x-auto -mx-1 my-2">
+      <table className="min-w-full text-sm border-collapse">
+        <thead className="bg-gray-50 dark:bg-gray-900/40"><tr>{head.map((h) => <th key={h} className={TH}>{h}</th>)}</tr></thead>
+        <tbody>{rows.map((r) => <tr key={r[0]} className="border-t border-gray-100 dark:border-gray-700">{r.map((c, i) => <td key={i} className={TD}>{i === 0 ? <b>{c}</b> : c}</td>)}</tr>)}</tbody>
+      </table>
+    </div>
+  );
+}
+
+const STACK = [
+  ['NDA', 'Confidentiality before and during the deal.', 'Signed first, often before security documents are shared.'],
+  ['Master Service Agreement (MSA)', 'The umbrella contract: general legal and commercial terms that apply to every service bought under it.', 'Signed once; lasts for years.'],
+  ['Order form or Statement of Work (SOW)', 'What is bought this time: products, volumes, price, term, sometimes hosting region and tenancy.', 'One per purchase or project, under the MSA.'],
+  ['Data Processing Agreement (DPA)', 'Privacy terms where the vendor processes personal data for the customer: purpose, sub-processors, transfers, breach notice, deletion.', 'Usually an annex or separate signed document.'],
+  ['Security schedule or information security addendum', 'Specific security controls the vendor commits to: certifications, encryption, testing, logging, incident handling.', 'Annex to the MSA.'],
+  ['Service Level Agreement (SLA)', 'Availability, support response times, service credits.', 'Annex or part of the order form.'],
+  ['Acceptable use policy and product terms', 'Rules on how the service may be used, for example messaging consent and anti-spam rules.', 'Referenced by the MSA.'],
+];
+const CLAUSES = [
+  ['Scope and order of precedence', 'Which document wins if they conflict (for example DPA over MSA for privacy, order form over MSA for commercial terms).', 'No precedence clause, or the customer\'s purchase order terms overriding everything.'],
+  ['Confidentiality', 'Definition of confidential information, permitted disclosure, duration after termination.', 'Confidentiality ending at termination; no carve-out for regulators.'],
+  ['Data protection', 'Reference to the DPA, roles (controller or processor), compliance with applicable law such as DPDP Act or GDPR.', 'Vendor named controller of customer data, or no DPA for personal data.'],
+  ['Information security', 'Commitment to maintain a security programme, certifications (ISO 27001, SOC 2), minimum controls, notice of material changes.', 'Customer\'s full security policy attached as binding, which the vendor cannot meet in every detail.'],
+  ['Security incident notification', 'Timeline to notify the customer, content of the notice, cooperation.', 'Very short deadlines (for example 2 to 6 hours from occurrence) that the process cannot meet; triggers on "suspected" events with no definition.'],
+  ['Audit and inspection rights', 'How the customer can assess the vendor: reports first, questionnaires, onsite audits with notice, frequency limits, costs. Regulators\' right to inspect.', 'Unlimited onsite audits at any time; or no audit right at all for a regulated customer.'],
+  ['Sub-contracting and sub-processors', 'Approval or notice for sub-processors, flow-down of obligations, liability for sub-contractors.', 'Prior written consent for every sub-processor change in a multi-tenant service.'],
+  ['Data location and transfer', 'Where data is stored and processed, rules for cross-border transfer, localisation duties.', 'Commitments to a region the service does not offer for that product.'],
+  ['Business continuity and DR', 'BCP and DR plans, testing, RTO and RPO commitments.', 'RTO or RPO promised that the architecture cannot achieve.'],
+  ['Service levels', 'Availability target, measurement, exclusions, service credits as sole remedy or not.', 'Uncapped credits or termination for a single breach.'],
+  ['Liability and indemnity', 'Overall cap (often a multiple of annual fees), exclusions, separate higher cap for data breach, IP indemnity.', 'Unlimited liability for any data breach; or a cap too low to be meaningful.'],
+  ['Insurance', 'Cyber and professional liability insurance and minimum cover.', 'Cover amounts the vendor does not hold.'],
+  ['Term, termination and exit', 'Duration, renewal, termination for cause, transition assistance, data return and deletion with certificate.', 'No exit support; deletion including backups immediately rather than on the backup cycle.'],
+  ['Compliance with laws and regulator requirements', 'Applicable laws, regulator directions passed down by regulated customers (for example banking outsourcing rules).', 'Open-ended obligation to comply with any future customer policy.'],
+  ['Governing law and disputes', 'Jurisdiction, arbitration seat, escalation path.', 'Jurisdiction that makes enforcement impractical.'],
+];
+const GRC_ROLE = [
+  'Keep a security schedule and DPA template, and a clause playbook of acceptable, fallback and unacceptable positions, agreed with legal.',
+  'Review security, incident, audit, sub-processor, data location, BCP and liability clauses in every customer redline before signature.',
+  'Confirm each commitment against reality with engineering and operations: hosting region, tenancy, notification timeline, RTO and RPO.',
+  'Record every non-standard commitment in a contractual obligations register with owner and due date, and track it through the contract term.',
+  'Check the MSA, order form and DPA are signed and in date before sharing restricted documents such as SOC 2 reports.',
+];
+const POSITIONS = [
+  ['Incident notification', 'Notify without undue delay, within a fixed number of hours of confirming an incident affecting the customer\'s data.', 'Notify within a short fixed time from detection, including suspected incidents, to meet their own regulator deadline.'],
+  ['Audit rights', 'Annual questionnaire plus SOC 2 or ISO reports; onsite audit only after a material incident, with notice, at the customer\'s cost.', 'Annual onsite audit right plus regulator access to premises, data and logs.'],
+  ['Sub-processors', 'Published list with advance notice of changes and a right to object.', 'Prior written approval for every new sub-processor.'],
+  ['Liability', 'Cap at 12 months\' fees, with a higher separate cap for data breach.', 'Unlimited liability for data and confidentiality breaches.'],
+];
+
+export default function MsaGuide() {
+  return (
+    <section id="ca-msa" className={CARD}>
+      <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-2">Master Service Agreement (MSA): what GRC needs to check</h2>
+      <p className={P}>The MSA is the umbrella contract between a vendor and a customer. It sets the legal and commercial terms once, so later purchases only need a short order form or statement of work. Many security commitments live in the MSA or its annexes, so GRC reviews them before signature and tracks them afterwards. Privacy clause wording in detail is in the DPA clause library in the Third-Party Risk Management section.</p>
+      <h3 className={H3}>The contract stack</h3>
+      <Table head={['Document', 'What it covers', 'How it is used']} rows={STACK} />
+      <h3 className={H3}>Key clauses, what to check and red flags</h3>
+      <Table head={['Clause', 'What to check', 'Red flag']} rows={CLAUSES} />
+      <h3 className={H3}>Vendor and customer positions on the most negotiated clauses</h3>
+      <Table head={['Clause', 'Typical vendor position', 'Typical regulated customer position']} rows={POSITIONS} />
+      <h3 className={H3}>GRC's role in the MSA</h3>
+      <ul className="list-disc pl-5 space-y-1 text-sm text-gray-700 dark:text-gray-300">{GRC_ROLE.map((t) => <li key={t}>{t}</li>)}</ul>
+      <p className={`${P} mt-3`}>Mapping: ISO 27001 A.5.20 security in supplier agreements, A.5.31 legal and contractual requirements; SOC 2 CC9.2; DPDP Act and GDPR Article 28 for processor contracts. This is general guidance, not legal advice; final wording is for legal counsel.</p>
+    </section>
+  );
+}
