@@ -171,6 +171,31 @@ const AWS = [
   ] },
 ];
 
+const DLP_EVIDENCE = [
+  ['Configuration review', 'Screenshots or exports of DLP rules showing what is blocked (USB, personal cloud uploads, external email of sensitive data) and that rules are in block mode, not only monitor.'],
+  ['Operating evidence for the period', 'Sample of DLP blocks and alerts with who was alerted, the ticket raised, and how it was investigated and closed. A rule that never fired in a year raises questions.'],
+  ['Re-performance', 'A controlled test, live or recorded: copy a dummy file with test card or ID numbers to USB, or email it to a personal address, and show the block, the alert and the ticket.'],
+  ['Coverage', 'Devices and users covered by each policy compared with the full device and user inventory.'],
+];
+const DLP_LAYERS = [
+  ['Identity and device directory (for example JumpCloud)', 'Single source of users and groups; SSO into Google Workspace and other apps; MFA; device management for Mac, Windows and Linux; device trust so only managed devices can sign in; device policies such as disk encryption, screen lock and, where supported, restricting removable storage.', 'Users can only reach company data from managed, compliant devices, and leavers lose access everywhere at once.', 'Directory user list vs HR, SSO and MFA policy, device compliance report, device trust or conditional access policy, policy assignment per device group.'],
+  ['Endpoint DLP (for example CrowdStrike Falcon data protection)', 'Agent on each laptop that sees files leaving the device: USB and removable media, uploads to unapproved websites or personal cloud, and can monitor or block them.', 'Stops copying to USB or personal storage even when the data never touches email or Drive.', 'Policy settings in block mode, sensor coverage vs device inventory, event exports, alert routing to SIEM or tickets.'],
+  ['Cloud and email DLP (Google Workspace)', 'DLP rules on Gmail, Drive and Chat, sharing restrictions, download and copy limits, Takeout and auto-forward blocked, Context-Aware Access, Alert Center.', 'Stops sensitive data leaving through email, external sharing or exports.', 'Rule configuration, Alert Center alerts, sharing settings, audit log samples.'],
+  ['SIEM or ticketing', 'Receives alerts from all three layers with an owner and response time.', 'One place to show the auditor that alerts are acted on.', 'Alert to ticket samples with closure.'],
+];
+const DLP_FLOW = ['User signs in through the directory (SSO and MFA)', 'Device trust confirms a managed, compliant laptop', 'Google Workspace DLP checks email, Drive and Chat', 'Endpoint DLP checks USB, uploads and local copies', 'Blocks and alerts go to SIEM or ticket queue', 'Owner investigates and closes', 'Quarterly controlled test kept as evidence'];
+const GWS = [
+  ['DLP rules for Gmail, Drive and Chat', 'Detect national IDs, card numbers or custom keywords; block, warn or quarantine; raise an alert.', 'Security > Access and data control > Data protection', 'Rule config, Alert Center alerts, rule hit logs'],
+  ['Drive sharing settings', 'Restrict external sharing, allow trusted domains only, warn before sharing outside.', 'Apps > Google Workspace > Drive and Docs > Sharing settings', 'Settings screenshot, external sharing report'],
+  ['Download, print and copy restrictions', 'Stop viewers and commenters downloading, printing or copying sensitive files.', 'Per file or shared drive, or through labels and DLP', 'Shared drive settings, label rules'],
+  ['Google Takeout', 'Stop users exporting their whole mailbox and Drive.', 'Account > Takeout', 'Setting screenshot'],
+  ['Gmail auto-forwarding', 'Block automatic forwarding to external addresses.', 'Apps > Gmail > End user access', 'Setting screenshot'],
+  ['Context-Aware Access', 'Allow access only from managed devices or approved locations.', 'Security > Access and data control > Context-Aware Access', 'Access level policies'],
+  ['Endpoint and mobile management', 'Require management for phones and laptops; block or wipe unmanaged devices.', 'Devices > Mobile and endpoints', 'Device compliance report'],
+  ['Third-party app access', 'Block unapproved apps requesting Gmail or Drive access.', 'Security > Access and data control > API controls', 'App allow-list'],
+  ['Alert Center and audit logs', 'Alerts for DLP hits, unusual downloads and sharing; logs for investigation.', 'Security > Alert Center; Reporting > Audit and investigation', 'Sample alerts with tickets, retention setting'],
+];
+
 export default function DataProtectionCloudPosture() {
   return (
     <div>
@@ -180,6 +205,31 @@ export default function DataProtectionCloudPosture() {
         <Table head={['State', 'Where it lives', 'Key controls', 'Evidence']} rows={STATES} />
         <Bullets items={['Map: ISO 27001 A.8.24 use of cryptography, A.5.14 information transfer; SOC 2 CC6.1 and CC6.7; PCI DSS requirements 3 and 4.', 'Common gap: encryption on primary storage but not on backups, logs, exports or analytics copies.', 'Ask: who can use the keys, and is key use logged?']} />
         <p className={P}>More on data loss prevention by state in the <Link className="ui-link" to="/knowledge?topic=modern-security">Modern Security Topics</Link> area.</p>
+      </section>
+
+      <section id="dp-dlp" className={CARD}>
+        <h2 className={H2}>Data loss prevention: endpoint, Google Workspace and identity</h2>
+        <p className={P}>Exfiltration controls only count in an audit if they block, alert and are acted on. This section covers how the identity directory, endpoint DLP and Google Workspace fit together, and the evidence auditors expect.</p>
+        <h3 className="font-semibold text-sm mt-3 mb-1 text-gray-900 dark:text-white">How auditors test DLP</h3>
+        <Table head={['Test', 'What they look for']} rows={DLP_EVIDENCE} />
+        <h3 className="font-semibold text-sm mt-3 mb-1 text-gray-900 dark:text-white">How the layers connect</h3>
+        <Flow steps={DLP_FLOW} />
+        <Table head={['Layer', 'What it does', 'Why it matters', 'Evidence']} rows={DLP_LAYERS} />
+        <Bullets items={[
+          'The directory is the foundation: if the identity tool provisions users into Google Workspace and enforces device trust, then disabling a leaver in one place cuts access to email, Drive and every SSO app.',
+          'Device trust links identity and endpoint: only devices enrolled in management (and ideally running the endpoint DLP agent) can sign in.',
+          'Endpoint DLP and Workspace DLP cover different exits: the endpoint agent sees USB and browser uploads, Workspace sees email, sharing and exports. Neither covers the other.',
+          'Feature availability depends on the product edition and licence; confirm in each admin console before promising a control.',
+        ]} />
+        <h3 className="font-semibold text-sm mt-3 mb-1 text-gray-900 dark:text-white">Google Workspace controls</h3>
+        <Table head={['Control', 'What it does', 'Admin console location', 'Evidence']} rows={GWS} />
+        <h3 className="font-semibold text-sm mt-3 mb-1 text-gray-900 dark:text-white">Rolling it out</h3>
+        <Bullets items={[
+          'Run new rules in warn or audit mode for a few weeks to tune false positives, then switch to block.',
+          'Route alerts from every layer to one SIEM or ticket queue with a named owner and response time.',
+          'Run a controlled test each quarter and keep the evidence.',
+          'Mapping: ISO 27001 A.8.12 data leakage prevention, A.8.1 user endpoint devices, A.5.15 access control; SOC 2 CC6.1, CC6.7.',
+        ]} />
       </section>
 
       <section id="dp-purging" className={CARD}>
