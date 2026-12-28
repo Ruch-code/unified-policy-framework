@@ -71,6 +71,16 @@ const PURGE = [
   ['Common red flags', 'Promising immediate deletion of backups, no inventory of where a customer\'s data lives, forgetting logs and support tickets, no sub-processor confirmation, certificates issued before deletion actually finished.'],
 ];
 
+const RETENTION = [
+  ['DPDP Rules 2025, Rule 8(3)', 'Personal data, related traffic data and processing logs', 'At least 1 year from processing, then erase unless another law requires longer', 'All data fiduciaries (and their processors); retention and erasure provisions apply from 13 May 2027'],
+  ['DPDP Rules 2025, Third Schedule', 'Personal data of users of large e-commerce, online gaming and social media platforms', 'Erase after 3 years of user inactivity, with 48 hours\' notice', 'Only the platform classes and user thresholds listed'],
+  ['CERT-In directions, April 2022', 'Logs of all ICT systems', '180 days, kept within India', 'Service providers, intermediaries, data centres and body corporates'],
+  ['DoT licence conditions (amended Dec 2021)', 'Commercial records, CDR, EDR and IPDR', 'At least 2 years', 'Telecom licence holders; may flow down to messaging or voice partners by contract'],
+  ['TRAI TCCCPR 2018 and directions', 'Consent records for commercial communication', 'Keep complete and accurate records; no single fixed period in the regulation, so follow operator and DLT terms', 'Senders, telemarketers and access providers'],
+  ['PMLA, Section 12', 'Transaction records; client identity and due diligence records', '5 years from the transaction; 5 years after the relationship ends', 'Reporting entities such as banks and intermediaries; banks may require vendors holding these records to match'],
+  ['CGST Act, Section 36', 'Books of account, invoices and related records', '72 months from the due date of the annual return', 'Every GST-registered business, including the vendor\'s own billing'],
+];
+
 export default function MsaGuide() {
   return (
     <section id="ca-msa" className={CARD}>
@@ -89,6 +99,10 @@ export default function MsaGuide() {
           <tbody>{PURGE.map((r) => <tr key={r[0]} className="border-t border-gray-100 dark:border-gray-700"><th scope="row" className={`${TH} w-48 bg-gray-50 dark:bg-gray-900/40`}>{r[0]}</th><td className={TD}>{r[1]}</td></tr>)}</tbody>
         </table>
       </div>
+      <h3 className={H3}>Regulatory minimum retention (India) to check before purging</h3>
+      <p className={P}>Purging cannot happen before a legal minimum retention period ends. List these as exceptions in the contract and the purging certificate, keep the retained data restricted, then delete it when the period ends.</p>
+      <Table head={['Source', 'What must be kept', 'Minimum period', 'Who it applies to']} rows={RETENTION} />
+      <p className={P}>Periods change; confirm against the current official text and with legal counsel before relying on them.</p>
       <h3 className={H3}>GRC's role in the MSA</h3>
       <ul className="list-disc pl-5 space-y-1 text-sm text-gray-700 dark:text-gray-300">{GRC_ROLE.map((t) => <li key={t}>{t}</li>)}</ul>
       <p className={`${P} mt-3`}>Mapping: ISO 27001 A.5.20 security in supplier agreements, A.5.31 legal and contractual requirements; SOC 2 CC9.2; DPDP Act and GDPR Article 28 for processor contracts. This is general guidance, not legal advice; final wording is for legal counsel.</p>
