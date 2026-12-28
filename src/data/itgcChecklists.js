@@ -46,7 +46,7 @@ export const ITGC_DOMAINS = [
     ['Is the plan tested?', 'Tabletop or simulation at least yearly with lessons learned.', 'Untested plans fail in real incidents.', 'Exercise report', 'No exercise in the period', 'ISO 27001 A.5.24'],
   ] },
   { id: 'logging', name: 'Logging and monitoring', items: [
-    ['Which systems send logs centrally?', 'Coverage of cloud audit logs, OS, database, app, network, identity into SIEM.', 'Gaps in coverage are blind spots.', 'Log source inventory vs asset list', 'Critical systems not onboarded', 'ISO 27001 A.8.15; SOC 2 CC7.2'],
+    ['Which systems send logs centrally?', 'Coverage of cloud audit logs, OS, database, network, identity and application logs, which are stored centrally and pushed to the SIEM.', 'Gaps in coverage are blind spots.', 'Log source inventory vs asset list', 'Critical systems not onboarded', 'ISO 27001 A.8.15; SOC 2 CC7.2'],
     ['How long are logs kept and are they protected?', 'Retention meets policy and regulation; logs immutable or access-restricted.', 'Attackers delete logs; regulators require retention (for example CERT-In 180 days).', 'Retention settings, access policy', 'Admins can delete logs', 'ISO 27001 A.8.15; CERT-In directions'],
     ['What alerts exist and who responds?', 'Alert rules for key threats, routing, on-call, response evidence.', 'Logs without alerting are not monitoring.', 'Alert rule list, sample alert tickets', 'Alerts go to an unmonitored mailbox', 'ISO 27001 A.8.16; SOC 2 CC7.2'],
     ['Are clocks synchronised?', 'NTP on all systems to a trusted source.', 'Timelines in investigations depend on it.', 'NTP configuration', 'Different time zones or drift across systems', 'ISO 27001 A.8.17'],
