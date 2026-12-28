@@ -17,6 +17,32 @@ const Cards = ({ items, cols = 'sm:grid-cols-2' }) => (
     ))}
   </div>
 );
+const TONE = { red: 'border-red-300 bg-red-50 dark:border-red-800 dark:bg-red-900/20', amber: 'border-amber-300 bg-amber-50 dark:border-amber-800 dark:bg-amber-900/20', green: 'border-emerald-300 bg-emerald-50 dark:border-emerald-800 dark:bg-emerald-900/20' };
+const PqcFlow = ({ steps }) => (
+  <ol className="my-2 space-y-1">
+    {steps.map(([t, what, risk, fix, tone], i) => (
+      <li key={t}>
+        <div className={`rounded-lg border p-3 text-sm ${TONE[tone]}`}>
+          <p className="font-semibold text-gray-900 dark:text-white">{t}</p>
+          <p className="text-gray-700 dark:text-gray-300">{what}</p>
+          <p className="mt-1 text-gray-800 dark:text-gray-200"><b>{risk.split(':')[0]}:</b>{risk.slice(risk.indexOf(':') + 1)}</p>
+          <p className="text-gray-800 dark:text-gray-200"><b>{fix.split(':')[0]}{fix.includes(':') ? ':' : ''}</b>{fix.includes(':') ? fix.slice(fix.indexOf(':') + 1) : ''}</p>
+        </div>
+        {i < steps.length - 1 && <div aria-hidden="true" className="text-center text-gray-400 leading-none py-0.5">↓</div>}
+      </li>
+    ))}
+  </ol>
+);
+const PqcSteps = ({ steps }) => (
+  <ol className="my-2 space-y-1">
+    {steps.map((t, i) => (
+      <li key={t}>
+        <div className="rounded-lg border border-indigo-200 dark:border-indigo-800 bg-indigo-50 dark:bg-indigo-900/30 px-3 py-2 text-sm text-indigo-900 dark:text-indigo-100"><b>{i + 1}.</b> {t}</div>
+        {i < steps.length - 1 && <div aria-hidden="true" className="text-center text-gray-400 leading-none py-0.5">↓</div>}
+      </li>
+    ))}
+  </ol>
+);
 const Ul = ({ items }) => <ul className={`list-disc pl-5 space-y-1 ${P}`}>{items.map((x) => <li key={x}>{x}</li>)}</ul>;
 
 const SECTIONS = [
@@ -95,20 +121,42 @@ export default function ModernSecurityTopics() {
         ]} />
         <h3 id="pqc-saas" className={`${H} scroll-mt-24`}>Post-quantum readiness for a SaaS provider</h3>
         <p className={P}>Customers, especially banks, now ask SaaS vendors about their post-quantum plans. The main near-term risk is &quot;harvest now, decrypt later&quot;: traffic recorded today could be decrypted once a large quantum computer exists, so key exchange protecting long-lived data comes first.</p>
-        <Cards items={[
-          ['Is AES-256 outdated?', 'No. AES-256 stays approved and is the symmetric cipher in NSA CNSA 2.0. Grover\'s algorithm only halves its effective strength, which still leaves ample margin. What breaks is RSA and elliptic-curve key exchange and signatures (Shor\'s algorithm), so the migration targets those. AES-128 can move to AES-256 where long-term secrecy matters.'],
-          ['TLS in transit', 'Enable hybrid key exchange (classical ECDHE plus ML-KEM, for example X25519MLKEM768) on load balancers, CDNs and API gateways as providers support it; keep TLS 1.3.'],
-          ['Data at rest', 'Keep AES-256-GCM. Check how data keys are wrapped and exchanged: KMS and HSM key hierarchies that rely on RSA need a provider PQC roadmap.'],
-          ['Certificates and signatures', 'Inventory certificates, code signing and JWT signing keys (RSA, ECDSA); plan for ML-DSA as CAs, browsers and libraries support it.'],
-          ['Third parties', 'Ask cloud, CDN, KMS, HSM and SDK vendors for their PQC roadmaps and record them in vendor reviews.'],
-          ['Crypto agility', 'Central crypto libraries and configuration so algorithms can change without rewriting each service.'],
+        <h3 className={H}>Flow 1: how an encrypted connection works, and where quantum attacks hit</h3>
+        <PqcFlow steps={[
+          ['1. Agree a secret key', 'Client and server create a shared session key. Today: RSA or elliptic-curve (ECDHE) key exchange.', 'At risk: Shor\'s algorithm breaks RSA and ECC, so recorded traffic could be decrypted later.', 'Fix: hybrid key exchange, ECDHE plus ML-KEM (for example X25519MLKEM768) in TLS 1.3.', 'red'],
+          ['2. Prove who the server is', 'The server signs with its certificate key (RSA or ECDSA) so the client knows it is genuine.', 'At risk: Shor\'s algorithm could forge signatures once a large quantum computer exists.', 'Fix: plan for ML-DSA certificates as certificate authorities, browsers and libraries support them.', 'amber'],
+          ['3. Encrypt the data', 'The shared key feeds AES-256-GCM, which encrypts every message and stored record.', 'Safe: Grover\'s algorithm only halves AES-256 to about 128-bit strength, still far beyond reach.', 'Action: keep AES-256, and move any AES-128 used for long-term secrets to AES-256.', 'green'],
+        ]} />
+        <h3 className={H}>Why ML-KEM is not &quot;more secure than AES-256&quot;</h3>
+        <p className={P}>They do different jobs, so one does not replace the other. ML-KEM safely delivers the key; AES-256 uses that key to lock the data. A quantum-safe system needs both: if the key delivery (RSA or ECDH) is broken, the attacker gets the AES key and the strength of AES-256 no longer matters.</p>
+        <div className="overflow-x-auto my-2 rounded border border-gray-200 dark:border-gray-700">
+          <table className="w-full text-sm" style={{ minWidth: 560 }}>
+            <thead className="bg-gray-50 dark:bg-gray-900/40"><tr>{['', 'AES-256 (symmetric)', 'RSA and ECC (today\'s public key)', 'ML-KEM and ML-DSA (post-quantum)'].map((h) => <th key={h} className="text-left p-2 font-semibold text-gray-900 dark:text-white">{h}</th>)}</tr></thead>
+            <tbody>{[
+              ['Job', 'Encrypts the data itself', 'Key exchange and signatures', 'Key exchange (ML-KEM) and signatures (ML-DSA)'],
+              ['Quantum attack', 'Grover: halves effective strength', 'Shor: breaks it completely', 'No known efficient quantum attack'],
+              ['Status', 'Approved; required in NSA CNSA 2.0', 'NIST plans deprecation after 2030, disallowed by 2035', 'NIST standards FIPS 203 and 204 (2024)'],
+              ['Action', 'Keep', 'Replace or wrap in hybrid', 'Adopt, starting with TLS key exchange'],
+            ].map((r) => <tr key={r[0]} className="border-t border-gray-100 dark:border-gray-700 align-top">{r.map((c, i) => <td key={i} className={`p-2 ${i === 0 ? 'font-semibold text-gray-900 dark:text-white' : 'text-gray-700 dark:text-gray-300'}`}>{c}</td>)}</tr>)}</tbody>
+          </table>
+        </div>
+        <h3 className={H}>Flow 2: post-quantum roadmap for a SaaS provider</h3>
+        <PqcSteps steps={[
+          'Build a crypto inventory: TLS endpoints, VPNs, certificates, code and JWT signing keys, KMS and HSM key hierarchies, SDKs.',
+          'Prioritise data that must stay secret for 10 or more years, and internet-facing traffic.',
+          'Enable hybrid post-quantum key exchange on load balancers, CDN and API gateways as providers support it.',
+          'Confirm data at rest stays on AES-256-GCM and check how KMS or HSM wraps keys.',
+          'Collect PQC roadmaps from cloud, CDN, KMS, HSM and SDK vendors.',
+          'Build crypto agility: central libraries and configuration so algorithms change without rewrites.',
+          'Plan certificate and signing migration to ML-DSA in line with NIST IR 8547.',
+          'Keep evidence: inventory, policy naming approved algorithms, roadmap with dates, TLS scan results.',
         ]} />
         <h3 className={H}>How to answer a customer PQC question</h3>
-        <Ul items={[
-          'State the current position: AES-256 at rest, TLS 1.2 minimum with TLS 1.3 preferred in transit, and where hybrid post-quantum key exchange is already enabled.',
-          'Show the cryptographic inventory and the roadmap with dates aligned to NIST IR 8547 (deprecate RSA and ECC after 2030, disallow by 2035).',
-          'Name the dependencies (cloud provider, CDN, KMS) and their published PQC status.',
-          'Avoid claiming to be fully quantum safe until key exchange and signatures have moved.',
+        <PqcSteps steps={[
+          'Current position: AES-256 at rest, TLS 1.2 minimum and TLS 1.3 preferred, and where hybrid key exchange is already on.',
+          'Show the crypto inventory and roadmap with dates aligned to NIST IR 8547.',
+          'Name dependencies (cloud, CDN, KMS) and their published PQC status.',
+          'Do not claim to be fully quantum safe until key exchange and signatures have moved.',
         ]} />
         <GrcAngle>ISO 27001:2022 A.8.24 (use of cryptography) and A.5.9 (inventory of assets, here the crypto inventory); SOC 2 CC6.1 and CC6.7. Evidence: crypto inventory, cryptography policy naming approved algorithms, migration roadmap.</GrcAngle>
       </Sec>
