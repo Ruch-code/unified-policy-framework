@@ -78,6 +78,7 @@ import ChangeTicketTypes from '../components/kb/ChangeTicketTypes.jsx';
 import MsaGuide from '../components/kb/MsaGuide.jsx';
 import CustomerAuditObservations from '../components/kb/CustomerAuditObservations.jsx';
 import CustomerAssessmentWalkthrough from '../components/kb/CustomerAssessmentWalkthrough.jsx';
+import UsRegulatedPlaybooks from '../components/kb/UsRegulatedPlaybooks.jsx';
 import VulnResponsePlaybook from '../components/kb/VulnResponsePlaybook.jsx';
 import ItgcAuditChecklists from '../components/kb/ItgcAuditChecklists.jsx';
 import BcpDrHandbook from '../components/kb/BcpDrHandbook.jsx';
@@ -142,6 +143,7 @@ const TABS = [
   { id: 'professional-certifications', label: 'Privacy and Continuity Certifications', icon: Package, group: 'GRC: Programme and tooling', area: 'GRC', desc: 'DCPP (DSCI), CIPP/E (IAPP), ISO 22301 Lead Implementer and ISO 27701 Lead Auditor: who awards them, what they show, exam and upkeep.' },
   { id: 'isms-toolkit', label: 'ISO 27001 ISMS Toolkit', icon: Package, group: 'GRC: Programme and tooling', area: 'GRC', desc: 'Scoping questionnaire that drafts Annex A applicability, a nonconformity and CAPA register, an internal audit report builder, and the certification body audit pack.' },
   { id: 'itgc-checklists', label: 'ITGC Audit Checklists (Excel export)', icon: ShieldAlert, group: 'Fieldwork and findings', area: 'Internal audit', desc: 'Auditor questions, what to check, evidence and red flags across 20 ITGC areas; hover for why, export to Excel.' },
+  { id: 'us-regulated', label: 'US Federal and Regulated Playbooks', icon: ShieldAlert, group: 'GRC: Programme and tooling', area: 'GRC', desc: 'FISMA, NIST RMF, SP 800-53, FedRAMP, HIPAA, CJIS, state requirements and SP 800-171 / CMMC with playbooks and evidence.' },
   { id: 'bcp-dr', label: 'BCP and DR Handbook', icon: ShieldAlert, group: 'GRC: Programme and tooling', area: 'GRC', desc: 'BIA, RTO and RPO, BCP vs DRP, DR strategies, testing, roles, evidence, framework mapping and a worked failover example.' },
   { id: 'data-protection', label: 'Data Protection and Cloud Posture', icon: ShieldAlert, group: 'GRC: Security architecture', area: 'GRC', desc: 'Data at rest, in transit and in use; data purging and sanitisation; multi-tenant data protection; CSPM.' },
   { id: 'customer-assurance', label: 'Customer Assurance Handbook', icon: Package, group: 'GRC: Programme and tooling', area: 'GRC', desc: 'Vendor side: RFP to contract and renewal, API, web app and infrastructure reviews, customer vs end-user geography, CPaaS group example.' },
@@ -440,6 +442,7 @@ export default function KnowledgeBase() {
     'policy-library': <PolicyLibrary />,
     'customer-assurance': <><CustomerSecurityAssurance /><MsaGuide /><CustomerAssessmentWalkthrough /><CustomerAuditObservations /></>,
     'itgc-checklists': <ItgcAuditChecklists />,
+    'us-regulated': <UsRegulatedPlaybooks />,
     'bcp-dr': <BcpDrHandbook />,
     'data-protection': <DataProtectionCloudPosture />,
     'professional-certifications': <ProfessionalCertifications />,
