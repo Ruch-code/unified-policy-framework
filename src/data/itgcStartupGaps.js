@@ -278,6 +278,12 @@ export const FRAMEWORK_GAPS = [
         "pushback": "AWS GovCloud is FedRAMP authorized, so we're covered.",
         "reality": "FedRAMP authorizes the CSP at a baseline, but the customer remains responsible for configuring the services securely and for the portions of controls not inherited (e.g., data encryption, identity management, application-level controls).",
         "leantip": "Map the shared-responsibility matrix explicitly: inherited controls (CSP) vs. customer-configured controls vs. common controls (shared). Document the residual responsibility for each."
+      },
+      {
+        "gap": "Planning only for the legacy Rev5 path",
+        "pushback": "We'll follow the Rev5 agency authorization like everyone else.",
+        "reality": "FedRAMP 20x is replacing Rev5. Under FedRAMP's Consolidated Rules for 2026, 20x certification pipelines opened in 2026, FedRAMP plans to stop accepting new Rev5 certifications on 11 June 2027, and existing Rev5 certifications stay active until at least 31 December 2028.",
+        "leantip": "Read the current Consolidated Rules on fedramp.gov, decide between 20x and any remaining Rev5 path early, and build machine-readable, continuously validated evidence. See also the US federal and regulated playbooks in the Knowledge Base."
       }
     ]
   },
