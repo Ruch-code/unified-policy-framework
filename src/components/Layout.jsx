@@ -103,6 +103,7 @@ const MEGA_MENU_REGIONS = [
       { path: '/knowledge?topic=otherfw#frameworks-by-industry', label: 'Frameworks by industry', desc: 'Which framework applies where' },
       { path: '/knowledge?topic=evidence-checklist', label: 'Audit evidence checklist', desc: 'What to collect for each control' },
       { path: '/knowledge?topic=itgc-checklists', label: 'ITGC audit checklists', desc: 'Auditor questions by ITGC area, export to Excel' },
+      { path: '/knowledge?topic=us-regulated', label: 'US federal and regulated playbooks', desc: 'FISMA, RMF, 800-53, FedRAMP, HIPAA, CJIS, state laws, 800-171' },
       { path: '/knowledge?topic=checklist', label: 'Checklists and downloads', desc: 'Ready-to-use checklists and templates' },
       { path: '/cheat-sheets', label: 'Cheat sheets', desc: 'Quick reference sheets' },
     ],

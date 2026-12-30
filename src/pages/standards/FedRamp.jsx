@@ -11,6 +11,12 @@ const fedrampFramework = {
   referenceUrl: "https://fal.gov/",
   startupGaps: [
     {
+      gap: "Planning only for the legacy Rev5 path",
+      pushback: "We'll follow the Rev5 agency authorization like everyone else.",
+      reality: "FedRAMP 20x is replacing Rev5. Under FedRAMP's Consolidated Rules for 2026, 20x certification pipelines opened in 2026, FedRAMP plans to stop accepting new Rev5 certifications on 11 June 2027, and existing Rev5 certifications stay active until at least 31 December 2028.",
+      leantip: "Read the current Consolidated Rules on fedramp.gov, decide between 20x and any remaining Rev5 path early, and build machine-readable, continuously validated evidence. See also the US federal and regulated playbooks in the Knowledge Base."
+    },
+    {
       gap: "Jumping straight to an assessment without readiness / scoping",
       pushback: "Let's just engage a 3PAO and get authorized.",
       reality: "FedRAMP is built on NIST SP 800-53 controls across Low / Moderate / High baselines. Without scoping the system, selecting the baseline, and completing the RMF steps first, the Security Assessment Plan (SAP) and Security Assessment Report (SAR) will have gaps the assessor rejects.",
