@@ -78,6 +78,7 @@ import ChangeTicketTypes from '../components/kb/ChangeTicketTypes.jsx';
 import MsaGuide from '../components/kb/MsaGuide.jsx';
 import CustomerAuditObservations from '../components/kb/CustomerAuditObservations.jsx';
 import CustomerAssessmentWalkthrough from '../components/kb/CustomerAssessmentWalkthrough.jsx';
+import VulnResponsePlaybook from '../components/kb/VulnResponsePlaybook.jsx';
 import ItgcAuditChecklists from '../components/kb/ItgcAuditChecklists.jsx';
 import BcpDrHandbook from '../components/kb/BcpDrHandbook.jsx';
 import DataProtectionCloudPosture from '../components/kb/DataProtectionCloudPosture.jsx';
@@ -455,7 +456,7 @@ export default function KnowledgeBase() {
     'implementation': <ImplementationGuide />,
     'logistics': <LogisticsSecurity />,
     'kpi-kri': <KpiKriLibrary />,
-    'infra-review': <><InfraReviewPlaybook /><LinuxServerAudit /></>,
+    'infra-review': <><InfraReviewPlaybook /><LinuxServerAudit /><VulnResponsePlaybook /></>,
     'policy-lifecycle': <PolicyLifecycleTab />,
     streamline: <><GrcOperatingModel /><StreamlineGrc /></>,
     'finding-classification': <FindingClassification />,
