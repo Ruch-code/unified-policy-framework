@@ -11,12 +11,6 @@ const fedrampFramework = {
   referenceUrl: "https://fal.gov/",
   startupGaps: [
     {
-      gap: "Planning only for the legacy Rev5 path",
-      pushback: "We'll follow the Rev5 agency authorization like everyone else.",
-      reality: "FedRAMP 20x is replacing Rev5. Under FedRAMP's Consolidated Rules for 2026, 20x certification pipelines opened in 2026, FedRAMP plans to stop accepting new Rev5 certifications on 11 June 2027, and existing Rev5 certifications stay active until at least 31 December 2028.",
-      leantip: "Read the current Consolidated Rules on fedramp.gov, decide between 20x and any remaining Rev5 path early, and build machine-readable, continuously validated evidence. See also the US federal and regulated playbooks in the Knowledge Base."
-    },
-    {
       gap: "Jumping straight to an assessment without readiness / scoping",
       pushback: "Let's just engage a 3PAO and get authorized.",
       reality: "FedRAMP is built on NIST SP 800-53 controls across Low / Moderate / High baselines. Without scoping the system, selecting the baseline, and completing the RMF steps first, the Security Assessment Plan (SAP) and Security Assessment Report (SAR) will have gaps the assessor rejects.",
@@ -39,6 +33,12 @@ const fedrampFramework = {
       pushback: "AWS GovCloud is FedRAMP authorized, so we're covered.",
       reality: "FedRAMP authorizes the CSP at a baseline, but the customer remains responsible for configuring the services securely and for the portions of controls not inherited (e.g., data encryption, identity management, application-level controls).",
       leantip: "Map the shared-responsibility matrix explicitly: inherited controls (CSP) vs. customer-configured controls vs. common controls (shared). Document the residual responsibility for each."
+    },
+    {
+      gap: "Planning only for the legacy Rev5 path",
+      pushback: "We'll follow the Rev5 agency authorization like everyone else.",
+      reality: "FedRAMP 20x is replacing Rev5. Under FedRAMP's Consolidated Rules for 2026, 20x certification pipelines opened in 2026, FedRAMP plans to stop accepting new Rev5 certifications on 11 June 2027, and existing Rev5 certifications stay active until at least 31 December 2028.",
+      leantip: "Read the current Consolidated Rules on fedramp.gov, decide between 20x and any remaining Rev5 path early, and build machine-readable, continuously validated evidence. See also the US federal and regulated playbooks in the Knowledge Base."
     }
   ],
   privacyStartupNotes: "FedRAMP: Anyone worldwide can build controls and prepare the SSP/SAP/POA&M documentation - there is no citizenship requirement for the security work. The 3PAO assessor and the Authorizing Official (AO) must be US-citizen / US-government roles, and FedRAMP is a US-government program. CJIS note: CJI access is restricted to US citizens with current fingerprint-based background checks and agency affiliation; cleared personnel cannot be substituted by a FedRAMP ATO. Privacy note: if the system processes PII/PHI, FedRAMP's privacy controls complement - but do not replace - a ROPA, DPIA, or BAA.",
